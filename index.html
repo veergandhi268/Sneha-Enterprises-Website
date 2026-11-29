@@ -63,31 +63,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
     <link rel="preload" href="assets/images/video_first_frame.jpg" as="image">
     <link rel="preload" href="assets/images/Sneha enterprises home page.mp4" as="video" type="video/mp4">
-    <!-- Instant Preload Flagship Reputed Client Logos -->
+    <!-- Instant Preload Top Client Logos & In-Memory Cache for Zero-Delay Floating -->
     <link rel="preload" href="assets/images/Tanishq_Logo.svg_.png" as="image">
-    <link rel="preload" href="assets/images/clients/titan_eye.png" as="image">
     <link rel="preload" href="assets/images/clients/tata_sky.png" as="image">
+    <link rel="preload" href="assets/images/clients/titan_eye.png" as="image">
     <link rel="preload" href="assets/images/Croma.png" as="image">
     <link rel="preload" href="assets/images/clients/sony_entertainment_television.png" as="image">
     <link rel="preload" href="assets/images/clients/big_bazaar.png" as="image">
     <link rel="preload" href="assets/images/Wockhard.png" as="image">
+    <link rel="preload" href="assets/images/clients/cox_kings.png" as="image">
+    <link rel="preload" href="assets/images/clients/felder_group.png" as="image">
     <link rel="preload" href="assets/images/Acufine.png" as="image">
+    <link rel="preload" href="assets/images/uni-new-logo.png" as="image">
+    <link rel="preload" href="assets/images/clients/lotus_multispeciality_hospital.png" as="image">
     <script>
-        // Instant In-Memory Image Preloader for Reputed & Valued Client Logos
+        // Instant In-Memory Image Preloader for Mobile & Desktop
         (function() {
-            var clientImgs = ["assets/images/video_first_frame.jpg", "assets/images/Tanishq_Logo.svg_.png", "assets/images/clients/titan_eye.png", "assets/images/clients/tata_sky.png", "assets/images/Croma.png", "assets/images/clients/sony_entertainment_television.png", "assets/images/clients/big_bazaar.png", "assets/images/Wockhard.png", "assets/images/clients/cox_kings.png", "assets/images/clients/felder_group.png", "assets/images/Acufine.png", "assets/images/uni-new-logo.png", "assets/images/clients/lotus_multispeciality_hospital.png", "assets/images/clients/star_rays.png", "assets/images/clients/prima_moulded_furniture.png", "assets/images/clients/cruise.png", "assets/images/clients/nicco.png", "assets/images/clients/grafica_flextronica.png", "assets/images/clients/windals.png", "assets/images/clients/accommodation_times.png", "assets/images/RNA.png", "assets/images/clients/sheth_creators.png", "assets/images/clients/sheth_builders_pvt_ltd_sheth_group.png", "assets/images/clients/rajhans_group.png", "assets/images/clients/chheda_group.png", "assets/images/clients/monarch_group.png", "assets/images/clients/atul_projects.png", "assets/images/clients/dotom_realty.png", "assets/images/clients/dgs_group.png", "assets/images/clients/seven_eleven_construction_pvt_ltd.png", "assets/images/clients/sahakar_group.png", "assets/images/clients/shraddha_group.png", "assets/images/clients/bhoomi_group.png", "assets/images/clients/jet_build_developers.png", "assets/images/clients/skyscreen_pvt_ltd.png", "assets/images/clients/yamuna_innovative_spaces.png", "assets/images/IPSIT-Logo-01.png", "assets/images/dovay_logo.png", "assets/images/clients/screentex.png", "assets/images/clients/sanskruti_nirman.png", "assets/images/clients/n_rose_developers_pvt_ltd.png", "assets/images/clients/k_mehta_co.png", "assets/images/clients/vas_infrastructure_ltd.png", "assets/images/clients/namo_realty.png", "assets/images/clients/shreeji_sharan_group_of_companies.png", "assets/images/clients/smile_shelters_builders_developers.png", "assets/images/clients/parsh_precious_lifestyles.png", "assets/images/clients/konark_shakti_developers.png", "assets/images/clients/konark_developers.png", "assets/images/clients/mohini_group.png", "assets/images/clients/rakshi_developers_pvt_ltd.png", "assets/images/clients/nutan_groups.png", "assets/images/clients/jalaram_group.png", "assets/images/clients/s_s_developers.png", "assets/images/clients/amar_group_of_companies.png", "assets/images/clients/skyline_infraa.png", "assets/images/clients/avvirahi.png", "assets/images/clients/mamtora_group.png", "assets/images/clients/jbr_housing_pvt_ltd.png", "assets/images/clients/shiv_shakti_developers.png", "assets/images/clients/cg_lifespace_llp.png", "assets/images/clients/shree_hans_realtors_llp.png", "assets/images/clients/yklc.png", "assets/images/clients/paradigm_friends_realtors_llp.png", "assets/images/clients/paresh_asher_hiren_asher.png", "assets/images/clients/navish_realty.png", "assets/images/clients/astavinayak_developers.png", "assets/images/clients/neo_smile_developers.png", "assets/images/clients/prime_smile_jv.png", "assets/images/clients/verticl.png", "assets/images/clients/samarpan_homes_developers.png", "assets/images/clients/paintora.png", "assets/images/clients/vaibhav_laxmi.png", "assets/images/clients/dedhia_group.png", "assets/images/clients/rander_group.png", "assets/images/clients/nakasha_group.png", "assets/images/clients/d_v_group.png", "assets/images/clients/rajputana_associates.png", "assets/images/clients/rite_evolve.png", "assets/images/clients/shanti_enterprise.png", "assets/images/clients/navkarmik_infra.png", "assets/images/clients/brightmen_realty.png", "assets/images/clients/vidisha_real_estate_developers_pvt_ltd.png", "assets/images/clients/next_space_realty.png", "assets/images/clients/mehta_group.png", "assets/images/clients/dhabalia_enterprises.png", "assets/images/clients/avishkar_developers.png", "assets/images/clients/vhs_lifespace_llp.png", "assets/images/clients/shree_varad_builders_developers_llp.png", "assets/images/clients/lmp_group.png", "assets/images/clients/shivoham_infrahomes_llp.png", "assets/images/clients/soni_associates.png", "assets/images/clients/alpine_infraheights_llp.png", "assets/images/clients/heena_group_of_companies.png", "assets/images/clients/bhoomi_realty.png", "assets/images/clients/iblue_baron_groups.png", "assets/images/clients/di-an-are.png", "assets/images/clients/shreeji_screen_filters_pvt_ltd.png", "assets/images/clients/oro_classics.png"];
+            var clientImgs = ["assets/images/video_first_frame.jpg", "assets/images/Tanishq_Logo.svg_.png", "assets/images/clients/tata_sky.png", "assets/images/clients/titan_eye.png", "assets/images/Croma.png", "assets/images/clients/sony_entertainment_television.png", "assets/images/clients/big_bazaar.png", "assets/images/Wockhard.png", "assets/images/clients/cox_kings.png", "assets/images/clients/felder_group.png", "assets/images/Acufine.png", "assets/images/uni-new-logo.png", "assets/images/clients/lotus_multispeciality_hospital.png", "assets/images/clients/star_rays.png", "assets/images/clients/prima_moulded_furniture.png", "assets/images/clients/cruise.png", "assets/images/clients/nicco.png", "assets/images/clients/grafica_flextronica.png", "assets/images/clients/windals.png", "assets/images/clients/accommodation_times.png", "assets/images/clients/skyscreen_pvt_ltd.png", "assets/images/clients/screentex.png", "assets/images/RNA.png", "assets/images/clients/sheth_creators.png", "assets/images/clients/sheth_builders_pvt_ltd_sheth_group.png", "assets/images/clients/rajhans_group.png", "assets/images/clients/chheda_group.png", "assets/images/clients/atul_projects.png", "assets/images/clients/monarch_group.png", "assets/images/clients/dotom_realty.png", "assets/images/clients/dgs_group.png", "assets/images/clients/seven_eleven_construction_pvt_ltd.png", "assets/images/clients/sahakar_group.png", "assets/images/clients/shraddha_group.png", "assets/images/clients/bhoomi_group.png", "assets/images/clients/bhoomi_realty.png", "assets/images/clients/mehta_group.png", "assets/images/clients/heena_group_of_companies.png", "assets/images/clients/paradigm_friends_realtors_llp.png", "assets/images/clients/dedhia_group.png", "assets/images/clients/vaibhav_laxmi.png", "assets/images/clients/mohini_group.png", "assets/images/clients/konark_developers.png", "assets/images/clients/konark_shakti_developers.png", "assets/images/clients/n_rose_developers_pvt_ltd.png", "assets/images/clients/vas_infrastructure_ltd.png", "assets/images/clients/rander_group.png", "assets/images/clients/samarpan_homes_developers.png", "assets/images/clients/navkarmik_infra.png", "assets/images/clients/avvirahi.png", "assets/images/clients/shreeji_sharan_group_of_companies.png", "assets/images/clients/namo_realty.png", "assets/images/clients/jbr_housing_pvt_ltd.png", "assets/images/clients/lmp_group.png", "assets/images/clients/dhabalia_enterprises.png", "assets/images/clients/alpine_infraheights_llp.png", "assets/images/clients/avishkar_developers.png", "assets/images/clients/rite_evolve.png", "assets/images/clients/sanskruti_nirman.png", "assets/images/clients/yamuna_innovative_spaces.png", "assets/images/clients/jet_build_developers.png", "assets/images/clients/rakshi_developers_pvt_ltd.png", "assets/images/clients/skyline_infraa.png", "assets/images/clients/amar_group_of_companies.png", "assets/images/clients/jalaram_group.png", "assets/images/clients/mamtora_group.png", "assets/images/clients/smile_shelters_builders_developers.png", "assets/images/clients/parsh_precious_lifestyles.png", "assets/images/clients/k_mehta_co.png", "assets/images/clients/nutan_groups.png", "assets/images/clients/s_s_developers.png", "assets/images/clients/shiv_shakti_developers.png", "assets/images/clients/navish_realty.png", "assets/images/clients/astavinayak_developers.png", "assets/images/clients/nakasha_group.png", "assets/images/clients/d_v_group.png", "assets/images/clients/rajputana_associates.png", "assets/images/clients/vidisha_real_estate_developers_pvt_ltd.png", "assets/images/clients/shanti_enterprise.png", "assets/images/clients/cg_lifespace_llp.png", "assets/images/clients/vhs_lifespace_llp.png", "assets/images/clients/di-an-are.png", "assets/images/clients/shreeji_screen_filters_pvt_ltd.png", "assets/images/clients/yklc.png", "assets/images/clients/soni_associates.png", "assets/images/clients/shree_hans_realtors_llp.png", "assets/images/clients/shree_varad_builders_developers_llp.png", "assets/images/clients/shivoham_infrahomes_llp.png", "assets/images/clients/brightmen_realty.png", "assets/images/clients/next_space_realty.png", "assets/images/clients/verticl.png", "assets/images/clients/neo_smile_developers.png", "assets/images/clients/prime_smile_jv.png", "assets/images/clients/paresh_asher_hiren_asher.png", "assets/images/IPSIT-Logo-01.png", "assets/images/clients/paintora.png", "assets/images/clients/oro_classics.png", "assets/images/clients/iblue_baron_groups.png", "assets/images/dovay_logo.png"];
             for (var i = 0; i < clientImgs.length; i++) {
                 var img = new Image();
                 img.src = clientImgs[i];
             }
         })();
 
-        // Instant Global Touch / Tap Highlight Function (Active across both tracks)
+        // Instant Global Touch / Tap Highlight Function (Active from Start)
         function highlightMarquee(img) {
             if (!img) return;
-            var section = img.closest ? img.closest('.clients-section') : document.querySelector('.clients-section');
-            if (section) {
-                var all = section.querySelectorAll('.marquee-track img');
+            var track = img.closest ? img.closest('.marquee-track') : img.parentElement;
+            if (track) {
+                var all = track.querySelectorAll('img');
                 for (var i = 0; i < all.length; i++) {
                     all[i].classList.remove('tapped-white');
                     all[i].style.removeProperty('background-color');
@@ -756,12 +760,6 @@
             margin-bottom: 40px;
         }
         
-        .clients-header {
-            text-align: center;
-            margin-bottom: 26px;
-            padding: 0 20px;
-        }
-
         .clients-section h2 {
             text-align: center;
             font-family: 'Bodoni Moda', serif;
@@ -770,85 +768,9 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin: 0 0 10px 0;
+            margin-bottom: 25px;
             font-weight: 600;
             filter: drop-shadow(0 2px 12px rgba(212,175,55,0.4));
-        }
-
-        .clients-count-summary {
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 6px 18px;
-            border-radius: 999px;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            font-size: 0.78rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #e6d298;
-        }
-
-        .clients-total-badge strong,
-        .clients-sub-stat strong {
-            color: #f4d060;
-            font-weight: 700;
-        }
-
-        .clients-summary-sep {
-            color: rgba(212, 175, 55, 0.55);
-        }
-
-        .marquee-group {
-            margin-bottom: 24px;
-        }
-
-        .marquee-group:last-child {
-            margin-bottom: 0;
-        }
-
-        .marquee-group-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-            padding: 0 16px;
-        }
-
-        .marquee-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 14px;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .marquee-badge-reputed {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(160, 120, 32, 0.16));
-            border: 1px solid rgba(240, 204, 80, 0.65);
-            color: #f7da74;
-            box-shadow: 0 2px 12px rgba(212, 175, 55, 0.22);
-        }
-
-        .marquee-badge-valued {
-            background: rgba(255, 245, 200, 0.06);
-            border: 1px solid rgba(212, 175, 55, 0.32);
-            color: #d9be6c;
-        }
-
-        .marquee-group-sub {
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255, 240, 195, 0.62);
         }
 
         .marquee-container {
@@ -866,45 +788,28 @@
         .marquee-track {
             display: flex;
             width: max-content;
-            gap: 32px;
+            gap: 36px;
             align-items: center;
             will-change: transform;
+            transform: translate3d(-50%, 0, 0);
+            -webkit-transform: translate3d(-50%, 0, 0);
+            -webkit-animation: marqueeLeftToRight 125s linear infinite;
+            animation: marqueeLeftToRight 125s linear infinite;
             -webkit-animation-fill-mode: both;
             animation-fill-mode: both;
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
         }
 
-        .marquee-track-reputed {
-            transform: translate3d(-50%, 0, 0);
-            -webkit-transform: translate3d(-50%, 0, 0);
-            -webkit-animation: marqueeLeftToRight 58s linear infinite;
-            animation: marqueeLeftToRight 58s linear infinite;
-        }
-
-        .marquee-track-valued {
-            transform: translate3d(0, 0, 0);
-            -webkit-transform: translate3d(0, 0, 0);
-            -webkit-animation: marqueeRightToLeft 118s linear infinite;
-            animation: marqueeRightToLeft 118s linear infinite;
-        }
-
-        @media (hover: hover) {
-            .marquee-container:hover .marquee-track {
-                animation-play-state: paused;
-                -webkit-animation-play-state: paused;
-            }
-        }
-
         .marquee-track img {
-            height: 58px;
+            height: 56px;
             width: auto;
-            max-width: 190px;
+            max-width: none;
             object-fit: contain;
-            background-color: rgba(255, 245, 200, 0.94);
+            background-color: rgba(255, 245, 200, 0.92);
             padding: 8px 18px;
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(212,175,55,0.3), 0 0 0 1px rgba(212,175,55,0.18);
+            box-shadow: 0 4px 15px rgba(212,175,55,0.3), 0 0 0 1px rgba(212,175,55,0.15);
             flex-shrink: 0;
             display: block;
             cursor: pointer;
@@ -919,20 +824,15 @@
             user-select: none;
             -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, transform 0.2s ease;
-        }
-
-        .marquee-track-reputed img {
-            height: 62px;
-            box-shadow: 0 4px 18px rgba(212,175,55,0.38), 0 0 0 1px rgba(240,204,80,0.35);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .marquee-track img:hover,
         .marquee-track img:active,
         .marquee-track img.tapped-white {
             background-color: #ffffff !important;
-            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.85), 0 0 0 2px rgba(212, 175, 55, 0.65) !important;
-            filter: brightness(1.06) !important;
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.8), 0 0 0 2px rgba(212, 175, 55, 0.6) !important;
+            filter: brightness(1.08) !important;
         }
 
         @keyframes marqueeLeftToRight {
@@ -942,14 +842,6 @@
         @-webkit-keyframes marqueeLeftToRight {
             0% { -webkit-transform: translate3d(-50%, 0, 0); }
             100% { -webkit-transform: translate3d(0, 0, 0); }
-        }
-        @keyframes marqueeRightToLeft {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
-        }
-        @-webkit-keyframes marqueeRightToLeft {
-            0% { -webkit-transform: translate3d(0, 0, 0); }
-            100% { -webkit-transform: translate3d(-50%, 0, 0); }
         }
 
         /* ── BROWN SECTION: Why Choose Us ── */
@@ -2217,31 +2109,9 @@
             .clients-section::before {
                 margin-bottom: 18px !important;
             }
-            .clients-header {
-                margin-bottom: 16px !important;
-            }
             .clients-section h2 {
                 font-size: 1.9rem !important;
-                margin-bottom: 8px !important;
-            }
-            .clients-count-summary {
-                font-size: 0.66rem !important;
-                padding: 5px 12px !important;
-                gap: 6px !important;
-            }
-            .marquee-group {
-                margin-bottom: 16px !important;
-            }
-            .marquee-group-label {
-                gap: 6px !important;
-                margin-bottom: 8px !important;
-            }
-            .marquee-badge {
-                font-size: 0.64rem !important;
-                padding: 3px 10px !important;
-            }
-            .marquee-group-sub {
-                font-size: 0.62rem !important;
+                margin-bottom: 14px !important;
             }
             .marquee-container {
                 -webkit-mask-image: none !important;
@@ -2250,26 +2120,16 @@
             }
             .marquee-track {
                 gap: 20px !important;
-            }
-            .marquee-track-reputed {
-                -webkit-animation: marqueeLeftToRight 42s linear infinite !important;
-                animation: marqueeLeftToRight 42s linear infinite !important;
-            }
-            .marquee-track-valued {
-                -webkit-animation: marqueeRightToLeft 84s linear infinite !important;
-                animation: marqueeRightToLeft 84s linear infinite !important;
+                -webkit-animation: marqueeLeftToRight 77s linear infinite !important;
+                animation: marqueeLeftToRight 77s linear infinite !important;
             }
             .marquee-track img {
                 height: 44px !important;
-                max-width: 145px !important;
                 padding: 6px 14px !important;
                 border-radius: 6px !important;
                 pointer-events: auto !important;
                 touch-action: manipulation !important;
                 cursor: pointer !important;
-            }
-            .marquee-track-reputed img {
-                height: 48px !important;
             }
         }
 
@@ -2602,13 +2462,9 @@
                 right: 0 !important;
             }
 
-            .marquee-track-reputed {
-                -webkit-animation: marqueeLeftToRight 48s linear infinite !important;
-                animation: marqueeLeftToRight 48s linear infinite !important;
-            }
-            .marquee-track-valued {
-                -webkit-animation: marqueeRightToLeft 96s linear infinite !important;
-                animation: marqueeRightToLeft 96s linear infinite !important;
+            .marquee-track {
+                -webkit-animation: marqueeLeftToRight 135s linear infinite !important;
+                animation: marqueeLeftToRight 135s linear infinite !important;
             }
             .video-showcase-sec { max-height: 85vh !important; }
             .video-showcase-sec video { max-height: 85vh !important; object-fit: contain !important; }
@@ -2711,239 +2567,208 @@
         </div>
     </div>
 
-    <section class="clients-section" id="trusted-clients">
-        <div class="clients-header">
-            <h2>Trusted By</h2>
-            <div class="clients-count-summary" aria-label="Client count breakdown">
-                <span class="clients-total-badge"><strong>98</strong> Total Clients</span>
-                <span class="clients-summary-sep" aria-hidden="true">•</span>
-                <span class="clients-sub-stat"><strong>32</strong> Reputed Clients</span>
-                <span class="clients-summary-sep" aria-hidden="true">•</span>
-                <span class="clients-sub-stat"><strong>66</strong> Valued Partners</span>
-            </div>
-        </div>
-
-        <!-- Bifurcated Group 1: Reputed Clients (Shown First) -->
-        <div class="marquee-group marquee-group-reputed">
-            <div class="marquee-group-label">
-                <span class="marquee-badge marquee-badge-reputed">&#9733; Reputed Clients &middot; 32</span>
-                <span class="marquee-group-sub">Flagship National Brands &amp; Leading Enterprises</span>
-            </div>
-            <div class="marquee-container">
-                <div class="marquee-track marquee-track-reputed">
-                    <!-- Sequence 1 -->
-                    <img src="assets/images/Tanishq_Logo.svg_.png" alt="Tanishq" title="Tanishq" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/titan_eye.png" alt="Titan Eye+" title="Titan Eye+" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/tata_sky.png" alt="Tata Sky" title="Tata Sky" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/Croma.png" alt="Croma" title="Croma" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sony_entertainment_television.png" alt="Sony Entertainment Television" title="Sony Entertainment Television" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/big_bazaar.png" alt="Big Bazaar" title="Big Bazaar" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/Wockhard.png" alt="Wockhardt Hospitals" title="Wockhardt Hospitals" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/cox_kings.png" alt="Cox &amp; Kings" title="Cox &amp; Kings" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/felder_group.png" alt="Felder Group" title="Felder Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/Acufine.png" alt="Acufine Lifesciences" title="Acufine Lifesciences" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/uni-new-logo.png" alt="Unicorn (UNI)" title="Unicorn (UNI)" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/lotus_multispeciality_hospital.png" alt="Lotus Multispeciality Hospital" title="Lotus Multispeciality Hospital" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/star_rays.png" alt="Star Rays" title="Star Rays" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/prima_moulded_furniture.png" alt="Prima Moulded Furniture" title="Prima Moulded Furniture" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/cruise.png" alt="Cruise" title="Cruise" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/nicco.png" alt="Nicco" title="Nicco" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/grafica_flextronica.png" alt="Grafica Flextronica" title="Grafica Flextronica" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/windals.png" alt="Windals" title="Windals" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/accommodation_times.png" alt="Accommodation Times" title="Accommodation Times" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/RNA.png" alt="RNA Builders NG" title="RNA Builders NG" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sheth_creators.png" alt="Sheth Creators" title="Sheth Creators" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sheth_builders_pvt_ltd_sheth_group.png" alt="Sheth Builders Pvt. Ltd. (Sheth Group)" title="Sheth Builders Pvt. Ltd. (Sheth Group)" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rajhans_group.png" alt="Rajhans Group" title="Rajhans Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/chheda_group.png" alt="Chheda Group" title="Chheda Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/monarch_group.png" alt="Monarch Group" title="Monarch Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/atul_projects.png" alt="Atul Projects" title="Atul Projects" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dotom_realty.png" alt="Dotom Realty" title="Dotom Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dgs_group.png" alt="DGS Group" title="DGS Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/seven_eleven_construction_pvt_ltd.png" alt="Seven Eleven Construction Pvt. Ltd." title="Seven Eleven Construction Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sahakar_group.png" alt="Sahakar Group" title="Sahakar Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shraddha_group.png" alt="Shraddha Group" title="Shraddha Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/bhoomi_group.png" alt="Bhoomi Group" title="Bhoomi Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <!-- Sequence 2 -->
-                    <img src="assets/images/Tanishq_Logo.svg_.png" alt="Tanishq" title="Tanishq" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/titan_eye.png" alt="Titan Eye+" title="Titan Eye+" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/tata_sky.png" alt="Tata Sky" title="Tata Sky" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/Croma.png" alt="Croma" title="Croma" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sony_entertainment_television.png" alt="Sony Entertainment Television" title="Sony Entertainment Television" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/big_bazaar.png" alt="Big Bazaar" title="Big Bazaar" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/Wockhard.png" alt="Wockhardt Hospitals" title="Wockhardt Hospitals" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/cox_kings.png" alt="Cox &amp; Kings" title="Cox &amp; Kings" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/felder_group.png" alt="Felder Group" title="Felder Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/Acufine.png" alt="Acufine Lifesciences" title="Acufine Lifesciences" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/uni-new-logo.png" alt="Unicorn (UNI)" title="Unicorn (UNI)" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/lotus_multispeciality_hospital.png" alt="Lotus Multispeciality Hospital" title="Lotus Multispeciality Hospital" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/star_rays.png" alt="Star Rays" title="Star Rays" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/prima_moulded_furniture.png" alt="Prima Moulded Furniture" title="Prima Moulded Furniture" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/cruise.png" alt="Cruise" title="Cruise" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/nicco.png" alt="Nicco" title="Nicco" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/grafica_flextronica.png" alt="Grafica Flextronica" title="Grafica Flextronica" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/windals.png" alt="Windals" title="Windals" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/accommodation_times.png" alt="Accommodation Times" title="Accommodation Times" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/RNA.png" alt="RNA Builders NG" title="RNA Builders NG" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sheth_creators.png" alt="Sheth Creators" title="Sheth Creators" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sheth_builders_pvt_ltd_sheth_group.png" alt="Sheth Builders Pvt. Ltd. (Sheth Group)" title="Sheth Builders Pvt. Ltd. (Sheth Group)" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rajhans_group.png" alt="Rajhans Group" title="Rajhans Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/chheda_group.png" alt="Chheda Group" title="Chheda Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/monarch_group.png" alt="Monarch Group" title="Monarch Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/atul_projects.png" alt="Atul Projects" title="Atul Projects" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dotom_realty.png" alt="Dotom Realty" title="Dotom Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dgs_group.png" alt="DGS Group" title="DGS Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/seven_eleven_construction_pvt_ltd.png" alt="Seven Eleven Construction Pvt. Ltd." title="Seven Eleven Construction Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sahakar_group.png" alt="Sahakar Group" title="Sahakar Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shraddha_group.png" alt="Shraddha Group" title="Shraddha Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/bhoomi_group.png" alt="Bhoomi Group" title="Bhoomi Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                </div>
-            </div>
-        </div>
-
-        <!-- Bifurcated Group 2: All Valued Clients & Developers -->
-        <div class="marquee-group marquee-group-valued">
-            <div class="marquee-group-label">
-                <span class="marquee-badge marquee-badge-valued">Valued Clients &amp; Developers &middot; 66</span>
-                <span class="marquee-group-sub">All Remaining Real Estate &amp; Corporate Partners</span>
-            </div>
-            <div class="marquee-container">
-                <div class="marquee-track marquee-track-valued">
-                    <!-- Sequence 1 -->
-                    <img src="assets/images/clients/jet_build_developers.png" alt="Jet Build Developers" title="Jet Build Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/skyscreen_pvt_ltd.png" alt="Skyscreen Pvt. Ltd." title="Skyscreen Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/yamuna_innovative_spaces.png" alt="Yamuna Innovative Spaces" title="Yamuna Innovative Spaces" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/IPSIT-Logo-01.png" alt="Ipsit" title="Ipsit" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/dovay_logo.png" alt="Dovoy" title="Dovoy" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/screentex.png" alt="Screentex" title="Screentex" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sanskruti_nirman.png" alt="Sanskruti Nirman" title="Sanskruti Nirman" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/n_rose_developers_pvt_ltd.png" alt="N. Rose Developers Pvt. Ltd." title="N. Rose Developers Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/k_mehta_co.png" alt="K. Mehta &amp; Co." title="K. Mehta &amp; Co." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vas_infrastructure_ltd.png" alt="Vas Infrastructure Ltd." title="Vas Infrastructure Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/namo_realty.png" alt="Namo Realty" title="Namo Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shreeji_sharan_group_of_companies.png" alt="Shreeji Sharan Group of Companies" title="Shreeji Sharan Group of Companies" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/smile_shelters_builders_developers.png" alt="Smile Shelters Builders &amp; Developers" title="Smile Shelters Builders &amp; Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/parsh_precious_lifestyles.png" alt="Parsh Precious Lifestyles" title="Parsh Precious Lifestyles" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/konark_shakti_developers.png" alt="Konark Shakti Developers" title="Konark Shakti Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/konark_developers.png" alt="Konark Developers" title="Konark Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/mohini_group.png" alt="Mohini Group" title="Mohini Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rakshi_developers_pvt_ltd.png" alt="Rakshi Developers Pvt. Ltd." title="Rakshi Developers Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/nutan_groups.png" alt="Nutan Groups" title="Nutan Groups" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/jalaram_group.png" alt="Jalaram Group" title="Jalaram Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/s_s_developers.png" alt="S.S. Developers" title="S.S. Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/amar_group_of_companies.png" alt="Amar Group of Companies" title="Amar Group of Companies" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/skyline_infraa.png" alt="Skyline Infraa" title="Skyline Infraa" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/avvirahi.png" alt="Avvirahi" title="Avvirahi" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/mamtora_group.png" alt="Mamtora Group" title="Mamtora Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/jbr_housing_pvt_ltd.png" alt="JBR Housing Pvt. Ltd." title="JBR Housing Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shiv_shakti_developers.png" alt="Shiv Shakti Developers" title="Shiv Shakti Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/cg_lifespace_llp.png" alt="CG Lifespace LLP" title="CG Lifespace LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shree_hans_realtors_llp.png" alt="Shree Hans Realtors LLP" title="Shree Hans Realtors LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/yklc.png" alt="YKLC" title="YKLC" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/paradigm_friends_realtors_llp.png" alt="Paradigm Friends Realtors LLP" title="Paradigm Friends Realtors LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/paresh_asher_hiren_asher.png" alt="Paresh Asher &amp; Hiren Asher" title="Paresh Asher &amp; Hiren Asher" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/navish_realty.png" alt="Navish Realty" title="Navish Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/astavinayak_developers.png" alt="Astavinayak Developers" title="Astavinayak Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/neo_smile_developers.png" alt="Neo Smile Developers" title="Neo Smile Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/prime_smile_jv.png" alt="Prime Smile JV" title="Prime Smile JV" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/verticl.png" alt="Verticl" title="Verticl" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/samarpan_homes_developers.png" alt="Samarpan Homes &amp; Developers" title="Samarpan Homes &amp; Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/paintora.png" alt="Paintora" title="Paintora" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vaibhav_laxmi.png" alt="Vaibhav Laxmi" title="Vaibhav Laxmi" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dedhia_group.png" alt="Dedhia Group" title="Dedhia Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rander_group.png" alt="Rander Group" title="Rander Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/nakasha_group.png" alt="Nakasha Group" title="Nakasha Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/d_v_group.png" alt="D. V. Group" title="D. V. Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rajputana_associates.png" alt="Rajputana Associates" title="Rajputana Associates" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rite_evolve.png" alt="Rite Evolve" title="Rite Evolve" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shanti_enterprise.png" alt="Shanti Enterprise" title="Shanti Enterprise" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/navkarmik_infra.png" alt="Navkarmik Infra" title="Navkarmik Infra" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/brightmen_realty.png" alt="Brightmen Realty" title="Brightmen Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vidisha_real_estate_developers_pvt_ltd.png" alt="Vidisha Real Estate Developers Pvt. Ltd." title="Vidisha Real Estate Developers Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/next_space_realty.png" alt="Next Space Realty" title="Next Space Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/mehta_group.png" alt="Mehta Group" title="Mehta Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dhabalia_enterprises.png" alt="Dhabalia Enterprises" title="Dhabalia Enterprises" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/avishkar_developers.png" alt="Avishkar Developers" title="Avishkar Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vhs_lifespace_llp.png" alt="VHS Lifespace LLP" title="VHS Lifespace LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shree_varad_builders_developers_llp.png" alt="Shree Varad Builders &amp; Developers LLP" title="Shree Varad Builders &amp; Developers LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/lmp_group.png" alt="LMP Group" title="LMP Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shivoham_infrahomes_llp.png" alt="Shivoham Infrahomes LLP" title="Shivoham Infrahomes LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/soni_associates.png" alt="Soni &amp; Associates" title="Soni &amp; Associates" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/alpine_infraheights_llp.png" alt="Alpine Infraheights LLP" title="Alpine Infraheights LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/heena_group_of_companies.png" alt="Heena Group of Companies" title="Heena Group of Companies" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/bhoomi_realty.png" alt="Bhoomi Realty" title="Bhoomi Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/iblue_baron_groups.png" alt="iBlue Baron Groups" title="iBlue Baron Groups" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/di-an-are.png" alt="Di-aN-aRe" title="Di-aN-aRe" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shreeji_screen_filters_pvt_ltd.png" alt="Shreeji Screen &amp; Filters Pvt. Ltd." title="Shreeji Screen &amp; Filters Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/oro_classics.png" alt="Oro Classics" title="Oro Classics" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <!-- Sequence 2 -->
-                    <img src="assets/images/clients/jet_build_developers.png" alt="Jet Build Developers" title="Jet Build Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/skyscreen_pvt_ltd.png" alt="Skyscreen Pvt. Ltd." title="Skyscreen Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/yamuna_innovative_spaces.png" alt="Yamuna Innovative Spaces" title="Yamuna Innovative Spaces" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/IPSIT-Logo-01.png" alt="Ipsit" title="Ipsit" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/dovay_logo.png" alt="Dovoy" title="Dovoy" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/screentex.png" alt="Screentex" title="Screentex" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/sanskruti_nirman.png" alt="Sanskruti Nirman" title="Sanskruti Nirman" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/n_rose_developers_pvt_ltd.png" alt="N. Rose Developers Pvt. Ltd." title="N. Rose Developers Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/k_mehta_co.png" alt="K. Mehta &amp; Co." title="K. Mehta &amp; Co." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vas_infrastructure_ltd.png" alt="Vas Infrastructure Ltd." title="Vas Infrastructure Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/namo_realty.png" alt="Namo Realty" title="Namo Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shreeji_sharan_group_of_companies.png" alt="Shreeji Sharan Group of Companies" title="Shreeji Sharan Group of Companies" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/smile_shelters_builders_developers.png" alt="Smile Shelters Builders &amp; Developers" title="Smile Shelters Builders &amp; Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/parsh_precious_lifestyles.png" alt="Parsh Precious Lifestyles" title="Parsh Precious Lifestyles" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/konark_shakti_developers.png" alt="Konark Shakti Developers" title="Konark Shakti Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/konark_developers.png" alt="Konark Developers" title="Konark Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/mohini_group.png" alt="Mohini Group" title="Mohini Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rakshi_developers_pvt_ltd.png" alt="Rakshi Developers Pvt. Ltd." title="Rakshi Developers Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/nutan_groups.png" alt="Nutan Groups" title="Nutan Groups" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/jalaram_group.png" alt="Jalaram Group" title="Jalaram Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/s_s_developers.png" alt="S.S. Developers" title="S.S. Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/amar_group_of_companies.png" alt="Amar Group of Companies" title="Amar Group of Companies" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/skyline_infraa.png" alt="Skyline Infraa" title="Skyline Infraa" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/avvirahi.png" alt="Avvirahi" title="Avvirahi" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/mamtora_group.png" alt="Mamtora Group" title="Mamtora Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/jbr_housing_pvt_ltd.png" alt="JBR Housing Pvt. Ltd." title="JBR Housing Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shiv_shakti_developers.png" alt="Shiv Shakti Developers" title="Shiv Shakti Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/cg_lifespace_llp.png" alt="CG Lifespace LLP" title="CG Lifespace LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shree_hans_realtors_llp.png" alt="Shree Hans Realtors LLP" title="Shree Hans Realtors LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/yklc.png" alt="YKLC" title="YKLC" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/paradigm_friends_realtors_llp.png" alt="Paradigm Friends Realtors LLP" title="Paradigm Friends Realtors LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/paresh_asher_hiren_asher.png" alt="Paresh Asher &amp; Hiren Asher" title="Paresh Asher &amp; Hiren Asher" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/navish_realty.png" alt="Navish Realty" title="Navish Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/astavinayak_developers.png" alt="Astavinayak Developers" title="Astavinayak Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/neo_smile_developers.png" alt="Neo Smile Developers" title="Neo Smile Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/prime_smile_jv.png" alt="Prime Smile JV" title="Prime Smile JV" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/verticl.png" alt="Verticl" title="Verticl" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/samarpan_homes_developers.png" alt="Samarpan Homes &amp; Developers" title="Samarpan Homes &amp; Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/paintora.png" alt="Paintora" title="Paintora" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vaibhav_laxmi.png" alt="Vaibhav Laxmi" title="Vaibhav Laxmi" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dedhia_group.png" alt="Dedhia Group" title="Dedhia Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rander_group.png" alt="Rander Group" title="Rander Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/nakasha_group.png" alt="Nakasha Group" title="Nakasha Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/d_v_group.png" alt="D. V. Group" title="D. V. Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rajputana_associates.png" alt="Rajputana Associates" title="Rajputana Associates" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/rite_evolve.png" alt="Rite Evolve" title="Rite Evolve" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shanti_enterprise.png" alt="Shanti Enterprise" title="Shanti Enterprise" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/navkarmik_infra.png" alt="Navkarmik Infra" title="Navkarmik Infra" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/brightmen_realty.png" alt="Brightmen Realty" title="Brightmen Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vidisha_real_estate_developers_pvt_ltd.png" alt="Vidisha Real Estate Developers Pvt. Ltd." title="Vidisha Real Estate Developers Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/next_space_realty.png" alt="Next Space Realty" title="Next Space Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/mehta_group.png" alt="Mehta Group" title="Mehta Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/dhabalia_enterprises.png" alt="Dhabalia Enterprises" title="Dhabalia Enterprises" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/avishkar_developers.png" alt="Avishkar Developers" title="Avishkar Developers" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/vhs_lifespace_llp.png" alt="VHS Lifespace LLP" title="VHS Lifespace LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shree_varad_builders_developers_llp.png" alt="Shree Varad Builders &amp; Developers LLP" title="Shree Varad Builders &amp; Developers LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/lmp_group.png" alt="LMP Group" title="LMP Group" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shivoham_infrahomes_llp.png" alt="Shivoham Infrahomes LLP" title="Shivoham Infrahomes LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/soni_associates.png" alt="Soni &amp; Associates" title="Soni &amp; Associates" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/alpine_infraheights_llp.png" alt="Alpine Infraheights LLP" title="Alpine Infraheights LLP" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/heena_group_of_companies.png" alt="Heena Group of Companies" title="Heena Group of Companies" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/bhoomi_realty.png" alt="Bhoomi Realty" title="Bhoomi Realty" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/iblue_baron_groups.png" alt="iBlue Baron Groups" title="iBlue Baron Groups" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/di-an-are.png" alt="Di-aN-aRe" title="Di-aN-aRe" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/shreeji_screen_filters_pvt_ltd.png" alt="Shreeji Screen &amp; Filters Pvt. Ltd." title="Shreeji Screen &amp; Filters Pvt. Ltd." loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                    <img src="assets/images/clients/oro_classics.png" alt="Oro Classics" title="Oro Classics" loading="eager" decoding="async" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
-                </div>
+    <section class="clients-section">
+        <h2>Trusted By</h2>
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- Sequence 1 -->
+                <img src="assets/images/Tanishq_Logo.svg_.png" alt="Tanishq" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/tata_sky.png" alt="Tata Sky" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/titan_eye.png" alt="Titan Eye+" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/Croma.png" alt="Croma" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sony_entertainment_television.png" alt="Sony Entertainment Television" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/big_bazaar.png" alt="Big Bazaar" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/Wockhard.png" alt="Wockhardt Hospitals" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/cox_kings.png" alt="Cox &amp; Kings" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/felder_group.png" alt="Felder Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/Acufine.png" alt="Acufine Lifesciences" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/uni-new-logo.png" alt="Unicorn (UNI)" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/lotus_multispeciality_hospital.png" alt="Lotus Multispeciality Hospital" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/star_rays.png" alt="Star Rays" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/prima_moulded_furniture.png" alt="Prima Moulded Furniture" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/cruise.png" alt="Cruise" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/nicco.png" alt="Nicco" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/grafica_flextronica.png" alt="Grafica Flextronica" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/windals.png" alt="Windals" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/accommodation_times.png" alt="Accommodation Times" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/skyscreen_pvt_ltd.png" alt="Skyscreen Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/screentex.png" alt="Screentex" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/RNA.png" alt="RNA Builders NG" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sheth_creators.png" alt="Sheth Creators" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sheth_builders_pvt_ltd_sheth_group.png" alt="Sheth Builders Pvt. Ltd. (Sheth Group)" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rajhans_group.png" alt="Rajhans Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/chheda_group.png" alt="Chheda Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/atul_projects.png" alt="Atul Projects" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/monarch_group.png" alt="Monarch Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dotom_realty.png" alt="Dotom Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dgs_group.png" alt="DGS Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/seven_eleven_construction_pvt_ltd.png" alt="Seven Eleven Construction Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sahakar_group.png" alt="Sahakar Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shraddha_group.png" alt="Shraddha Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/bhoomi_group.png" alt="Bhoomi Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/bhoomi_realty.png" alt="Bhoomi Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/mehta_group.png" alt="Mehta Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/heena_group_of_companies.png" alt="Heena Group of Companies" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/paradigm_friends_realtors_llp.png" alt="Paradigm Friends Realtors LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dedhia_group.png" alt="Dedhia Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vaibhav_laxmi.png" alt="Vaibhav Laxmi" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/mohini_group.png" alt="Mohini Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/konark_developers.png" alt="Konark Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/konark_shakti_developers.png" alt="Konark Shakti Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/n_rose_developers_pvt_ltd.png" alt="N. Rose Developers Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vas_infrastructure_ltd.png" alt="Vas Infrastructure Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rander_group.png" alt="Rander Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/samarpan_homes_developers.png" alt="Samarpan Homes &amp; Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/navkarmik_infra.png" alt="Navkarmik Infra" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/avvirahi.png" alt="Avvirahi" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shreeji_sharan_group_of_companies.png" alt="Shreeji Sharan Group of Companies" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/namo_realty.png" alt="Namo Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/jbr_housing_pvt_ltd.png" alt="JBR Housing Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/lmp_group.png" alt="LMP Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dhabalia_enterprises.png" alt="Dhabalia Enterprises" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/alpine_infraheights_llp.png" alt="Alpine Infraheights LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/avishkar_developers.png" alt="Avishkar Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rite_evolve.png" alt="Rite Evolve" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sanskruti_nirman.png" alt="Sanskruti Nirman" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/yamuna_innovative_spaces.png" alt="Yamuna Innovative Spaces" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/jet_build_developers.png" alt="Jet Build Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rakshi_developers_pvt_ltd.png" alt="Rakshi Developers Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/skyline_infraa.png" alt="Skyline Infraa" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/amar_group_of_companies.png" alt="Amar Group of Companies" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/jalaram_group.png" alt="Jalaram Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/mamtora_group.png" alt="Mamtora Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/smile_shelters_builders_developers.png" alt="Smile Shelters Builders &amp; Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/parsh_precious_lifestyles.png" alt="Parsh Precious Lifestyles" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/k_mehta_co.png" alt="K. Mehta &amp; Co." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/nutan_groups.png" alt="Nutan Groups" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/s_s_developers.png" alt="S.S. Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shiv_shakti_developers.png" alt="Shiv Shakti Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/navish_realty.png" alt="Navish Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/astavinayak_developers.png" alt="Astavinayak Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/nakasha_group.png" alt="Nakasha Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/d_v_group.png" alt="D. V. Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rajputana_associates.png" alt="Rajputana Associates" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vidisha_real_estate_developers_pvt_ltd.png" alt="Vidisha Real Estate Developers Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shanti_enterprise.png" alt="Shanti Enterprise" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/cg_lifespace_llp.png" alt="CG Lifespace LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vhs_lifespace_llp.png" alt="VHS Lifespace LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/di-an-are.png" alt="Di-aN-aRe" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shreeji_screen_filters_pvt_ltd.png" alt="Shreeji Screen &amp; Filters Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/yklc.png" alt="YKLC" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/soni_associates.png" alt="Soni &amp; Associates" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shree_hans_realtors_llp.png" alt="Shree Hans Realtors LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shree_varad_builders_developers_llp.png" alt="Shree Varad Builders &amp; Developers LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shivoham_infrahomes_llp.png" alt="Shivoham Infrahomes LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/brightmen_realty.png" alt="Brightmen Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/next_space_realty.png" alt="Next Space Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/verticl.png" alt="Verticl" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/neo_smile_developers.png" alt="Neo Smile Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/prime_smile_jv.png" alt="Prime Smile JV" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/paresh_asher_hiren_asher.png" alt="Paresh Asher &amp; Hiren Asher" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/IPSIT-Logo-01.png" alt="Ipsit" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/paintora.png" alt="Paintora" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/oro_classics.png" alt="Oro Classics" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/iblue_baron_groups.png" alt="iBlue Baron Groups" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/dovay_logo.png" alt="Dovoy" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <!-- Sequence 2 -->
+                <img src="assets/images/Tanishq_Logo.svg_.png" alt="Tanishq" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/tata_sky.png" alt="Tata Sky" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/titan_eye.png" alt="Titan Eye+" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/Croma.png" alt="Croma" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sony_entertainment_television.png" alt="Sony Entertainment Television" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/big_bazaar.png" alt="Big Bazaar" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/Wockhard.png" alt="Wockhardt Hospitals" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/cox_kings.png" alt="Cox &amp; Kings" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/felder_group.png" alt="Felder Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/Acufine.png" alt="Acufine Lifesciences" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/uni-new-logo.png" alt="Unicorn (UNI)" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/lotus_multispeciality_hospital.png" alt="Lotus Multispeciality Hospital" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/star_rays.png" alt="Star Rays" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/prima_moulded_furniture.png" alt="Prima Moulded Furniture" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/cruise.png" alt="Cruise" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/nicco.png" alt="Nicco" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/grafica_flextronica.png" alt="Grafica Flextronica" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/windals.png" alt="Windals" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/accommodation_times.png" alt="Accommodation Times" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/skyscreen_pvt_ltd.png" alt="Skyscreen Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/screentex.png" alt="Screentex" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/RNA.png" alt="RNA Builders NG" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sheth_creators.png" alt="Sheth Creators" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sheth_builders_pvt_ltd_sheth_group.png" alt="Sheth Builders Pvt. Ltd. (Sheth Group)" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rajhans_group.png" alt="Rajhans Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/chheda_group.png" alt="Chheda Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/atul_projects.png" alt="Atul Projects" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/monarch_group.png" alt="Monarch Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dotom_realty.png" alt="Dotom Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dgs_group.png" alt="DGS Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/seven_eleven_construction_pvt_ltd.png" alt="Seven Eleven Construction Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sahakar_group.png" alt="Sahakar Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shraddha_group.png" alt="Shraddha Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/bhoomi_group.png" alt="Bhoomi Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/bhoomi_realty.png" alt="Bhoomi Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/mehta_group.png" alt="Mehta Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/heena_group_of_companies.png" alt="Heena Group of Companies" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/paradigm_friends_realtors_llp.png" alt="Paradigm Friends Realtors LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dedhia_group.png" alt="Dedhia Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vaibhav_laxmi.png" alt="Vaibhav Laxmi" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/mohini_group.png" alt="Mohini Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/konark_developers.png" alt="Konark Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/konark_shakti_developers.png" alt="Konark Shakti Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/n_rose_developers_pvt_ltd.png" alt="N. Rose Developers Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vas_infrastructure_ltd.png" alt="Vas Infrastructure Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rander_group.png" alt="Rander Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/samarpan_homes_developers.png" alt="Samarpan Homes &amp; Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/navkarmik_infra.png" alt="Navkarmik Infra" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/avvirahi.png" alt="Avvirahi" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shreeji_sharan_group_of_companies.png" alt="Shreeji Sharan Group of Companies" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/namo_realty.png" alt="Namo Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/jbr_housing_pvt_ltd.png" alt="JBR Housing Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/lmp_group.png" alt="LMP Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/dhabalia_enterprises.png" alt="Dhabalia Enterprises" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/alpine_infraheights_llp.png" alt="Alpine Infraheights LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/avishkar_developers.png" alt="Avishkar Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rite_evolve.png" alt="Rite Evolve" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/sanskruti_nirman.png" alt="Sanskruti Nirman" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/yamuna_innovative_spaces.png" alt="Yamuna Innovative Spaces" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/jet_build_developers.png" alt="Jet Build Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rakshi_developers_pvt_ltd.png" alt="Rakshi Developers Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/skyline_infraa.png" alt="Skyline Infraa" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/amar_group_of_companies.png" alt="Amar Group of Companies" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/jalaram_group.png" alt="Jalaram Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/mamtora_group.png" alt="Mamtora Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/smile_shelters_builders_developers.png" alt="Smile Shelters Builders &amp; Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/parsh_precious_lifestyles.png" alt="Parsh Precious Lifestyles" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/k_mehta_co.png" alt="K. Mehta &amp; Co." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/nutan_groups.png" alt="Nutan Groups" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/s_s_developers.png" alt="S.S. Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shiv_shakti_developers.png" alt="Shiv Shakti Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/navish_realty.png" alt="Navish Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/astavinayak_developers.png" alt="Astavinayak Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/nakasha_group.png" alt="Nakasha Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/d_v_group.png" alt="D. V. Group" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/rajputana_associates.png" alt="Rajputana Associates" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vidisha_real_estate_developers_pvt_ltd.png" alt="Vidisha Real Estate Developers Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shanti_enterprise.png" alt="Shanti Enterprise" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/cg_lifespace_llp.png" alt="CG Lifespace LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/vhs_lifespace_llp.png" alt="VHS Lifespace LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/di-an-are.png" alt="Di-aN-aRe" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shreeji_screen_filters_pvt_ltd.png" alt="Shreeji Screen &amp; Filters Pvt. Ltd." loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/yklc.png" alt="YKLC" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/soni_associates.png" alt="Soni &amp; Associates" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shree_hans_realtors_llp.png" alt="Shree Hans Realtors LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shree_varad_builders_developers_llp.png" alt="Shree Varad Builders &amp; Developers LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/shivoham_infrahomes_llp.png" alt="Shivoham Infrahomes LLP" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/brightmen_realty.png" alt="Brightmen Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/next_space_realty.png" alt="Next Space Realty" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/verticl.png" alt="Verticl" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/neo_smile_developers.png" alt="Neo Smile Developers" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/prime_smile_jv.png" alt="Prime Smile JV" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/paresh_asher_hiren_asher.png" alt="Paresh Asher &amp; Hiren Asher" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/IPSIT-Logo-01.png" alt="Ipsit" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/paintora.png" alt="Paintora" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/oro_classics.png" alt="Oro Classics" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/clients/iblue_baron_groups.png" alt="iBlue Baron Groups" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
+                <img src="assets/images/dovay_logo.png" alt="Dovoy" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
             </div>
         </div>
     </section>
@@ -3375,17 +3200,17 @@
             videoObserver.observe(midVideo);
         })();
 
-        // ── Ultra-Responsive Tap / Touch White Card Highlight for Both Marquee Tracks ──
+        // ── Ultra-Responsive Tap / Touch White Card Highlight for Company Logos ──
         (function() {
-            var section = document.querySelector('.clients-section');
-            if (!section) return;
+            var track = document.querySelector('.marquee-track');
+            if (!track) return;
 
             var activeTimer = null;
 
             function highlight(img) {
                 if (!img || img.tagName !== 'IMG') return;
 
-                var allLogos = section.querySelectorAll('.marquee-track img');
+                var allLogos = track.querySelectorAll('img');
                 for (var i = 0; i < allLogos.length; i++) {
                     allLogos[i].classList.remove('tapped-white');
                     allLogos[i].style.removeProperty('background-color');
@@ -3407,7 +3232,7 @@
                 }, 2200);
             }
 
-            var logos = section.querySelectorAll('.marquee-track img');
+            var logos = track.querySelectorAll('img');
             logos.forEach(function(img) {
                 function onActivate(e) {
                     highlight(img);
@@ -3418,18 +3243,21 @@
                 img.addEventListener('click', onActivate);
             });
 
-            function onSectionTouch(e) {
-                var touch = e.touches ? e.touches[0] : (e.changedTouches ? e.changedTouches[0] : e);
-                if (touch && touch.clientX) {
-                    var target = document.elementFromPoint(touch.clientX, touch.clientY);
-                    if (target && target.tagName === 'IMG' && target.closest('.marquee-track')) {
-                        highlight(target);
+            var section = document.querySelector('.clients-section');
+            if (section) {
+                function onSectionTouch(e) {
+                    var touch = e.touches ? e.touches[0] : (e.changedTouches ? e.changedTouches[0] : e);
+                    if (touch && touch.clientX) {
+                        var target = document.elementFromPoint(touch.clientX, touch.clientY);
+                        if (target && target.tagName === 'IMG' && target.closest('.marquee-track')) {
+                            highlight(target);
+                        }
                     }
                 }
+                section.addEventListener('touchstart', onSectionTouch, { passive: true, capture: true });
+                section.addEventListener('pointerdown', onSectionTouch, { passive: true, capture: true });
+                section.addEventListener('click', onSectionTouch, { capture: true });
             }
-            section.addEventListener('touchstart', onSectionTouch, { passive: true, capture: true });
-            section.addEventListener('pointerdown', onSectionTouch, { passive: true, capture: true });
-            section.addEventListener('click', onSectionTouch, { capture: true });
         })();
 
         // ── HOMEPAGE PROJECT DETAIL LIGHTBOX MODAL ENGINE ──
