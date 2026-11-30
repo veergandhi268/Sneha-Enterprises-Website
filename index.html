@@ -33,28 +33,48 @@
     <meta name="twitter:description" content="Sneha Enterprises is a premier 360° creative advertising and branding agency with 25+ years of excellence in mainline advertising, digital marketing, web design, and media production in Mumbai.">
     <meta name="twitter:image" content="https://www.snehaenterprises.in/assets/images/logo_icon.png">
 
-    <!-- Schema.org Organization & Advertising Agency Structured Data -->
+    <!-- Schema.org WebSite & Organization/AdvertisingAgency Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": ["Organization", "AdvertisingAgency"],
-      "name": "Sneha Enterprises",
-      "alternateName": "Sneha Enterprises Mumbai",
-      "url": "https://www.snehaenterprises.in",
-      "logo": "https://www.snehaenterprises.in/assets/images/logo_icon.png",
-      "image": "https://www.snehaenterprises.in/assets/images/logo_icon.png",
-      "description": "Sneha Enterprises is a premier 360° creative advertising and branding agency with 25+ years of excellence in mainline advertising, digital marketing, web design, and media production in Mumbai.",
-      "telephone": "+919820142199",
-      "email": "info@snehaenterprises.in",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Mumbai",
-        "addressRegion": "Maharashtra",
-        "addressCountry": "IN"
-      },
-      "sameAs": [
-        "https://www.facebook.com/share/15iHXZYsWQ/",
-        "https://www.instagram.com/snehaenterprises.in/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.snehaenterprises.in/#website",
+          "url": "https://www.snehaenterprises.in/",
+          "name": "Sneha Enterprises",
+          "alternateName": "Sneha Enterprises India",
+          "publisher": {
+            "@id": "https://www.snehaenterprises.in/#organization"
+          }
+        },
+        {
+          "@type": ["Organization", "AdvertisingAgency"],
+          "@id": "https://www.snehaenterprises.in/#organization",
+          "name": "Sneha Enterprises",
+          "alternateName": "Sneha Enterprises Mumbai",
+          "url": "https://www.snehaenterprises.in/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.snehaenterprises.in/assets/images/logo_icon.png"
+          },
+          "image": "https://www.snehaenterprises.in/assets/images/logo_icon.png",
+          "description": "Sneha Enterprises is a premier 360° creative advertising and branding agency with 25+ years of excellence in mainline advertising, digital marketing, web design, and media production in Mumbai.",
+          "telephone": "+919820142199",
+          "email": "info@snehaenterprises.in",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "203, Aparna, T. P. S. III, Near Veer Savarkar Garden, Borivali (W)",
+            "addressLocality": "Mumbai",
+            "addressRegion": "Maharashtra",
+            "postalCode": "400092",
+            "addressCountry": "IN"
+          },
+          "sameAs": [
+            "https://www.facebook.com/share/15iHXZYsWQ/",
+            "https://www.instagram.com/snehaenterprises.in/"
+          ]
+        }
       ]
     }
     </script>
