@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /wp-includes/
+Disallow: /wp-json/
+Disallow: /xmlrpc.php
 
 # Allow all favicon and logo crawlers explicitly
 User-agent: Googlebot-Image
