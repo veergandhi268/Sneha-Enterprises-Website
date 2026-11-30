@@ -821,6 +821,13 @@
             backface-visibility: hidden;
         }
 
+        .marquee-track.marquee-reset {
+            -webkit-animation: none !important;
+            animation: none !important;
+            -webkit-transform: translate3d(-50%, 0, 0) !important;
+            transform: translate3d(-50%, 0, 0) !important;
+        }
+
         .marquee-track img {
             height: 56px;
             width: auto;
@@ -2590,7 +2597,7 @@
     <section class="clients-section">
         <h2>Trusted By</h2>
         <div class="marquee-container">
-            <div class="marquee-track">
+            <div class="marquee-track marquee-reset">
                 <!-- Sequence 1 -->
                 <img src="assets/images/dovay_logo.png" alt="Dovoy" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
                 <img src="assets/images/clients/iblue_baron_groups.png" alt="iBlue Baron Groups" loading="eager" tabindex="0" role="button" ontouchstart="highlightMarquee(this)" onpointerdown="highlightMarquee(this)" onclick="highlightMarquee(this)">
@@ -3150,6 +3157,32 @@
         if (wcuContainer) {
             observer.observe(wcuContainer);
         }
+
+        // Start client marquee from beginning when user reaches section, and reset when they leave so it restarts on return
+        (function() {
+            const clientsSection = document.querySelector('.clients-section');
+            const marqueeTrack = document.querySelector('.marquee-track');
+            if (!clientsSection || !marqueeTrack) return;
+
+            if (!('IntersectionObserver' in window)) {
+                marqueeTrack.classList.remove('marquee-reset');
+                return;
+            }
+
+            const marqueeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        marqueeTrack.classList.add('marquee-reset');
+                        void marqueeTrack.offsetWidth;
+                        marqueeTrack.classList.remove('marquee-reset');
+                    } else {
+                        marqueeTrack.classList.add('marquee-reset');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            marqueeObserver.observe(clientsSection);
+        })();
 
         // ── Featured Projects Staggered Reveal Animation ──
         (function() {
