@@ -599,10 +599,29 @@
             transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
             filter: brightness(0.96) contrast(1.02);
         }
-        .card-img-container img[src$=".png"] {
+        .card-img-container img.thumb-logo {
             object-fit: contain;
-            padding: 32px;
-            background: linear-gradient(145deg, #120d04 0%, #060400 100%);
+            padding: 28px;
+            background: radial-gradient(circle at center, #ffffff 0%, #f6eed6 100%);
+        }
+        .card-img-container img.thumb-photo {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card-seq-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 3;
+            background: rgba(13, 9, 0, 0.85);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            backdrop-filter: blur(6px);
         }
         .portfolio-card:hover .card-img-container img {
             transform: scale(1.06);
@@ -623,13 +642,13 @@
 
         .card-header-line {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: flex-start;
-            gap: 12px;
+            gap: 6px;
         }
         .card-proj-title {
             font-family: 'Bodoni Moda', serif;
-            font-size: 1.45rem;
+            font-size: 1.38rem;
             font-weight: 700;
             color: #fff;
             line-height: 1.25;
@@ -639,17 +658,17 @@
             color: var(--gold-light);
         }
         .card-client-badge {
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             color: var(--gold-light);
             font-weight: 600;
             letter-spacing: 0.8px;
             text-transform: uppercase;
             background: rgba(212,175,55,0.1);
-            padding: 4px 12px;
-            border-radius: 12px;
-            white-space: nowrap;
+            padding: 4px 10px;
+            border-radius: 10px;
+            line-height: 1.3;
+            max-width: 100%;
             border: 1px solid rgba(212,175,55,0.25);
-            flex-shrink: 0;
         }
 
         /* Work Done Specific Pills (No generic Brand Development / Print Design dark masks) */
@@ -949,6 +968,99 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.6);
         }
         
+        /* Sequential Next / Prev Project Navigator */
+        .modal-seq-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 20px 24px;
+            margin: 10px 0 10px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(20, 14, 3, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 16px;
+        }
+        .seq-btn {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            text-align: left;
+            max-width: 44%;
+            font-family: inherit;
+        }
+        .seq-btn:hover:not(:disabled) {
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+        }
+        .seq-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+        .seq-btn-next {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0d0900;
+            border-color: var(--gold-light);
+            text-align: right;
+            margin-left: auto;
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.35);
+        }
+        .seq-btn-next:hover:not(:disabled) {
+            box-shadow: 0 10px 30px rgba(229, 193, 88, 0.65);
+        }
+        .seq-btn-dir {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+        .seq-btn-name {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .seq-progress-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .modal-seq-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #0d0900;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 680px) {
+            .modal-seq-nav { flex-direction: column; align-items: stretch; padding: 14px; }
+            .seq-btn { max-width: 100%; width: 100%; }
+            .seq-btn-next { text-align: left; }
+            .seq-progress-badge { text-align: center; }
+        }
+
         /* Similar Projects inside Modal */
         .modal-similar-section {
             margin-top: 50px;
@@ -1519,6 +1631,7 @@
                 <button class="filter-btn" data-category="real-estate">Real Estate &amp; Living</button>
                 <button class="filter-btn" data-category="luxury">Luxury &amp; Fine Jewelry</button>
                 <button class="filter-btn" data-category="corporate">Corporate &amp; Pharma</button>
+                <button class="filter-btn" data-category="exhibition">Exhibition Stalls</button>
                 <button class="filter-btn" data-category="print-digital">Print &amp; Campaigns</button>
             </div>
             <div class="search-box">
@@ -1531,7 +1644,7 @@
     <!-- Main Portfolio Grid (Optimized Bento Layout) -->
     <section class="portfolio-section">
         <div class="section-header">
-            <span class="section-tag">Featured Works</span>
+            <span class="section-tag">67 Projects &bull; Complete Agency Showcase</span>
             <h2 class="section-title">Accelerating Technology &amp; Creativity Together</h2>
         </div>
 
@@ -1638,6 +1751,7 @@
             <button class="modal-close" id="modal-close">&times;</button>
             <div class="modal-body">
                 <div class="modal-header">
+                    <span class="modal-seq-badge" id="modal-seq-badge">Project 1 of 67</span>
                     <h2 class="modal-title" id="modal-title">Project Title</h2>
                     <div class="modal-meta">
                         <span id="modal-client"><strong>Client:</strong> Client Name</span>
@@ -1648,9 +1762,14 @@
                     <!-- Dynamic local images -->
                 </div>
                 
+                <!-- Sequential Next / Previous Project Prompt -->
+                <div class="modal-seq-nav" id="modal-seq-nav">
+                    <!-- Dynamically populated sequential Next & Prev controls -->
+                </div>
+
                 <!-- Similar Projects Section at Bottom of Opened Project -->
                 <div class="modal-similar-section">
-                    <h3 class="similar-heading">Similar Projects</h3>
+                    <h3 class="similar-heading">Continue Exploring</h3>
                     <div class="similar-grid" id="modal-similar-grid">
                         <!-- Dynamic Similar Project Cards -->
                     </div>
@@ -2130,27 +2249,1197 @@
                     "assets/images/portfolio/SEASON-BY-JAWHARA.jpg"
                 ],
                 similar: ["ambaram-live-the-high-life", "alpine_primo", "shreeji"]
+            },
+            "ng-eclat": {
+                            "slug": "ng-eclat",
+                            "title": "NG Eclat",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Brand Development",
+                                            "Luxury Brochure",
+                                            "Carry Bag",
+                                            "Site Hoarding & Branding"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_02.jpg",
+                                            "assets/images/portfolio/projects/page_03.jpg"
+                            ],
+                            "similar": []
+            },
+            "ocean-breeze": {
+                            "slug": "ocean-breeze",
+                            "title": "Ocean Breeze",
+                            "client": "Bhairav Smile Infraprojects",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Brand Development",
+                                            "Brochure & Carry Bag",
+                                            "Sales Lounge Hoarding",
+                                            "On-Site Branding"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/ocean_breeze_bhairav.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_04.jpg",
+                                            "assets/images/portfolio/projects/page_05.jpg"
+                            ],
+                            "similar": []
+            },
+            "belmonte-corner": {
+                            "slug": "belmonte-corner",
+                            "title": "Belmonte Corner",
+                            "client": "Neo Smile Developers",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Real Estate Identity",
+                                            "Luxury Brochure & Bag",
+                                            "Illuminated Site Signage",
+                                            "Facade Branding"
+                            ],
+                            "thumbnail": "assets/images/clients/neo_smile_developers.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_06.jpg",
+                                            "assets/images/portfolio/projects/page_07.jpg"
+                            ],
+                            "similar": []
+            },
+            "ng-valencia": {
+                            "slug": "ng-valencia",
+                            "title": "NG Valencia",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Brand Development",
+                                            "Sales Brochure",
+                                            "Carry Bag & Hoarding",
+                                            "Site Display Walls"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_08.jpg",
+                                            "assets/images/portfolio/projects/page_09.jpg"
+                            ],
+                            "similar": []
+            },
+            "om-samarpan": {
+                            "slug": "om-samarpan",
+                            "title": "Om Samarpan",
+                            "client": "K. Mehta & Co.",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Project Identity",
+                                            "Architectural Brochure",
+                                            "Hoarding Design",
+                                            "Lobby & Gym Signage"
+                            ],
+                            "thumbnail": "assets/images/clients/k_mehta_co.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_10.jpg",
+                                            "assets/images/portfolio/projects/page_11.jpg"
+                            ],
+                            "similar": []
+            },
+            "shree-rasraj-tower": {
+                            "slug": "shree-rasraj-tower",
+                            "title": "Shree Rasraj Tower",
+                            "client": "K. Mehta & Co.",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Luxury Brochure & Bag",
+                                            "Project Hoarding",
+                                            "3D Metal Signage",
+                                            "Amenity Interior Wall"
+                            ],
+                            "thumbnail": "assets/images/clients/k_mehta_co.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_12.jpg",
+                                            "assets/images/portfolio/projects/page_13.jpg"
+                            ],
+                            "similar": []
+            },
+            "dotom-domain": {
+                            "slug": "dotom-domain",
+                            "title": "Domain",
+                            "client": "Dotom Realty",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Brand Identity",
+                                            "Mobile UI Showcase",
+                                            "Luxury Brochure",
+                                            "Sales Office & Hoardings"
+                            ],
+                            "thumbnail": "assets/images/clients/dotom_realty.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_14.jpg",
+                                            "assets/images/portfolio/projects/page_15.jpg"
+                            ],
+                            "similar": []
+            },
+            "emerald-borivali": {
+                            "slug": "emerald-borivali",
+                            "title": "Emerald",
+                            "client": "Smile Shelters Builders & Developers",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Luxury Brochure Design",
+                                            "Foil Carry Bag",
+                                            "Brand Storytelling"
+                            ],
+                            "thumbnail": "assets/images/clients/smile_shelters_builders_developers.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_16.jpg"
+                            ],
+                            "similar": []
+            },
+            "jalaram-enclave": {
+                            "slug": "jalaram-enclave",
+                            "title": "Jalaram Enclave",
+                            "client": "Jalaram Group",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Outdoor Site Hoardings",
+                                            "3D Lit Signage",
+                                            "Boundary Wall Branding"
+                            ],
+                            "thumbnail": "assets/images/clients/jalaram_group.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_17.jpg"
+                            ],
+                            "similar": []
+            },
+            "aaradhya-residences": {
+                            "slug": "aaradhya-residences",
+                            "title": "Aaradhya",
+                            "client": "Aaradhya Residences",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Architectural Site Elevation",
+                                            "LED Backlit Lettering",
+                                            "Coming Soon Facade"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/aaradhya.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_18.jpg"
+                            ],
+                            "similar": []
+            },
+            "atul-tower-skyline": {
+                            "slug": "atul-tower-skyline",
+                            "title": "Atul Tower",
+                            "client": "Skyline Infraa",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "3D Lit Facade",
+                                            "Perimeter Hoarding",
+                                            "Project Visual Boards"
+                            ],
+                            "thumbnail": "assets/images/clients/skyline_infraa.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_19.jpg"
+                            ],
+                            "similar": []
+            },
+            "shiv-sneh": {
+                            "slug": "shiv-sneh",
+                            "title": "Shiv Sneh",
+                            "client": "Navkarmik Infra",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Site Branding",
+                                            "3D Lit Project Name",
+                                            "Track Record Wall Displays"
+                            ],
+                            "thumbnail": "assets/images/clients/navkarmik_infra.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_20.jpg"
+                            ],
+                            "similar": []
+            },
+            "codename-tathaastu": {
+                            "slug": "codename-tathaastu",
+                            "title": "Codename Tathaastu",
+                            "client": "Navkarmik Infra",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Launch Campaign Hoarding",
+                                            "Exterior Wall Cladding",
+                                            "Teaser Signage"
+                            ],
+                            "thumbnail": "assets/images/clients/navkarmik_infra.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_21.jpg"
+                            ],
+                            "similar": []
+            },
+            "shiv-laj": {
+                            "slug": "shiv-laj",
+                            "title": "Shiv Laj",
+                            "client": "Navkarmik Infra",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Outdoor Site Branding",
+                                            "Amenities Showcase Wall",
+                                            "Lit Signage"
+                            ],
+                            "thumbnail": "assets/images/clients/navkarmik_infra.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_22.jpg"
+                            ],
+                            "similar": []
+            },
+            "trivikram-residency": {
+                            "slug": "trivikram-residency",
+                            "title": "Trivikram Residency",
+                            "client": "Balajee",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Wooden Panel Cladding",
+                                            "Golden 3D Lettering",
+                                            "Site Hoarding Gallery"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/trivikram_residency.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_23.jpg"
+                            ],
+                            "similar": []
+            },
+            "the-erica": {
+                            "slug": "the-erica",
+                            "title": "The Erica",
+                            "client": "Hindustan Realty Limited",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Elevation Banner",
+                                            "3D Metal Emblem",
+                                            "Project Feature Displays"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/the_erica_hindustan.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_24.jpg"
+                            ],
+                            "similar": []
+            },
+            "sheetal-ekta": {
+                            "slug": "sheetal-ekta",
+                            "title": "Sheetal Ekta",
+                            "client": "DGS Group",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Green Wall Signage",
+                                            "Campaign Hoardings",
+                                            "Site Perimeter Display"
+                            ],
+                            "thumbnail": "assets/images/clients/dgs_group.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_25.jpg"
+                            ],
+                            "similar": []
+            },
+            "ng-royal-park": {
+                            "slug": "ng-royal-park",
+                            "title": "NG Royal Park",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Entrance Arch Branding",
+                                            "Stainless Steel Lettering",
+                                            "Outdoor Banners"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_26.jpg"
+                            ],
+                            "similar": []
+            },
+            "ng-grand-plaza": {
+                            "slug": "ng-grand-plaza",
+                            "title": "NG Grand Plaza",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Totem Pylon Signage",
+                                            "Tower Entry Pillars",
+                                            "Perimeter Hoarding"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_27.jpg"
+                            ],
+                            "similar": []
+            },
+            "ng-platinum-city": {
+                            "slug": "ng-platinum-city",
+                            "title": "NG Platinum City",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Backlit Pole Kiosks",
+                                            "Township Lifestyle Boards",
+                                            "Boundary Branding"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_28.jpg"
+                            ],
+                            "similar": []
+            },
+            "sanskruti-vrushi": {
+                            "slug": "sanskruti-vrushi",
+                            "title": "Sanskruti Vrushi",
+                            "client": "Sanskruti Nirman",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "High-Impact Road Hoardings",
+                                            "Lifestyle Illustration Campaign",
+                                            "Lit Tower Display"
+                            ],
+                            "thumbnail": "assets/images/clients/sanskruti_nirman.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_29.jpg"
+                            ],
+                            "similar": []
+            },
+            "aura-biplex": {
+                            "slug": "aura-biplex",
+                            "title": "Aura Biplex",
+                            "client": "Bhoomi Realty & Nilkamal",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "corporate",
+                                            "exhibition"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Rooftop Building Signage",
+                                            "Property Expo Pavilion",
+                                            "Sales Booth Design"
+                            ],
+                            "thumbnail": "assets/images/clients/bhoomi_realty.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_30.jpg"
+                            ],
+                            "similar": []
+            },
+            "regenta-central-harsha": {
+                            "slug": "regenta-central-harsha",
+                            "title": "Regenta Central, Harsha \u2013 Vapi",
+                            "client": "Royal Orchid Hotels Ltd.",
+                            "filterCategories": [
+                                            "corporate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Hotel Facade Identity",
+                                            "LED Illuminated Monolith",
+                                            "Interior Lobby & Restaurant Branding"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/regenta_central_harsha.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_31.jpg"
+                            ],
+                            "similar": []
+            },
+            "manorama-empress": {
+                            "slug": "manorama-empress",
+                            "title": "Manorama Empress",
+                            "client": "Yamuna Innovative Spaces",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "LED Halo Site Wall",
+                                            "Vertical Garden Sign",
+                                            "Amenity Campaign Banners"
+                            ],
+                            "thumbnail": "assets/images/clients/yamuna_innovative_spaces.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_32.jpg"
+                            ],
+                            "similar": []
+            },
+            "sanjar-oneworld": {
+                            "slug": "sanjar-oneworld",
+                            "title": "OneWorld Commercial Business Centre",
+                            "client": "Sanjar",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Commercial Tower Branding",
+                                            "Long-Span Perimeter Wraps",
+                                            "Office Showcase Signage"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/sanjar_oneworld.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_33.jpg"
+                            ],
+                            "similar": []
+            },
+            "northern-hills": {
+                            "slug": "northern-hills",
+                            "title": "Northern Hills",
+                            "client": "N. Rose Developers Pvt. Ltd.",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Sales Galleria Branding",
+                                            "Reception Wall Logo",
+                                            "Massive Skyline Hoardings"
+                            ],
+                            "thumbnail": "assets/images/clients/n_rose_developers_pvt_ltd.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_34.jpg"
+                            ],
+                            "similar": []
+            },
+            "66-palazzio": {
+                            "slug": "66-palazzio",
+                            "title": "66 Palazzio",
+                            "client": "Parsh Group",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Green Wall Identity",
+                                            "Tower Render Display",
+                                            "Outdoor Sales Hoardings"
+                            ],
+                            "thumbnail": "assets/images/clients/parsh_precious_lifestyles.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_35.jpg"
+                            ],
+                            "similar": []
+            },
+            "one-marina": {
+                            "slug": "one-marina",
+                            "title": "One Marina",
+                            "client": "Sheth Creators & YM Infra",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Backlit Green Wall Co-Branding",
+                                            "Acrylic & Metal 3D Logos",
+                                            "Day & Night Signage"
+                            ],
+                            "thumbnail": "assets/images/clients/sheth_creators.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_36.jpg"
+                            ],
+                            "similar": []
+            },
+            "auris-serenity": {
+                            "slug": "auris-serenity",
+                            "title": "Auris Serenity",
+                            "client": "Sheth Creators",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Mega Site Hoardings",
+                                            "Backlit Brand Towers",
+                                            "Perimeter Gallery Display"
+                            ],
+                            "thumbnail": "assets/images/clients/sheth_creators.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_37.jpg"
+                            ],
+                            "similar": []
+            },
+            "irene-malad": {
+                            "slug": "irene-malad",
+                            "title": "Irene",
+                            "client": "Sheth Creators & Sun-Vision",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Project Launch Hoardings",
+                                            "Co-Branded Perimeter Wall",
+                                            "Site Sales Messaging"
+                            ],
+                            "thumbnail": "assets/images/clients/sheth_creators.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_38.jpg"
+                            ],
+                            "similar": []
+            },
+            "kabra-centroid": {
+                            "slug": "kabra-centroid",
+                            "title": "Kabra Centroid",
+                            "client": "Kabra Group",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "BKC Annexe Branding",
+                                            "Illuminated Metal Facade",
+                                            "Wayfinding & Feature Walls"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/kabra_centroid.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_39.jpg"
+                            ],
+                            "similar": []
+            },
+            "aishwarya-heights": {
+                            "slug": "aishwarya-heights",
+                            "title": "Aishwarya Heights",
+                            "client": "NICCO Builder",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Sales Campaign Banners",
+                                            "Lobby Wall Graphics",
+                                            "Lift Lobby Signage"
+                            ],
+                            "thumbnail": "assets/images/clients/nicco.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_40.jpg"
+                            ],
+                            "similar": []
+            },
+            "triumph-tower": {
+                            "slug": "triumph-tower",
+                            "title": "Triumph Tower",
+                            "client": "NICCO Builder",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Sales Office Interior Wall",
+                                            "Lifestyle Amenities Display",
+                                            "Outdoor Elevation Hoarding"
+                            ],
+                            "thumbnail": "assets/images/clients/nicco.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_41.jpg"
+                            ],
+                            "similar": []
+            },
+            "ng-hill-crest": {
+                            "slug": "ng-hill-crest",
+                            "title": "NG Hill Crest",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "print-digital"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Mira Road Site Hoardings",
+                                            "Glass Etching Reception",
+                                            "Elevation Display Walls"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_42.jpg"
+                            ],
+                            "similar": []
+            },
+            "shreeji-paradise": {
+                            "slug": "shreeji-paradise",
+                            "title": "Shreeji Paradise",
+                            "client": "Shreeji Sharan",
+                            "filterCategories": [
+                                            "real-estate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "3D Golden Lobby Branding",
+                                            "Glass Facade Graphics",
+                                            "Amenity & Gallery Frames"
+                            ],
+                            "thumbnail": "assets/images/clients/shreeji_sharan_group_of_companies.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/page_43.jpg"
+                            ],
+                            "similar": []
+            },
+            "amazon-alexa-stall": {
+                            "slug": "amazon-alexa-stall",
+                            "title": "Amazon Alexa Pavilion",
+                            "client": "Amazon Alexa",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Exhibition Stall Design",
+                                            "3D Concept Modeling",
+                                            "Live On-Ground Fabrication"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/amazon_alexa.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_amazon-alexa_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_amazon-alexa_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "balaji-graphics-stall": {
+                            "slug": "balaji-graphics-stall",
+                            "title": "Balaji Graphics Expo Stall",
+                            "client": "Jay Balaji Graphics",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Exhibition Stall Design",
+                                            "3D Wooden Showcase",
+                                            "Turnkey Trade Fair Build"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/balaji_graphics.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_balaji-graphics_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_balaji-graphics_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "micro-tec-stall": {
+                            "slug": "micro-tec-stall",
+                            "title": "Micro-tec Machinery Stall",
+                            "client": "Micro-tec Co., Ltd.",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Exhibition Stall Design",
+                                            "3D Industrial Booth",
+                                            "On-Site Fabrication & Lighting"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/micro_tec.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_micro-tec_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_micro-tec_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "grafica-flextronica-stall": {
+                            "slug": "grafica-flextronica-stall",
+                            "title": "Grafica Flextronica Stall",
+                            "client": "Grafica Flextronica",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Mega Expo Pavilion",
+                                            "3D Booth Architecture",
+                                            "Live Machine Display Setup"
+                            ],
+                            "thumbnail": "assets/images/clients/grafica_flextronica.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_grafica-flextronica-stall_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_grafica-flextronica-stall_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "rohan-cards-printers-stall": {
+                            "slug": "rohan-cards-printers-stall",
+                            "title": "Rohan Cards & Printers Stall",
+                            "client": "Rohan Cards & Printers Pvt. Ltd.",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Large-Span Trade Booth",
+                                            "3D Visualizer & Graphics",
+                                            "Actual Expo Execution"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/rohan_cards.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_rohan-cards-printers_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_rohan-cards-printers_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "kunal-enterprise-stall": {
+                            "slug": "kunal-enterprise-stall",
+                            "title": "Kunal Enterprise (Sakurai) Stall",
+                            "client": "Kunal Enterprise",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Exhibition Stall Design",
+                                            "Hexagonal Feature Displays",
+                                            "Turnkey Expo Fabrication"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/kunal_enterprise.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_kunal-enterprise_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_kunal-enterprise_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "upm-heat-shrink-stall": {
+                            "slug": "upm-heat-shrink-stall",
+                            "title": "UPM Heat Shrink India Stall",
+                            "client": "UPM Heat Shrink India Pvt. Ltd.",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Exhibition Stall Design",
+                                            "LED Edge Lighting",
+                                            "3D & Actual Execution"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/upm_heat_shrink.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_upm-heat-shrink_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_upm-heat-shrink_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "siddhi-stall": {
+                            "slug": "siddhi-stall",
+                            "title": "Siddhi Cables & Heat Shrink Stall",
+                            "client": "Siddhi",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Dual-Face Trade Pavilion",
+                                            "Product Display Panels",
+                                            "Actual Expo Fabrication"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/siddhi.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_siddhi_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_siddhi_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "sun-impex-stall": {
+                            "slug": "sun-impex-stall",
+                            "title": "Sun Impex Diamond Pavilion",
+                            "client": "Sun Impex",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Luxury Jewelry Stall",
+                                            "Custom Vitrine Counters",
+                                            "Illuminated Arch Fabrication"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/sun_impex.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_sun-impex_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_sun-impex_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "vas-infrastructure-stall": {
+                            "slug": "vas-infrastructure-stall",
+                            "title": "Vas Infrastructure Expo Stall",
+                            "client": "Vas Infrastructure Ltd.",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "real-estate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Real Estate Property Booth",
+                                            "Bamboo & Glow Reception",
+                                            "3D Render to Reality"
+                            ],
+                            "thumbnail": "assets/images/clients/vas_infrastructure_ltd.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_vas-infrastructure-stall_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_vas-infrastructure-stall_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "ravi-group-stall": {
+                            "slug": "ravi-group-stall",
+                            "title": "Ravi Group \u2013 Gaurav Discovery Stall",
+                            "client": "Ravi Group",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "real-estate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Property Expo Lounge",
+                                            "Large Tower Backdrops",
+                                            "Client Discussion Zone Build"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/ravi_group.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_ravi-group-the-era_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_ravi-group-the-era_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "thakur-realty-stall": {
+                            "slug": "thakur-realty-stall",
+                            "title": "Thakur Realty Property Pavilion",
+                            "client": "Thakur Realty",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "real-estate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Exhibition Stall Design",
+                                            "Lifestyle Amenity Panels",
+                                            "3D Concept & Actual Build"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/thakur_realty.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_thakur-realty_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_thakur-realty_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "bhoomi-nilkanth-stall": {
+                            "slug": "bhoomi-nilkanth-stall",
+                            "title": "Bhoomi Realty & Nilkanth Pavilion",
+                            "client": "Bhoomi Realty & Nilkamal",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "real-estate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Double-Height Expo Booth",
+                                            "Curved LED Cove Fascia",
+                                            "3D & Live Execution"
+                            ],
+                            "thumbnail": "assets/images/clients/bhoomi_realty.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "sunteck-realty-stall": {
+                            "slug": "sunteck-realty-stall",
+                            "title": "Sunteck Realty Exhibition Stall",
+                            "client": "Sunteck Realty",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "real-estate",
+                                            "luxury"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Minimalist Luxury Pavilion",
+                                            "Western Suburbs Portfolio Wall",
+                                            "3D Design & Live Build"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/sunteck_realty.svg",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_sunteck-realty_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_sunteck-realty_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "rna-builders-stall": {
+                            "slug": "rna-builders-stall",
+                            "title": "RNA Builders NG Property Stall",
+                            "client": "RNA Builders NG",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "real-estate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Property Expo Stall",
+                                            "Backlit Project Translights",
+                                            "3D Render to Fabrication"
+                            ],
+                            "thumbnail": "assets/images/RNA.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_rna-builders-stall_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_rna-builders-stall_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "jn-arora-group-stall": {
+                            "slug": "jn-arora-group-stall",
+                            "title": "J. N. Arora Group Exhibition Stall",
+                            "client": "J. N. Arora Group",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Vertical Tower Expo Structure",
+                                            "Product Showcase Shelving",
+                                            "3D & Actual Build"
+                            ],
+                            "thumbnail": "assets/images/portfolio/logos/jn_arora_group.png",
+                            "thumbMode": "photo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_jn-arora-group_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_jn-arora-group_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "felder-group-india-stall": {
+                            "slug": "felder-group-india-stall",
+                            "title": "Felder Group India Pavilion",
+                            "client": "Felder Group India",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Two-Tier Woodworking Pavilion",
+                                            "Red Glow Cove Fascia",
+                                            "Turnkey Trade Fair Build"
+                            ],
+                            "thumbnail": "assets/images/clients/felder_group.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_felder-group-india_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_felder-group-india_view2.jpg"
+                            ],
+                            "similar": []
+            },
+            "cruise-air-conditioners-stall": {
+                            "slug": "cruise-air-conditioners-stall",
+                            "title": "Cruise Air Conditioners Pavilion",
+                            "client": "Cruise Appliances",
+                            "filterCategories": [
+                                            "exhibition",
+                                            "corporate"
+                            ],
+                            "layoutClass": "bento-standard",
+                            "workDone": [
+                                            "Archway Expo Structure",
+                                            "AC Product Pedestals",
+                                            "3D Concept & Actual Build"
+                            ],
+                            "thumbnail": "assets/images/clients/cruise.png",
+                            "thumbMode": "logo",
+                            "gallery": [
+                                            "assets/images/portfolio/projects/stall_cruise-air-conditioners_view1.jpg",
+                                            "assets/images/portfolio/projects/stall_cruise-air-conditioners_view2.jpg"
+                            ],
+                            "similar": []
             }
         };
+
+        // Sequential ordered list of all projects (1 -> 67)
+        const projectList = Object.values(projectsData);
+
+        // Auto-wire sequential next/up-next cards for any project without explicit similar picks
+        projectList.forEach((proj, idx) => {
+            if (!proj.similar || proj.similar.length === 0) {
+                const next1 = projectList[(idx + 1) % projectList.length].slug;
+                const next2 = projectList[(idx + 2) % projectList.length].slug;
+                const next3 = projectList[(idx + 3) % projectList.length].slug;
+                proj.similar = [next1, next2, next3];
+            }
+        });
 
         // Render Cards into Uniform Grid
         const grid = document.getElementById('portfolio-grid');
         function renderCards() {
-            grid.innerHTML = Object.values(projectsData).map(p => `
+            grid.innerHTML = projectList.map((p, idx) => {
+                const thumbClass = p.thumbMode === 'logo' ? 'thumb-logo' : (p.thumbMode === 'photo' ? 'thumb-photo' : (p.thumbnail.endsWith('.png') && p.slug === 'wockhardt' ? 'thumb-logo' : 'thumb-photo'));
+                const numLabel = String(idx + 1).padStart(2, '0');
+                return `
                 <div class="portfolio-card" data-slug="${p.slug}" data-categories="${p.filterCategories.join(' ')}" data-title="${p.title}" data-client="${p.client}">
                     <div class="card-img-container">
-                        <img src="${p.thumbnail}" alt="${p.title}">
+                        <span class="card-seq-pill">#${numLabel}</span>
+                        <img src="${p.thumbnail}" alt="${p.title} - ${p.client}" class="${thumbClass}" loading="${idx < 9 ? 'eager' : 'lazy'}" decoding="async">
                     </div>
                     <div class="card-details-panel">
+                        <div class="card-header-line">
+                            <h3 class="card-proj-title">${p.title}</h3>
+                            <span class="card-client-badge">${p.client}</span>
+                        </div>
                         <div class="work-done-container">
                             ${p.workDone.map(item => `<span class="work-done-pill">${item}</span>`).join('')}
                         </div>
                         <div class="card-action-bar">
-                            <span class="view-case-btn">Explore Work Showcase &rarr;</span>
+                            <span class="view-case-btn">Explore Project #${idx + 1} &rarr;</span>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
 
             attachCardEvents();
         }
@@ -2210,28 +3499,64 @@
         const modalCategory = document.getElementById('modal-category');
         const modalGallery = document.getElementById('modal-gallery');
         const modalSimilarGrid = document.getElementById('modal-similar-grid');
+        const modalSeqBadge = document.getElementById('modal-seq-badge');
+        const modalSeqNav = document.getElementById('modal-seq-nav');
+        let currentModalIdx = 0;
 
         function openProjectModal(slug) {
-            const p = projectsData[slug];
-            if (!p) return;
+            const idx = projectList.findIndex(item => item.slug === slug);
+            if (idx === -1) return;
+            const p = projectList[idx];
+            currentModalIdx = idx;
+            const total = projectList.length;
+
+            if (modalSeqBadge) {
+                modalSeqBadge.textContent = `Project ${idx + 1} of ${total}`;
+            }
 
             modalTitle.textContent = p.title;
             modalClient.innerHTML = `<strong>Client:</strong> ${p.client}`;
             modalCategory.innerHTML = `<strong>Work Delivered:</strong> ${p.workDone.map(w => `<span class="work-done-pill">${w}</span>`).join(' ')}`;
 
             // Render all local gallery images
-            modalGallery.innerHTML = p.gallery.map(img => `<img src="${img}" alt="${p.title}">`).join('');
+            modalGallery.innerHTML = p.gallery.map((img, i) => `<img src="${img}" alt="${p.title} - Showcase ${i + 1}" loading="eager" decoding="async">`).join('');
 
-            // Render Similar Projects at bottom of opened project
+            // Render Sequential Next / Previous Navigator (Project 1 -> Project 2 -> ... -> Project N)
+            if (modalSeqNav) {
+                const prevProj = idx > 0 ? projectList[idx - 1] : null;
+                const nextProj = idx < total - 1 ? projectList[idx + 1] : projectList[0];
+                const nextLabel = idx < total - 1 ? `Go to Next Project (#${idx + 2}) &rarr;` : `Back to First Project (#1) &#8635;`;
+                const prevHtml = prevProj
+                    ? `<button type="button" class="seq-btn seq-btn-prev" onclick="openProjectModal('${prevProj.slug}')">
+                           <span class="seq-btn-dir">&larr; Previous Project (#${idx})</span>
+                           <span class="seq-btn-name">${prevProj.title}</span>
+                       </button>`
+                    : `<button type="button" class="seq-btn seq-btn-prev" disabled>
+                           <span class="seq-btn-dir">Start of Portfolio</span>
+                           <span class="seq-btn-name">Project #1 of ${total}</span>
+                       </button>`;
+
+                const nextHtml = `<button type="button" class="seq-btn seq-btn-next" onclick="openProjectModal('${nextProj.slug}')">
+                    <span class="seq-btn-dir">${nextLabel}</span>
+                    <span class="seq-btn-name">${nextProj.title} &mdash; ${nextProj.client}</span>
+                </button>`;
+
+                modalSeqNav.innerHTML = `${prevHtml}<span class="seq-progress-badge">${idx + 1} / ${total}</span>${nextHtml}`;
+            }
+
+            // Render Similar / Up Next Cards
             const simCardsHtml = p.similar.map(simSlug => {
-                const simProj = projectsData[simSlug];
+                const simIdx = projectList.findIndex(item => item.slug === simSlug);
+                const simProj = projectList[simIdx];
                 if (!simProj) return '';
+                const isLogo = simProj.thumbMode === 'logo' || (simProj.thumbnail.endsWith('.png') && simProj.slug === 'wockhardt');
+                const imgStyle = isLogo ? 'style="object-fit:contain;padding:18px;background:radial-gradient(circle at center,#fff 0%,#f6eed6 100%);"' : '';
                 return `
                     <div class="similar-card" onclick="openProjectModal('${simProj.slug}')">
-                        <img src="${simProj.thumbnail}" alt="${simProj.title}" class="similar-card-img">
+                        <img src="${simProj.thumbnail}" alt="${simProj.title}" class="similar-card-img" ${imgStyle}>
                         <div class="similar-card-body">
-                            <h4 class="similar-card-title">${simProj.title}</h4>
-                            <div class="similar-card-cat">${simProj.workDone[0]}</div>
+                            <h4 class="similar-card-title">#${simIdx + 1} ${simProj.title}</h4>
+                            <div class="similar-card-cat">${simProj.client} &bull; ${simProj.workDone[0]}</div>
                         </div>
                     </div>
                 `;
@@ -2241,12 +3566,41 @@
 
             modal.classList.add('active');
             modal.querySelector('.modal-container').scrollTop = 0;
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + p.slug);
+            }
         }
 
-        modalClose.addEventListener('click', () => modal.classList.remove('active'));
+        function closeProjectModal() {
+            modal.classList.remove('active');
+            if (window.history && window.history.replaceState && window.location.hash) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+        }
+
+        modalClose.addEventListener('click', closeProjectModal);
         modal.addEventListener('click', e => {
-            if (e.target === modal) modal.classList.remove('active');
+            if (e.target === modal) closeProjectModal();
         });
+        document.addEventListener('keydown', e => {
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') {
+                closeProjectModal();
+            } else if (e.key === 'ArrowRight') {
+                const nextProj = projectList[(currentModalIdx + 1) % projectList.length];
+                openProjectModal(nextProj.slug);
+            } else if (e.key === 'ArrowLeft' && currentModalIdx > 0) {
+                openProjectModal(projectList[currentModalIdx - 1].slug);
+            }
+        });
+
+        // Open deep-linked project from URL hash if present
+        if (window.location.hash) {
+            const initialSlug = window.location.hash.replace('#', '');
+            if (projectsData[initialSlug]) {
+                openProjectModal(initialSlug);
+            }
+        }
 
         // ── 25 YEARS CREATIVE MASTERY CANVAS & SCROLL COUNTER ANIMATION ──
         (function() {
