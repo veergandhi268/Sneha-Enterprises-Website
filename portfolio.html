@@ -590,8 +590,20 @@
             background: #000;
             flex-shrink: 0;
         }
-
-        .card-img-container img {
+        .card-img-container.has-brand-by {
+            display: flex;
+            flex-direction: column;
+        }
+        .card-thumb-wrap {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            display: flex;
+        }
+        .card-img-container > img,
+        .card-thumb-wrap > img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -604,9 +616,72 @@
             padding: 28px;
             background: radial-gradient(circle at center, #ffffff 0%, #f6eed6 100%);
         }
+        .card-img-container.has-brand-by img.thumb-logo {
+            padding: 20px 26px;
+        }
         .card-img-container img.thumb-photo {
             object-fit: cover;
             padding: 0;
+        }
+        .card-brand-by-strip {
+            flex-shrink: 0;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 12px;
+            background: linear-gradient(90deg, #120b02 0%, #261907 50%, #120b02 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.35);
+            z-index: 2;
+        }
+        .brand-by-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: rgba(245, 238, 220, 0.72);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .brand-by-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+        .brand-by-mini-logo {
+            height: 24px;
+            width: auto;
+            max-width: 64px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 5px;
+            padding: 2px 6px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+        .brand-by-name {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: 0.3px;
+        }
+        .modal-brand-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-brand-inline img {
+            height: 26px;
+            width: auto;
+            max-width: 72px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 5px;
+            padding: 2px 6px;
         }
         .card-seq-pill {
             position: absolute;
@@ -623,7 +698,8 @@
             letter-spacing: 0.8px;
             backdrop-filter: blur(6px);
         }
-        .portfolio-card:hover .card-img-container img {
+        .portfolio-card:hover .card-img-container > img,
+        .portfolio-card:hover .card-thumb-wrap > img {
             transform: scale(1.06);
             filter: brightness(1.02);
         }
@@ -2265,8 +2341,9 @@
                                             "Carry Bag",
                                             "Site Hoarding & Branding"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
+                            "thumbnail": "assets/images/portfolio/logos/ng_eclat.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_02.jpg",
                                             "assets/images/portfolio/projects/page_03.jpg"
@@ -2334,8 +2411,9 @@
                                             "Carry Bag & Hoarding",
                                             "Site Display Walls"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
+                            "thumbnail": "assets/images/portfolio/logos/ng_valencia.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_08.jpg",
                                             "assets/images/portfolio/projects/page_09.jpg"
@@ -2357,8 +2435,9 @@
                                             "Hoarding Design",
                                             "Lobby & Gym Signage"
                             ],
-                            "thumbnail": "assets/images/clients/k_mehta_co.png",
+                            "thumbnail": "assets/images/portfolio/logos/om_samarpan.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/clients/k_mehta_co.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_10.jpg",
                                             "assets/images/portfolio/projects/page_11.jpg"
@@ -2380,8 +2459,9 @@
                                             "3D Metal Signage",
                                             "Amenity Interior Wall"
                             ],
-                            "thumbnail": "assets/images/clients/k_mehta_co.png",
+                            "thumbnail": "assets/images/portfolio/logos/shree_rasraj_tower.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/clients/k_mehta_co.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_12.jpg",
                                             "assets/images/portfolio/projects/page_13.jpg"
@@ -2510,8 +2590,9 @@
                                             "3D Lit Project Name",
                                             "Track Record Wall Displays"
                             ],
-                            "thumbnail": "assets/images/clients/navkarmik_infra.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/shiv_sneh.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/clients/navkarmik_infra.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_20.jpg"
                             ],
@@ -2531,8 +2612,9 @@
                                             "Exterior Wall Cladding",
                                             "Teaser Signage"
                             ],
-                            "thumbnail": "assets/images/clients/navkarmik_infra.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/codename_tathaastu.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/clients/navkarmik_infra.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_21.jpg"
                             ],
@@ -2552,8 +2634,9 @@
                                             "Amenities Showcase Wall",
                                             "Lit Signage"
                             ],
-                            "thumbnail": "assets/images/clients/navkarmik_infra.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/shiv_laj.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/clients/navkarmik_infra.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_22.jpg"
                             ],
@@ -2636,8 +2719,9 @@
                                             "Stainless Steel Lettering",
                                             "Outdoor Banners"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/ng_royal_park.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_26.jpg"
                             ],
@@ -2657,8 +2741,9 @@
                                             "Tower Entry Pillars",
                                             "Perimeter Hoarding"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/ng_grand_plaza.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_27.jpg"
                             ],
@@ -2678,8 +2763,9 @@
                                             "Township Lifestyle Boards",
                                             "Boundary Branding"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
+                            "thumbnail": "assets/images/portfolio/logos/ng_platinum_city.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_28.jpg"
                             ],
@@ -2721,8 +2807,9 @@
                                             "Property Expo Pavilion",
                                             "Sales Booth Design"
                             ],
-                            "thumbnail": "assets/images/clients/bhoomi_realty.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/aura_biplex.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/clients/bhoomi_realty.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_30.jpg"
                             ],
@@ -2847,8 +2934,9 @@
                                             "Acrylic & Metal 3D Logos",
                                             "Day & Night Signage"
                             ],
-                            "thumbnail": "assets/images/clients/sheth_creators.png",
+                            "thumbnail": "assets/images/portfolio/logos/one_marina.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/clients/sheth_creators.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_36.jpg"
                             ],
@@ -2869,8 +2957,9 @@
                                             "Backlit Brand Towers",
                                             "Perimeter Gallery Display"
                             ],
-                            "thumbnail": "assets/images/clients/sheth_creators.png",
+                            "thumbnail": "assets/images/portfolio/logos/auris_serenity.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/clients/sheth_creators.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_37.jpg"
                             ],
@@ -2890,8 +2979,9 @@
                                             "Co-Branded Perimeter Wall",
                                             "Site Sales Messaging"
                             ],
-                            "thumbnail": "assets/images/clients/sheth_creators.png",
+                            "thumbnail": "assets/images/portfolio/logos/irene_malad.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/clients/sheth_creators.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_38.jpg"
                             ],
@@ -2932,8 +3022,9 @@
                                             "Lobby Wall Graphics",
                                             "Lift Lobby Signage"
                             ],
-                            "thumbnail": "assets/images/clients/nicco.png",
+                            "thumbnail": "assets/images/portfolio/logos/aishwarya_heights.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/clients/nicco.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_40.jpg"
                             ],
@@ -2953,8 +3044,9 @@
                                             "Lifestyle Amenities Display",
                                             "Outdoor Elevation Hoarding"
                             ],
-                            "thumbnail": "assets/images/clients/nicco.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/logos/triumph_tower.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/clients/nicco.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_41.jpg"
                             ],
@@ -2974,8 +3066,9 @@
                                             "Glass Etching Reception",
                                             "Elevation Display Walls"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
+                            "thumbnail": "assets/images/portfolio/logos/ng_hill_crest.png",
                             "thumbMode": "logo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/page_42.jpg"
                             ],
@@ -3280,8 +3373,9 @@
                                             "Curved LED Cove Fascia",
                                             "3D & Live Execution"
                             ],
-                            "thumbnail": "assets/images/clients/bhoomi_realty.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view2.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/clients/bhoomi_realty.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view1.jpg",
                                             "assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view2.jpg"
@@ -3325,8 +3419,9 @@
                                             "Backlit Project Translights",
                                             "3D Render to Fabrication"
                             ],
-                            "thumbnail": "assets/images/RNA.png",
-                            "thumbMode": "logo",
+                            "thumbnail": "assets/images/portfolio/projects/stall_rna-builders-stall_view2.jpg",
+                            "thumbMode": "photo",
+                            "brandLogo": "assets/images/RNA.png",
                             "gallery": [
                                             "assets/images/portfolio/projects/stall_rna-builders-stall_view1.jpg",
                                             "assets/images/portfolio/projects/stall_rna-builders-stall_view2.jpg"
@@ -3420,16 +3515,33 @@
             grid.innerHTML = projectList.map((p, idx) => {
                 const thumbClass = p.thumbMode === 'logo' ? 'thumb-logo' : (p.thumbMode === 'photo' ? 'thumb-photo' : (p.thumbnail.endsWith('.png') && p.slug === 'wockhardt' ? 'thumb-logo' : 'thumb-photo'));
                 const numLabel = String(idx + 1).padStart(2, '0');
+                const loadingMode = idx < 9 ? 'eager' : 'lazy';
+                const mediaHtml = p.brandLogo
+                    ? `<div class="card-img-container has-brand-by">
+                            <span class="card-seq-pill">#${numLabel}</span>
+                            <div class="card-thumb-wrap">
+                                <img src="${p.thumbnail}" alt="${p.title} - ${p.client}" class="${thumbClass}" loading="${loadingMode}" decoding="async">
+                            </div>
+                            <div class="card-brand-by-strip">
+                                <span class="brand-by-label">Project by</span>
+                                <span class="brand-by-chip">
+                                    <img src="${p.brandLogo}" alt="${p.client} logo" class="brand-by-mini-logo" loading="${loadingMode}" decoding="async">
+                                    <span class="brand-by-name">${p.client}</span>
+                                </span>
+                            </div>
+                        </div>`
+                    : `<div class="card-img-container">
+                            <span class="card-seq-pill">#${numLabel}</span>
+                            <img src="${p.thumbnail}" alt="${p.title} - ${p.client}" class="${thumbClass}" loading="${loadingMode}" decoding="async">
+                        </div>`;
+                const clientText = p.brandLogo ? `Project by ${p.client}` : p.client;
                 return `
                 <div class="portfolio-card" data-slug="${p.slug}" data-categories="${p.filterCategories.join(' ')}" data-title="${p.title}" data-client="${p.client}">
-                    <div class="card-img-container">
-                        <span class="card-seq-pill">#${numLabel}</span>
-                        <img src="${p.thumbnail}" alt="${p.title} - ${p.client}" class="${thumbClass}" loading="${idx < 9 ? 'eager' : 'lazy'}" decoding="async">
-                    </div>
+                    ${mediaHtml}
                     <div class="card-details-panel">
                         <div class="card-header-line">
                             <h3 class="card-proj-title">${p.title}</h3>
-                            <span class="card-client-badge">${p.client}</span>
+                            <span class="card-client-badge">${clientText}</span>
                         </div>
                         <div class="work-done-container">
                             ${p.workDone.map(item => `<span class="work-done-pill">${item}</span>`).join('')}
@@ -3515,7 +3627,9 @@
             }
 
             modalTitle.textContent = p.title;
-            modalClient.innerHTML = `<strong>Client:</strong> ${p.client}`;
+            modalClient.innerHTML = p.brandLogo
+                ? `<strong>Project by:</strong> <span class="modal-brand-inline"><img src="${p.brandLogo}" alt="${p.client} logo"><span>${p.client}</span></span>`
+                : `<strong>Client:</strong> ${p.client}`;
             modalCategory.innerHTML = `<strong>Work Delivered:</strong> ${p.workDone.map(w => `<span class="work-done-pill">${w}</span>`).join(' ')}`;
 
             // Render all local gallery images
@@ -3556,7 +3670,7 @@
                         <img src="${simProj.thumbnail}" alt="${simProj.title}" class="similar-card-img" ${imgStyle}>
                         <div class="similar-card-body">
                             <h4 class="similar-card-title">#${simIdx + 1} ${simProj.title}</h4>
-                            <div class="similar-card-cat">${simProj.client} &bull; ${simProj.workDone[0]}</div>
+                            <div class="similar-card-cat">${simProj.brandLogo ? 'Project by ' : ''}${simProj.client} &bull; ${simProj.workDone[0]}</div>
                         </div>
                     </div>
                 `;
