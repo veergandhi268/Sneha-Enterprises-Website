@@ -9,6 +9,9 @@ import '@/styles/services.css';
 const MARQUEE_TOPICS = [
   'Brand Strategy',
   'Print & Packaging',
+  'Generative AI',
+  'AI Video & Visuals',
+  'Conversational AI',
   'Business Cards',
   'Catalogs & Brochures',
   'Audio Visual Production',
@@ -21,10 +24,31 @@ const MARQUEE_TOPICS = [
   'Go-to-Market Strategy',
 ] as const;
 
-const SERVICE_SLIDES = [
+interface ServiceItemEntry {
+  readonly icon: string;
+  readonly text: string;
+  readonly desc?: string;
+}
+
+interface ServiceSlideEntry {
+  readonly id: string;
+  readonly num: string;
+  readonly theme: 'burgundy' | 'white';
+  readonly reverse: boolean;
+  readonly image: string;
+  readonly alt: string;
+  readonly category: string;
+  readonly headingLines: readonly [string, string];
+  readonly items: readonly ServiceItemEntry[];
+  readonly ctaLabel: string;
+  readonly ctaTo: string;
+}
+
+const SERVICE_SLIDES: readonly ServiceSlideEntry[] = [
   {
     id: 'svc-brand',
     num: '01',
+    theme: 'burgundy',
     reverse: false,
     image: '/assets/images/services/S_01.png',
     alt: 'Creative Concept & Brand Strategy — Sneha Enterprises',
@@ -37,10 +61,12 @@ const SERVICE_SLIDES = [
       { icon: '📡', text: 'ATL & BTL Campaign Strategy' },
     ],
     ctaLabel: 'Discuss Strategy',
+    ctaTo: '/contact',
   },
   {
     id: 'svc-print',
     num: '02',
+    theme: 'white',
     reverse: true,
     image: '/assets/images/services/S_02.png',
     alt: 'Design & Print Solutions — Sneha Enterprises',
@@ -53,11 +79,57 @@ const SERVICE_SLIDES = [
       { icon: '🏛️', text: 'Exhibition & Stall Design' },
     ],
     ctaLabel: 'Get Print Solutions',
+    ctaTo: '/contact',
+  },
+  {
+    id: 'svc-ai',
+    num: '03',
+    theme: 'burgundy',
+    reverse: false,
+    image: '/assets/images/services/S_ai.jpg',
+    alt: 'AI Creative & Marketing Solutions — Sneha Enterprises',
+    category: '✦ Artificial Intelligence',
+    headingLines: ['AI Creative &', 'Marketing Solutions'],
+    items: [
+      {
+        icon: '🤖',
+        text: 'AI Content Generation',
+        desc: 'Fine-tuned brand-voice ad copy, social captions, blogs & multi-language product copy (GPT-4).',
+      },
+      {
+        icon: '🎨',
+        text: 'Generative Visual AI',
+        desc: 'On-brand product visuals, campaign imagery & studio assets via DALL-E 3, Midjourney & Stable Diffusion.',
+      },
+      {
+        icon: '📊',
+        text: 'Predictive Analytics',
+        desc: 'Audience behaviour forecasting, campaign ROI prediction & optimal timing and channel selection.',
+      },
+      {
+        icon: '🎬',
+        text: 'AI Video Production',
+        desc: 'Script-to-video commercials featuring AI avatars, voiceovers, animations & auto-edited reels (Heygen, Runway ML).',
+      },
+      {
+        icon: '💬',
+        text: 'Conversational AI',
+        desc: '24/7 website chat & WhatsApp AI assistants engineered to engage visitors and qualify leads automatically.',
+      },
+      {
+        icon: '⚡',
+        text: 'Hyper-Personalisation',
+        desc: 'Dynamic ad creatives, automated A/B email flows & real-time adaptive landing pages.',
+      },
+    ],
+    ctaLabel: 'Explore AI Solutions',
+    ctaTo: '/ai',
   },
   {
     id: 'svc-av',
-    num: '03',
-    reverse: false,
+    num: '04',
+    theme: 'white',
+    reverse: true,
     image: '/assets/images/services/S_03.png',
     alt: 'Audio & Visual Solutions — Sneha Enterprises',
     category: '✦ Audio Visual',
@@ -69,11 +141,13 @@ const SERVICE_SLIDES = [
       { icon: '📱', text: 'Social Media Reel & Short Creation' },
     ],
     ctaLabel: 'Start AV Project',
+    ctaTo: '/contact',
   },
   {
     id: 'svc-uiux',
-    num: '04',
-    reverse: true,
+    num: '05',
+    theme: 'burgundy',
+    reverse: false,
     image: '/assets/images/services/S_04.png',
     alt: 'UI & UX Solutions — Sneha Enterprises',
     category: '✦ UI/UX & Web',
@@ -85,14 +159,15 @@ const SERVICE_SLIDES = [
       { icon: '⚡', text: 'Performance Digital Solutions' },
     ],
     ctaLabel: 'Build Digital Platform',
+    ctaTo: '/contact',
   },
-] as const;
+];
 
 const STATS = [
   { target: 25, suffix: '+', label: 'Years of Excellence' },
   { target: 1000, suffix: '+', label: 'Projects Delivered' },
   { target: 1000, suffix: '+', label: 'Satisfied Clients' },
-  { target: 4, suffix: '', label: 'Core Service Pillars' },
+  { target: 5, suffix: '', label: 'Core Service Pillars' },
 ] as const;
 
 export function ServicesPage() {
@@ -460,7 +535,7 @@ export function ServicesPage() {
         {SERVICE_SLIDES.map((slide, idx) => (
           <div
             key={slide.id}
-            className={`service-slide${slide.reverse ? ' reverse' : ''}`}
+            className={`service-slide slide-${slide.theme}${slide.reverse ? ' reverse' : ''}`}
             id={slide.id}
             onMouseMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
@@ -496,12 +571,20 @@ export function ServicesPage() {
               </h3>
               <ul className="slide-list">
                 {slide.items.map((item) => (
-                  <li key={item.text}>
-                    <span className="li-icon">{item.icon}</span> {item.text}
+                  <li key={item.text} className={item.desc ? 'has-desc' : undefined}>
+                    <span className="li-icon">{item.icon}</span>
+                    {item.desc ? (
+                      <div className="li-content">
+                        <span className="li-title">{item.text}</span>
+                        <span className="li-desc">{item.desc}</span>
+                      </div>
+                    ) : (
+                      <span>{item.text}</span>
+                    )}
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" className="slide-cta">
+              <Link to={slide.ctaTo} className="slide-cta">
                 {slide.ctaLabel} <span className="slide-cta-arrow">→</span>
               </Link>
             </div>
