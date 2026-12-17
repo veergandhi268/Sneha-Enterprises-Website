@@ -798,28 +798,43 @@
   border-color: #d4af37 !important;
 }
 .page-about .values-section {
-  background: linear-gradient(160deg, #3f0002 0%, #270001 60%, #4d0003 100%) !important;
-  color: #ffffff;
+  background: #ffffff !important;
+  color: #3a2223;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
 }
 .page-about .values-section .section-heading {
-  color: #ffffff;
+  color: #3f0002;
+}
+.page-about .values-header .section-heading span {
+  color: #b8860b !important;
 }
 .page-about .values-section .section-eyebrow .label {
-  color: #e5c158;
+  color: #9c7412;
 }
 .page-about .values-section .section-eyebrow .line {
-  background: #e5c158;
+  background: #d4af37;
 }
 .page-about .value-card {
-  background: #ffffff !important;
-  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
-  box-shadow: 0 18px 45px rgba(24, 0, 1, 0.35);
+  background: linear-gradient(155deg, #4b0003 0%, #3f0002 60%, #270001 100%) !important;
+  border: 1.5px solid #d4af37 !important;
+  box-shadow: 0 18px 42px rgba(63, 0, 2, 0.24) !important;
+}
+.page-about .value-card:hover {
+  border-color: #e5c158 !important;
+  box-shadow: 0 24px 54px rgba(63, 0, 2, 0.34), 0 0 24px rgba(212, 175, 55, 0.28) !important;
+}
+.page-about .value-icon {
+  background: linear-gradient(135deg, #e5c158, #d4af37) !important;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+}
+.page-about .value-icon svg {
+  stroke: #3f0002 !important;
 }
 .page-about .value-title {
-  color: #3f0002 !important;
+  color: #ffffff !important;
 }
 .page-about .value-desc {
-  color: #5c3f41 !important;
+  color: rgba(255, 245, 240, 0.88) !important;
 }
 .page-about .innovative-services-section {
   background: linear-gradient(180deg, #fbf6f0 0%, #ffffff 100%);
@@ -829,24 +844,46 @@
 .page-about .innovative-services-grid .section-heading {
   color: #3f0002;
 }
+.page-about .innovative-services-grid .section-heading span {
+  color: #9c7412 !important;
+}
 .page-about .innovative-services-grid .results-statement-p {
   color: #4a2e30 !important;
 }
+.page-about .innovative-services-grid .results-statement-p strong {
+  color: #9c7412 !important;
+}
 .page-about .timeline-section {
-  background: #ffffff !important;
+  background: linear-gradient(165deg, #3f0002 0%, #2a0001 58%, #4b0003 100%) !important;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+  color: #ffffff;
+}
+.page-about .timeline-header .section-eyebrow .line {
+  background: #e5c158;
+}
+.page-about .timeline-header .section-eyebrow .label {
+  color: #e5c158;
+}
+.page-about .timeline-header .section-heading {
+  color: #ffffff;
+}
+.page-about .timeline::before {
+  background: linear-gradient(180deg, #e5c158, rgba(229, 193, 88, 0.25));
 }
 .page-about .tl-dot {
-  background: #d4af37;
+  background: #e5c158;
   border: 3px solid #3f0002;
+  box-shadow: 0 0 18px rgba(229, 193, 88, 0.6);
 }
 .page-about .tl-year {
-  color: #9c7412;
+  color: #e5c158;
 }
 .page-about .tl-title {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-about .tl-desc {
-  color: #5c3f41;
+  color: rgba(255, 245, 240, 0.86);
 }
 .page-about .cta-section {
   background: radial-gradient(circle at 50% 45%, #5c0004 0%, #3f0002 65%, #240001 100%) !important;

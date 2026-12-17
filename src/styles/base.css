@@ -684,15 +684,15 @@ header.site-header.scrolled {
   letter-spacing: 0.5px;
 }
 
-/* ── Luxury Rich Gold & Deep Burgundy Footer ── */
+/* ── Crisp Porcelain White, Burgundy & Gold Footer ── */
 .footer-sec {
   position: relative;
   z-index: 100;
-  background: linear-gradient(160deg, #f3dc8a 0%, #e5c158 35%, #d4af37 72%, #c29924 100%);
-  border-top: 2.5px solid #3f0002;
+  background: #ffffff;
+  border-top: 2px solid #d4af37;
   padding: 52px 0 28px 0;
   color: #3f0002;
-  box-shadow: 0 -8px 28px rgba(63, 0, 2, 0.14);
+  box-shadow: 0 -8px 28px rgba(63, 0, 2, 0.08);
 }
 
 .footer-sec .container {
@@ -709,19 +709,21 @@ header.site-header.scrolled {
 }
 
 .footer-sec .logo {
-  max-width: 115px;
+  max-width: 118px;
   height: auto;
   margin-bottom: 16px;
   display: block;
+  background: #3f0002;
+  padding: 6px 6px 8px;
   border-radius: 8px;
-  border: 1.5px solid rgba(63, 0, 2, 0.35);
-  box-shadow: 0 8px 22px rgba(63, 0, 2, 0.28);
+  border: 1.5px solid #d4af37;
+  box-shadow: 0 8px 22px rgba(63, 0, 2, 0.16);
 }
 
 .footer-sec p {
   font-size: 0.94rem;
   line-height: 1.7;
-  color: #2d0001;
+  color: #3a2223;
   font-weight: 500;
   margin: 0;
   letter-spacing: 0.2px;
@@ -749,7 +751,7 @@ header.site-header.scrolled {
 }
 
 .footer-sec ul.quick-links li a {
-  color: #2d0001;
+  color: #3f0002;
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 500;
@@ -765,15 +767,15 @@ header.site-header.scrolled {
   margin-bottom: 2px;
   color: #ffffff !important;
   background: linear-gradient(135deg, #3f0002, #640005);
-  border-color: #3f0002;
+  border-color: #d4af37;
   animation: none;
-  box-shadow: 0 4px 12px rgba(63, 0, 2, 0.22);
+  box-shadow: 0 4px 12px rgba(63, 0, 2, 0.2);
 }
 
 .footer-sec ul.quick-links li a.nav-ai-link:hover {
-  background: #ffffff !important;
+  background: linear-gradient(135deg, #e5c158, #d4af37) !important;
   color: #3f0002 !important;
-  border-color: #3f0002;
+  border-color: #d4af37;
 }
 
 .footer-sec ul.quick-links li a:not(.nav-ai-link)::after {
@@ -783,12 +785,12 @@ header.site-header.scrolled {
   left: 0;
   width: 0;
   height: 1.5px;
-  background: #3f0002;
+  background: #d4af37;
   transition: width 0.25s ease;
 }
 
 .footer-sec ul.quick-links li a:not(.nav-ai-link):hover {
-  color: #6b0004;
+  color: #9c7412;
 }
 
 .footer-sec ul.quick-links li a:not(.nav-ai-link):hover::after {
@@ -797,31 +799,31 @@ header.site-header.scrolled {
 
 .footer-sec .footer_address p {
   margin-bottom: 10px;
-  color: #2d0001;
+  color: #3a2223;
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.65;
 }
 
 .footer-sec .footer_address b {
-  color: #3f0002;
+  color: #9c7412;
   font-weight: 700;
 }
 
 .footer-sec .footer_address a {
-  color: #2d0001;
+  color: #3f0002;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.25s ease;
 }
 
 .footer-sec .footer_address a:hover {
-  color: #6b0004;
+  color: #9c7412;
   text-decoration: underline;
 }
 
 .footer-sec .copyright-bar {
-  border-top: 1px solid rgba(63, 0, 2, 0.25);
+  border-top: 1px solid rgba(212, 175, 55, 0.45);
   margin-top: 32px;
   padding-top: 18px;
   display: flex;
@@ -829,7 +831,7 @@ header.site-header.scrolled {
   align-items: center;
   font-size: 0.82rem;
   font-weight: 500;
-  color: #3f0002;
+  color: #5c3f41;
   letter-spacing: 0.4px;
 }
 
