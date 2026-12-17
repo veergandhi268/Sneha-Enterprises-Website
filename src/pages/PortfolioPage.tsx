@@ -61,6 +61,15 @@ export function PortfolioPage() {
     }
   };
 
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hashSlug = window.location.hash.replace('#', '');
+      setSelectedSlug(hashSlug && PROJECTS_BY_SLUG[hashSlug] ? hashSlug : null);
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
   const filteredProjects = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     return PROJECTS.map((project, originalIdx) => ({ project, originalIdx })).filter(({ project }) => {

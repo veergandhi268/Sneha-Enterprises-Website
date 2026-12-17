@@ -176,8 +176,8 @@ export function AiPage() {
       if (!visible) return;
       ctx.clearRect(0, 0, W, H);
       const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.6);
-      g.addColorStop(0, 'rgba(25,16,7,0.98)');
-      g.addColorStop(1, 'rgba(7,4,2,1)');
+      g.addColorStop(0, 'rgba(84, 0, 4, 0.96)');
+      g.addColorStop(1, 'rgba(34, 0, 1, 1)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
@@ -293,12 +293,13 @@ export function AiPage() {
       ctx.clearRect(0, 0, W, H);
       const cx = W / 2;
       const cy = H / 2;
-      const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 60);
-      grd.addColorStop(0, 'rgba(212,175,55,0.22)');
-      grd.addColorStop(1, 'rgba(212,175,55,0)');
+      const orbsRadius = 60;
+      const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, orbsRadius);
+      grd.addColorStop(0, 'rgba(63, 0, 2, 0.14)');
+      grd.addColorStop(1, 'rgba(212, 175, 55, 0)');
       ctx.fillStyle = grd;
       ctx.beginPath();
-      ctx.arc(cx, cy, 60, 0, Math.PI * 2);
+      ctx.arc(cx, cy, orbsRadius, 0, Math.PI * 2);
       ctx.fill();
       ctx.font = '28px serif';
       ctx.textAlign = 'center';
@@ -308,33 +309,33 @@ export function AiPage() {
       orbits.forEach((orb) => {
         ctx.beginPath();
         ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(212,175,55,0.12)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(63, 0, 2, 0.18)';
+        ctx.lineWidth = 1.25;
         ctx.stroke();
 
         orb.items.forEach((item) => {
           item.angle += orb.speed;
           const x = cx + Math.cos(item.angle) * orb.r;
           const y = cy + Math.sin(item.angle) * orb.r;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, 20);
-          g.addColorStop(0, 'rgba(212,175,55,0.4)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
+          const g = ctx.createRadialGradient(x, y, 0, x, y, 22);
+          g.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+          g.addColorStop(1, 'rgba(212, 175, 55, 0)');
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(x, y, 20, 0, Math.PI * 2);
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(x, y, 7, 0, Math.PI * 2);
-          ctx.fillStyle = item.color;
+          ctx.fillStyle = '#3f0002';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(255,255,255,0.6)';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 2;
           ctx.stroke();
-          ctx.font = 'bold 11px Outfit';
+          ctx.font = 'bold 12px Outfit';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = 'rgba(245,238,220,0.9)';
+          ctx.fillStyle = '#3f0002';
           ctx.fillText(item.label, x, y - 22);
         });
       });
@@ -389,7 +390,7 @@ export function AiPage() {
     const frame = () => {
       if (!visible) return;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(7,4,2,1)';
+      ctx.fillStyle = '#3f0002';
       ctx.fillRect(0, 0, W, H);
 
       for (let i = 0; i < 4; i += 1) {
@@ -588,10 +589,7 @@ export function AiPage() {
         ))}
       </div>
 
-      <section
-        id="ai-services"
-        style={{ background: 'linear-gradient(180deg, #160e04 0%, #1a1108 50%, #120c03 100%)' }}
-      >
+      <section id="ai-services" className="ai-services-band">
         <div className="ai-services">
           <div className="ai-services-header">
             <div className="section-tag cyan">
@@ -640,10 +638,7 @@ export function AiPage() {
         </div>
       </section>
 
-      <section
-        className="ai-process"
-        style={{ background: 'linear-gradient(180deg, #261a07 0%, #1f1506 50%, #2a1d08 100%)' }}
-      >
+      <section className="ai-process">
         <div className="ai-process-inner">
           <div className="section-tag violet">
             <span className="tag-line" />
@@ -696,7 +691,7 @@ export function AiPage() {
         </div>
       </section>
 
-      <section style={{ background: 'linear-gradient(180deg, #130d03 0%, #1a1205 50%, #0f0902 100%)' }}>
+      <section className="ai-why-band">
         <div className="why-ai-wrap">
           <div className="section-tag gold">
             <span className="tag-line" />

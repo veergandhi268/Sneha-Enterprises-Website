@@ -22,11 +22,11 @@ function PageFallback() {
     <div
       style={{
         minHeight: '100vh',
-        backgroundColor: '#0d0900',
+        backgroundColor: '#3f0002',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#d4af37',
+        color: '#e5c158',
         fontFamily: "'Montserrat', sans-serif",
         letterSpacing: '2px',
         fontSize: '0.85rem',

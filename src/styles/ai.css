@@ -5,9 +5,9 @@
   --ai-cyan: #e5c158;
   --ai-violet: #d4af37;
   --ai-pink: #f3e5ab;
-  --bg: #0d0900;
-  --bg2: #1a0f05;
-  --bg-gold: #1c1205;
+  --bg: #3f0002;
+  --bg2: #2c0001;
+  --bg-gold: #350002;
   --surface: rgba(212, 175, 55, 0.04);
   --border: rgba(212, 175, 55, 0.14);
   --text: #f5eedc;
@@ -152,7 +152,7 @@
             text-decoration: none;
             border-radius: 50px;
             background: linear-gradient(135deg, #d4af37, #997514);
-            color: #070402;
+            color: #220001;
             border: none;
             cursor: pointer;
             position: relative;
@@ -487,3 +487,114 @@
             
 
 }
+
+
+/* ── WHITE, BURGUNDY & GOLD REDESIGN (AI) ── */
+.page-ai {
+  --bg: #ffffff;
+  --text: #3a2223;
+  --text-muted: #5c3f41;
+  background: #ffffff;
+  color: #3a2223;
+}
+.page-ai .ai-hero {
+  background: #3f0002;
+  color: #ffffff;
+}
+.page-ai .ai-hero .hero-sub {
+  color: rgba(255, 245, 240, 0.86);
+}
+.page-ai .stats-bar {
+  background: linear-gradient(90deg, #2d0001 0%, #4b0003 50%, #2d0001 100%);
+  border-top: 1.5px solid #d4af37;
+  border-bottom: 1.5px solid #d4af37;
+}
+.page-ai .stat-num {
+  color: #e5c158;
+}
+.page-ai .stat-label {
+  color: #f8efea;
+}
+.page-ai .ai-services-band {
+  background: linear-gradient(180deg, #fbf6f0 0%, #ffffff 100%);
+}
+.page-ai .ai-services-band .section-tag {
+  color: #9c7412;
+}
+.page-ai .ai-services-band .section-h2 {
+  color: #3f0002;
+}
+.page-ai .ai-services-band .section-p {
+  color: #5c3f41;
+}
+.page-ai .ai-card {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(63, 0, 2, 0.14) !important;
+  box-shadow: 0 12px 32px rgba(63, 0, 2, 0.08);
+}
+.page-ai .ai-card:hover {
+  border-color: #d4af37 !important;
+  box-shadow: 0 22px 48px rgba(63, 0, 2, 0.15), 0 0 24px rgba(212, 175, 55, 0.25);
+}
+.page-ai .ai-card .card-title {
+  color: #3f0002 !important;
+}
+.page-ai .ai-card .card-desc {
+  color: #5c3f41 !important;
+}
+.page-ai .ai-card .card-tag {
+  background: #fbf6f0 !important;
+  color: #3f0002 !important;
+  border: 1px solid rgba(212, 175, 55, 0.55) !important;
+}
+.page-ai .ai-process {
+  background: linear-gradient(160deg, #3f0002 0%, #270001 58%, #520003 100%) !important;
+  color: #ffffff;
+}
+.page-ai .ai-process .section-h2 { color: #ffffff; }
+.page-ai .ai-process .section-p { color: rgba(255, 245, 240, 0.85); }
+.page-ai .process-step {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(229, 193, 88, 0.35);
+}
+.page-ai .ai-why-band {
+  background: #ffffff !important;
+}
+.page-ai .ai-why-band .section-tag { color: #9c7412; }
+.page-ai .ai-why-band .section-h2 { color: #3f0002; }
+.page-ai .why-point {
+  background: #fbf6f0;
+  border: 1px solid rgba(63, 0, 2, 0.12);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.page-ai .why-point-icon {
+  background: #3f0002 !important;
+  color: #e5c158;
+  border: 1px solid #d4af37;
+}
+.page-ai .why-point-body h4 {
+  color: #3f0002 !important;
+}
+.page-ai .why-point-body p {
+  color: #5c3f41 !important;
+}
+.page-ai .ai-cta {
+  background: #3f0002;
+  color: #ffffff;
+}
+.page-ai .cta-h2 { color: #ffffff; }
+.page-ai .cta-sub { color: rgba(255, 245, 240, 0.85); }
+.page-ai .btn-primary {
+  background: linear-gradient(135deg, #d4af37, #e5c158);
+  color: #3f0002;
+}
+.page-ai .btn-outline {
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 768px) {
+  .page-ai .ai-hero { min-height: 82dvh; padding-top: 90px; }
+  .page-ai .btn-primary, .page-ai .btn-outline { min-height: 46px; }
+}
+

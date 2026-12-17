@@ -159,8 +159,8 @@ export function AboutPage() {
       time += 0.018;
 
       const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, Math.max(W, H) * 0.6);
-      bgGrad.addColorStop(0, 'rgba(212, 175, 55, 0.18)');
-      bgGrad.addColorStop(0.5, 'rgba(20, 13, 2, 0.4)');
+      bgGrad.addColorStop(0, 'rgba(212, 175, 55, 0.16)');
+      bgGrad.addColorStop(0.5, 'rgba(92, 0, 5, 0.45)');
       bgGrad.addColorStop(1, 'transparent');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
@@ -523,8 +523,8 @@ export function AboutPage() {
       </section>
 
       <section
-        className="section-wrapper section-pad"
-        style={{ background: 'linear-gradient(180deg, var(--bg) 0%, rgba(42,21,8,0.3) 100%)', overflow: 'hidden' }}
+        className="section-wrapper section-pad innovative-services-section"
+        style={{ overflow: 'hidden' }}
       >
         <div className="innovative-services-grid">
           <div className="reveal-left">

@@ -73,10 +73,10 @@
             opacity: 0;
             max-width: 580px;
             box-sizing: border-box;
-            background: linear-gradient(135deg, rgba(14, 9, 2, 0.86) 0%, rgba(26, 17, 4, 0.76) 100%);
+            background: linear-gradient(135deg, rgba(63, 0, 2, 0.90) 0%, rgba(36, 0, 1, 0.86) 100%);
             backdrop-filter: blur(24px) saturate(180%);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(212, 175, 55, 0.38);
+            border: 1px solid rgba(229, 193, 88, 0.52);
             border-radius: 24px;
             padding: 38px 36px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 45px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(255, 235, 170, 0.28);
@@ -202,7 +202,7 @@
             justify-content: space-between;
             padding: 14px 18px;
             margin-bottom: 24px;
-            background: rgba(0, 0, 0, 0.35);
+            background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.22);
             border-radius: 14px;
         }
@@ -255,7 +255,7 @@
             gap: 10px;
             padding: 13px 28px;
             background: linear-gradient(135deg, #d4af37 0%, #f3d46a 50%, #b88612 100%);
-            color: #0e0902 !important;
+            color: #3f0002 !important;
             text-decoration: none;
             font-size: 0.88rem;
             font-weight: 700;
@@ -338,7 +338,7 @@
             justify-content: center;
             padding-top: 6px;
             box-sizing: border-box;
-            background: rgba(14, 9, 2, 0.4);
+            background: rgba(63, 0, 2, 0.55);
         }
 
         .page-home .scroll-wheel {
@@ -377,7 +377,7 @@
 
         /* ── GOLD SECTION: Clients ── */
         .page-home .clients-section {
-            background: linear-gradient(180deg, #0d0900 0%, #1c1400 50%, #0d0900 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #fbf6f0 100%); border-top: 2px solid #d4af37; border-bottom: 1px solid rgba(63, 0, 2, 0.14);
             padding: 20px 0 80px 0;
             margin-top: -1px;
             overflow: hidden;
@@ -398,7 +398,7 @@
             text-align: center;
             font-family: 'Bodoni Moda', serif;
             font-size: 2.5rem;
-            background: linear-gradient(135deg, #f0cc50, #d4af37, #a07820);
+            background: linear-gradient(135deg, #3f0002 0%, #6b080d 55%, #b8860b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -441,10 +441,10 @@
             width: auto;
             max-width: none;
             object-fit: contain;
-            background-color: rgba(255, 245, 200, 0.92);
+            background-color: #ffffff; border: 1px solid rgba(63, 0, 2, 0.08);
             padding: 8px 18px;
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3), 0 0 0 1px rgba(212, 175, 55, 0.15);
+            box-shadow: 0 4px 14px rgba(63, 0, 2, 0.07), 0 0 0 1px rgba(212, 175, 55, 0.18);
             flex-shrink: 0;
             display: block;
             cursor: pointer;
@@ -488,7 +488,7 @@
 
         /* ── BROWN SECTION: Why Choose Us ── */
         .page-home .why-choose-us {
-            background: linear-gradient(180deg, #130800 0%, #2a1508 50%, #1a0d05 100%);
+            background: linear-gradient(160deg, #3f0002 0%, #280001 55%, #520003 100%);
             padding: clamp(45px, 6vw, 80px) clamp(16px, 3.5vw, 50px);
             color: #fff;
             position: relative;
@@ -759,8 +759,8 @@
             font-size: clamp(6.5rem, 20vw, 20rem);
             font-weight: 700;
             line-height: 0.85;
-            /* Added a bright white metallic shine sweep to the gradient */
-            background: linear-gradient(60deg, #f6d365 0%, #fda085 35%, #ffffff 50%, #fda085 65%, #ff1493 100%);
+            /* Added rich metallic gold shine sweep aligned with logo palette */
+            background: linear-gradient(60deg, #b8860b 0%, #e5c158 32%, #fff8dc 50%, #d4af37 68%, #9c7412 100%);
             background-size: 400% 400%;
             animation: home_intenseGradient 6s ease-in-out infinite;
             -webkit-background-clip: text;
@@ -769,7 +769,7 @@
             margin-right: 0;
             text-align: center;
             display: block;
-            filter: drop-shadow(0 10px 40px rgba(255, 140, 0, 0.5));
+            filter: drop-shadow(0 10px 36px rgba(212, 175, 55, 0.48));
             position: relative;
             z-index: 2;
             transform: translateX(8px);
@@ -912,7 +912,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #130800;
+            color: #3f0002;
             box-shadow: 0 4px 20px rgba(212, 175, 55, 0.45);
             flex-shrink: 0;
         }
@@ -920,7 +920,7 @@
         .page-home .check-icon svg {
             width: 24px;
             height: 24px;
-            stroke: #130800;
+            stroke: #3f0002;
         }
 
         @media (max-width: 900px) {
@@ -1010,7 +1010,7 @@
         .page-home .home-projects-sec {
             position: relative;
             padding: clamp(45px, 6vw, 100px) clamp(16px, 3.5vw, 50px);
-            background: linear-gradient(180deg, #0d0900 0%, #140d02 50%, #0b0703 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #fbf5ee 100%);
             border-top: 1px solid rgba(212, 175, 55, 0.3);
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
             overflow: hidden;
@@ -1079,8 +1079,8 @@
 
         .page-home .hp-card {
             position: relative;
-            background: #120b02;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: #ffffff;
+            border: 1px solid rgba(63, 0, 2, 0.13); box-shadow: 0 8px 26px rgba(63, 0, 2, 0.07);
             border-radius: 18px;
             overflow: hidden;
             text-decoration: none;
@@ -1094,7 +1094,7 @@
         .page-home .hp-card:hover {
             border-color: #e5c158;
             transform: translateY(-8px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 35px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 44px rgba(63, 0, 2, 0.16), 0 0 28px rgba(212, 175, 55, 0.28);
         }
 
         .page-home .hp-card:focus-visible {
@@ -1132,8 +1132,8 @@
 
         .page-home .hp-card-body {
             padding: 22px 24px;
-            background: linear-gradient(180deg, rgba(18, 11, 2, 0.95) 0%, rgba(13, 9, 0, 0.98) 100%);
-            border-top: 1px solid rgba(212, 175, 55, 0.18);
+            background: #ffffff;
+            border-top: 1px solid rgba(212, 175, 55, 0.32);
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -1151,7 +1151,7 @@
             font-size: 0.76rem;
             color: rgba(245, 238, 220, 0.85);
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(63, 0, 2, 0.13); box-shadow: 0 8px 26px rgba(63, 0, 2, 0.07);
             padding: 4px 12px;
             border-radius: 20px;
             font-weight: 500;
@@ -1276,7 +1276,7 @@
             position: relative;
             width: 100%;
             height: 100vh;
-            background: #0b0703;
+            background: #240001;
             overflow: hidden;
             border-top: 1px solid rgba(212, 175, 55, 0.35);
             border-bottom: 1px solid rgba(212, 175, 55, 0.35);
@@ -1307,7 +1307,7 @@
                 height: auto !important;
                 min-height: 240px;
                 max-height: 75vh;
-                background: #0b0703;
+                background: #240001;
                 padding: 10px 0;
             }
 
@@ -1332,7 +1332,7 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: center !important;
-                background: linear-gradient(135deg, rgba(14, 9, 2, 0.88) 0%, rgba(26, 17, 4, 0.80) 50%, rgba(14, 9, 2, 0.90) 100%) !important;
+                background: linear-gradient(135deg, rgba(63, 0, 2, 0.92) 0%, rgba(40, 0, 1, 0.88) 55%, rgba(63, 0, 2, 0.94) 100%) !important;
                 box-shadow: none !important;
                 border: none !important;
                 backdrop-filter: blur(24px) saturate(180%) !important;
@@ -1431,7 +1431,7 @@
                 height: auto !important;
                 min-height: 220px;
                 max-height: 70vh;
-                background: #0b0703;
+                background: #240001;
                 padding: 10px 0;
             }
 
@@ -1457,7 +1457,7 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: center !important;
-                background: linear-gradient(135deg, rgba(14, 9, 2, 0.88) 0%, rgba(26, 17, 4, 0.80) 50%, rgba(14, 9, 2, 0.90) 100%) !important;
+                background: linear-gradient(135deg, rgba(63, 0, 2, 0.92) 0%, rgba(40, 0, 1, 0.88) 55%, rgba(63, 0, 2, 0.94) 100%) !important;
                 box-shadow: none !important;
                 border: none !important;
                 backdrop-filter: blur(24px) saturate(180%) !important;
@@ -1560,9 +1560,9 @@
 
             .page-home .floating-social {
                 display: flex !important;
-                top: 50% !important;
-                bottom: auto !important;
-                transform: translateY(-50%) !important;
+                top: auto !important;
+                bottom: 14px !important;
+                transform: none !important;
                 right: 0 !important;
             }
 
@@ -1855,7 +1855,7 @@
                 align-items: center !important;
                 width: 100% !important;
                 box-sizing: border-box !important;
-                background: linear-gradient(to bottom, rgba(13, 9, 0, 0.95) 0%, rgba(13, 9, 0, 0.7) 70%, transparent 100%) !important;
+                background: linear-gradient(to bottom, rgba(48, 0, 2, 0.96) 0%, rgba(63, 0, 2, 0.84) 70%, transparent 100%) !important;
             }
 
             .page-home .header-left {
@@ -1924,7 +1924,7 @@
                 align-items: flex-start !important;
                 padding: 50px clamp(24px, 5vw, 45px) 15px !important;
                 box-sizing: border-box !important;
-                background: linear-gradient(135deg, rgba(14, 9, 2, 0.88) 0%, rgba(26, 17, 4, 0.80) 50%, rgba(14, 9, 2, 0.90) 100%) !important;
+                background: linear-gradient(135deg, rgba(63, 0, 2, 0.92) 0%, rgba(40, 0, 1, 0.88) 55%, rgba(63, 0, 2, 0.94) 100%) !important;
                 backdrop-filter: blur(24px) saturate(180%) !important;
                 -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
             }
@@ -2044,3 +2044,74 @@
   filter: brightness(1.15) !important;
 }
 
+
+
+/* ── WHITE, BURGUNDY & GOLD EDITORIAL POLISH (Home) ── */
+.page-home .hp-tag {
+  background: #ffffff;
+  color: #3f0002;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  box-shadow: 0 4px 14px rgba(63, 0, 2, 0.06);
+}
+.page-home .hp-title {
+  color: #3f0002;
+}
+.page-home .hp-subtitle {
+  color: #5c3f41;
+  font-weight: 400;
+}
+.page-home .hp-card-title {
+  color: #3f0002;
+}
+.page-home .hp-card:hover .hp-card-title {
+  color: #9c7412;
+}
+.page-home .hp-pill {
+  color: #3f0002;
+  background: #fbf6f0;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+.page-home .hp-pill::before {
+  color: #b8860b;
+}
+.page-home .hp-btn {
+  color: #3f0002;
+  border-top: 1px solid rgba(63, 0, 2, 0.1);
+}
+.page-home .hp-card:hover .hp-btn {
+  color: #9c7412;
+}
+.page-home .hp-cta-btn {
+  background: linear-gradient(135deg, #3f0002 0%, #640005 100%);
+  color: #ffffff;
+  border: 1.5px solid #d4af37;
+  box-shadow: 0 10px 30px rgba(63, 0, 2, 0.25);
+}
+.page-home .hp-cta-btn:hover {
+  background: linear-gradient(135deg, #d4af37 0%, #e5c158 100%);
+  color: #3f0002;
+  box-shadow: 0 14px 36px rgba(212, 175, 55, 0.45);
+}
+.page-home .clients-section h2 {
+  background: linear-gradient(135deg, #3f0002 0%, #6b080d 55%, #b8860b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-home .clients-section::before {
+  background: linear-gradient(90deg, transparent, #3f0002, #d4af37, #3f0002, transparent);
+}
+@media (max-width: 768px) {
+  .page-home .final-content {
+    padding: 88px 20px 68px 20px !important;
+  }
+  .page-home .floating-social {
+    top: auto !important;
+    bottom: 18px !important;
+    transform: none !important;
+  }
+  .page-home .marquee-container {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;
+  }
+}
