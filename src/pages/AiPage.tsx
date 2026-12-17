@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { FloatingSocial } from '@/components/FloatingSocial';
@@ -578,13 +578,13 @@ export function AiPage() {
 
       <div className="stats-bar" ref={statsBarRef}>
         {AI_STATS.map((stat, idx) => (
-          <div key={stat.label} className="contents">
+          <Fragment key={stat.label}>
             {idx > 0 && <div className="stat-divider" />}
             <div className="stat-item">
               <div className="stat-num">{statCounts[idx]}</div>
               <div className="stat-label">{stat.label}</div>
             </div>
-          </div>
+          </Fragment>
         ))}
       </div>
 

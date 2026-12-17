@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" prefix(tw);
 
 @layer base {
   *, *::before, *::after {
@@ -58,7 +58,7 @@ header.site-header.scrolled {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 24px;
   flex-shrink: 0;
   min-width: 0;
 }
@@ -66,7 +66,7 @@ header.site-header.scrolled {
 .header-logo {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   color: #fff;
   text-decoration: none;
   flex-shrink: 0;
@@ -75,15 +75,15 @@ header.site-header.scrolled {
 
 .header-logo .brand-text {
   color: #ffffff;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .header-logo img {
-  height: 40px;
+  height: 38px;
   width: auto;
   border-radius: 4px;
 }
@@ -91,11 +91,11 @@ header.site-header.scrolled {
 .header-contact {
   display: flex;
   align-items: center;
-  gap: 15px;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-  padding-left: 20px;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: rgba(255, 235, 180, 0.85);
+  border-left: 1px solid rgba(212, 175, 55, 0.25);
+  padding-left: 18px;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -103,8 +103,8 @@ header.site-header.scrolled {
 .contact-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.85);
+  gap: 5px;
+  color: rgba(255, 235, 180, 0.85);
   text-decoration: none;
   transition: color 0.3s ease;
   white-space: nowrap;
@@ -112,24 +112,24 @@ header.site-header.scrolled {
 }
 
 .contact-item:hover {
-  color: #fff;
+  color: #d4af37;
 }
 
 .contact-item svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   stroke: #d4af37;
 }
 
 .contact-divider {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(212, 175, 55, 0.3);
   white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 26px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -142,15 +142,31 @@ header.site-header.scrolled {
 }
 
 .nav-links li a {
-  color: #fff;
+  color: rgba(255, 235, 180, 0.85);
   text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 400;
+  font-size: 0.84rem;
+  font-weight: 300;
   letter-spacing: 1px;
   text-transform: uppercase;
   transition: color 0.3s ease;
   white-space: nowrap;
   position: relative;
+}
+
+.nav-links li a:not(.nav-ai-link)::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #d4af37;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:not(.nav-ai-link):hover::after,
+.nav-links li a:not(.nav-ai-link).active::after {
+  width: 100%;
 }
 
 .nav-links li a:hover,

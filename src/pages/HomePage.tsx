@@ -273,7 +273,7 @@ export function HomePage() {
   const activeModalProject = selectedSlug ? (PROJECTS_BY_SLUG[selectedSlug] ?? null) : null;
 
   return (
-    <>
+    <div className="page-home">
       <FloatingSocial visible={heroRevealed} />
       <Navbar visible={heroRevealed} />
 
@@ -519,7 +519,7 @@ export function HomePage() {
         onClose={() => setSelectedSlug(null)}
         showSequenceNav={false}
       />
-    </>
+    </div>
   );
 }
 export default HomePage;
