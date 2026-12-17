@@ -2108,38 +2108,51 @@
   font-weight: 400;
 }
 .page-home .hp-card {
-  border: 1.5px solid rgba(212, 175, 55, 0.48);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%);
+  border: 1.5px solid rgba(229, 193, 88, 0.55);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
 }
 .page-home .hp-card:hover {
-  border-color: #e5c158;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48), 0 0 28px rgba(212, 175, 55, 0.35);
+  border-color: #fff3c4;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), 0 0 28px rgba(212, 175, 55, 0.35);
+}
+.page-home .hp-card-media {
+  background: #3f0002;
+}
+.page-home .hp-seq-badge {
+  background: linear-gradient(135deg, #d4af37, #e5c158);
+  color: #3f0002;
+  border-color: #fff3c4;
+}
+.page-home .hp-card-body {
+  background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%);
+  border-top: 1px solid rgba(229, 193, 88, 0.35);
 }
 .page-home .hp-card-title {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-home .hp-card:hover .hp-card-title {
-  color: #9c7412;
+  color: #e5c158;
 }
-.page-home .hp-pill,
-.page-home .hp-card:hover .hp-pill {
-  color: #3f0002 !important;
-  background: #fbf6f0 !important;
-  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+.page-home .hp-pill {
+  color: #f8efea !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(229, 193, 88, 0.45) !important;
 }
 .page-home .hp-card:hover .hp-pill {
-  background: #fff3d1 !important;
-  border-color: #d4af37 !important;
+  color: #ffffff !important;
+  background: rgba(212, 175, 55, 0.22) !important;
+  border-color: #e5c158 !important;
 }
 .page-home .hp-pill::before {
-  color: #b8860b;
+  color: #e5c158;
 }
 .page-home .hp-btn {
-  color: #3f0002;
-  border-top: 1px solid rgba(63, 0, 2, 0.1);
+  color: #e5c158;
+  border-top: 1px solid rgba(229, 193, 88, 0.22);
 }
 .page-home .hp-card:hover .hp-btn {
-  color: #9c7412;
+  color: #ffffff;
 }
 .page-home .hp-cta-btn {
   background: linear-gradient(135deg, #d4af37 0%, #e5c158 100%);
@@ -2175,62 +2188,5 @@
   .page-home .marquee-container {
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;
-  }
-  .page-home .home-projects-sec {
-    background: #ffffff !important;
-    border-top-color: rgba(212, 175, 55, 0.45);
-    border-bottom-color: rgba(212, 175, 55, 0.45);
-  }
-  .page-home .hp-tag {
-    background: #fbf6f0 !important;
-    color: #3f0002 !important;
-    border-color: rgba(212, 175, 55, 0.6) !important;
-    box-shadow: 0 4px 12px rgba(63, 0, 2, 0.08);
-  }
-  .page-home .hp-title {
-    color: #3f0002 !important;
-  }
-  .page-home .hp-subtitle {
-    color: #5c3f41 !important;
-  }
-  .page-home .hp-card {
-    background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%) !important;
-    border: 1.5px solid #d4af37 !important;
-    box-shadow: 0 14px 32px rgba(63, 0, 2, 0.22) !important;
-  }
-  .page-home .hp-card-media {
-    background: #3f0002 !important;
-  }
-  .page-home .hp-seq-badge {
-    background: linear-gradient(135deg, #d4af37, #e5c158) !important;
-    color: #3f0002 !important;
-    border-color: #fff3c4 !important;
-  }
-  .page-home .hp-card-body {
-    background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%) !important;
-    border-top: 1px solid rgba(229, 193, 88, 0.35) !important;
-  }
-  .page-home .hp-card-title,
-  .page-home .hp-card:hover .hp-card-title {
-    color: #ffffff !important;
-  }
-  .page-home .hp-pill,
-  .page-home .hp-card:hover .hp-pill {
-    background: rgba(255, 255, 255, 0.12) !important;
-    color: #f8efea !important;
-    border-color: rgba(229, 193, 88, 0.45) !important;
-  }
-  .page-home .hp-pill::before {
-    color: #e5c158 !important;
-  }
-  .page-home .hp-btn,
-  .page-home .hp-card:hover .hp-btn {
-    color: #e5c158 !important;
-    border-top-color: rgba(229, 193, 88, 0.22) !important;
-  }
-  .page-home .hp-cta-btn {
-    background: linear-gradient(135deg, #3f0002, #640005) !important;
-    color: #ffffff !important;
-    border-color: #d4af37 !important;
   }
 }

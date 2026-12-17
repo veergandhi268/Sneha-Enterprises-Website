@@ -989,54 +989,72 @@
   color: #ffffff;
 }
 .page-portfolio .portfolio-card {
-  background: #ffffff;
-  border: 1.5px solid rgba(212, 175, 55, 0.48);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+  background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%);
+  border: 1.5px solid rgba(229, 193, 88, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
 }
 .page-portfolio .portfolio-card:hover {
-  border-color: #e5c158;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.46), 0 0 26px rgba(212, 175, 55, 0.34);
+  border-color: #fff3c4;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), 0 0 28px rgba(212, 175, 55, 0.35);
+}
+.page-portfolio .card-img-container,
+.page-portfolio .card-thumb-wrap {
+  background: #3f0002;
 }
 .page-portfolio .card-img-container img.thumb-logo {
   background: #ffffff;
 }
+.page-portfolio .card-brand-by-strip {
+  background: linear-gradient(90deg, #2e0001 0%, #4b0003 50%, #2e0001 100%);
+  border-top: 1px solid rgba(229, 193, 88, 0.35);
+}
 .page-portfolio .brand-by-label {
-  color: #5c3f41;
+  color: rgba(255, 245, 240, 0.8);
 }
 .page-portfolio .brand-by-name {
-  color: #3f0002;
+  color: #e5c158;
 }
 .page-portfolio .card-seq-pill {
-  background: #3f0002;
-  color: #e5c158;
-  border: 1px solid #d4af37;
+  background: linear-gradient(135deg, #d4af37, #e5c158);
+  color: #3f0002;
+  border: 1px solid #fff3c4;
+}
+.page-portfolio .card-details-panel {
+  background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%);
+  border-top: 1px solid rgba(229, 193, 88, 0.35);
 }
 .page-portfolio .card-proj-title {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-portfolio .portfolio-card:hover .card-proj-title {
-  color: #9c7412;
+  color: #e5c158;
 }
 .page-portfolio .card-client-badge {
-  color: #9c7412;
-  background: #fbf6f0;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #e5c158;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(229, 193, 88, 0.5);
 }
 .page-portfolio .work-done-pill {
-  background: #fbf6f0;
-  color: #3f0002;
-  border: 1px solid rgba(63, 0, 2, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8efea;
+  border: 1px solid rgba(229, 193, 88, 0.42);
+}
+.page-portfolio .work-done-pill::before {
+  color: #e5c158;
 }
 .page-portfolio .portfolio-card:hover .work-done-pill {
-  background: #fff3d1;
-  color: #3f0002;
-  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.22);
+  color: #ffffff;
+  border-color: #e5c158;
+}
+.page-portfolio .card-action-bar {
+  border-top-color: rgba(229, 193, 88, 0.22);
 }
 .page-portfolio .view-case-btn {
-  color: #3f0002;
+  color: #e5c158;
 }
 .page-portfolio .portfolio-card:hover .view-case-btn {
-  color: #9c7412;
+  color: #ffffff;
 }
 .page-portfolio .experience-section {
   background: linear-gradient(155deg, #3f0002 0%, #260001 55%, #520004 100%) !important;
@@ -1080,10 +1098,6 @@
   border-color: #e5c158;
 }
 @media (max-width: 768px) {
-  .page-portfolio {
-    background: #ffffff !important;
-    color: #3a2223 !important;
-  }
   .page-portfolio .portfolio-hero {
     padding: 96px 16px 36px;
     min-height: auto;
@@ -1093,78 +1107,5 @@
   }
   .page-portfolio .filter-section {
     padding: 12px 14px !important;
-    background: rgba(255, 255, 255, 0.98) !important;
-    border-bottom-color: rgba(212, 175, 55, 0.45) !important;
-    box-shadow: 0 8px 22px rgba(63, 0, 2, 0.08) !important;
-  }
-  .page-portfolio .filter-btn {
-    background: #fbf6f0 !important;
-    color: #3f0002 !important;
-    border-color: rgba(63, 0, 2, 0.18) !important;
-  }
-  .page-portfolio .filter-btn.active,
-  .page-portfolio .filter-btn:hover {
-    background: linear-gradient(135deg, #3f0002, #5e0004) !important;
-    color: #ffffff !important;
-    border-color: #d4af37 !important;
-  }
-  .page-portfolio .section-tag {
-    color: #9c7412 !important;
-  }
-  .page-portfolio .section-title {
-    color: #3f0002 !important;
-  }
-  .page-portfolio .portfolio-card {
-    background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%) !important;
-    border: 1.5px solid #d4af37 !important;
-    box-shadow: 0 14px 32px rgba(63, 0, 2, 0.22) !important;
-  }
-  .page-portfolio .card-img-container,
-  .page-portfolio .card-thumb-wrap {
-    background: #3f0002 !important;
-  }
-  .page-portfolio .card-brand-by-strip {
-    background: linear-gradient(90deg, #2e0001 0%, #4b0003 50%, #2e0001 100%) !important;
-    border-top-color: rgba(229, 193, 88, 0.35) !important;
-  }
-  .page-portfolio .brand-by-label {
-    color: rgba(255, 245, 240, 0.8) !important;
-  }
-  .page-portfolio .brand-by-name {
-    color: #e5c158 !important;
-  }
-  .page-portfolio .card-seq-pill {
-    background: linear-gradient(135deg, #d4af37, #e5c158) !important;
-    color: #3f0002 !important;
-    border-color: #fff3c4 !important;
-  }
-  .page-portfolio .card-details-panel {
-    background: linear-gradient(160deg, #4b0003 0%, #3f0002 60%, #260001 100%) !important;
-    border-top: 1px solid rgba(229, 193, 88, 0.35) !important;
-  }
-  .page-portfolio .card-proj-title,
-  .page-portfolio .portfolio-card:hover .card-proj-title {
-    color: #ffffff !important;
-  }
-  .page-portfolio .card-client-badge {
-    background: rgba(212, 175, 55, 0.16) !important;
-    color: #e5c158 !important;
-    border-color: rgba(229, 193, 88, 0.5) !important;
-  }
-  .page-portfolio .work-done-pill,
-  .page-portfolio .portfolio-card:hover .work-done-pill {
-    background: rgba(255, 255, 255, 0.12) !important;
-    color: #f8efea !important;
-    border-color: rgba(229, 193, 88, 0.45) !important;
-  }
-  .page-portfolio .work-done-pill::before {
-    color: #e5c158 !important;
-  }
-  .page-portfolio .card-action-bar {
-    border-top-color: rgba(229, 193, 88, 0.22) !important;
-  }
-  .page-portfolio .view-case-btn,
-  .page-portfolio .portfolio-card:hover .view-case-btn {
-    color: #e5c158 !important;
   }
 }
