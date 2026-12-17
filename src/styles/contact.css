@@ -502,19 +502,19 @@
   color: #e5c158;
 }
 .page-contact .info-row {
-  background: linear-gradient(180deg, #fbf6f0 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #3f0002 0%, #2c0001 100%);
 }
 .page-contact .info-row::before {
-  background: linear-gradient(90deg, transparent, #3f0002, #d4af37, #3f0002, transparent);
+  background: linear-gradient(90deg, transparent, #d4af37, #e5c158, #d4af37, transparent);
 }
 .page-contact .info-card {
   background: #ffffff !important;
-  border: 1.5px solid rgba(63, 0, 2, 0.14) !important;
-  box-shadow: 0 12px 32px rgba(63, 0, 2, 0.08);
+  border: 1.5px solid rgba(212, 175, 55, 0.48) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
 }
 .page-contact .info-card:hover {
-  border-color: #d4af37 !important;
-  box-shadow: 0 22px 48px rgba(63, 0, 2, 0.15) !important;
+  border-color: #e5c158 !important;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.44) !important;
 }
 .page-contact .card-icon-wrap {
   background: #3f0002 !important;
@@ -538,44 +538,45 @@
   color: #9c7412 !important;
 }
 .page-contact .contact-grid {
-  background: #fbf6f0 !important;
-  border-top: 1px solid rgba(212, 175, 55, 0.45);
+  background: #3f0002 !important;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.45);
 }
 .page-contact .contact-grid::before {
-  background: linear-gradient(90deg, transparent, #3f0002, #d4af37, #3f0002, transparent);
+  background: linear-gradient(90deg, transparent, #d4af37, #e5c158, #d4af37, transparent);
 }
 .page-contact .map-side {
-  background: #ffffff;
+  background: linear-gradient(160deg, #3f0002 0%, #2b0001 100%);
 }
 .page-contact .form-side {
-  background: #fbf6f0;
-  border-left: 1px solid rgba(63, 0, 2, 0.12);
+  background: linear-gradient(160deg, #360002 0%, #240001 100%);
+  border-left: 1px solid rgba(212, 175, 55, 0.28);
 }
 .page-contact .section-label {
-  color: #9c7412 !important;
+  color: #e5c158 !important;
 }
 .page-contact .section-title {
-  color: #3f0002 !important;
+  color: #ffffff !important;
 }
 .page-contact .address-text,
 .page-contact .address-text strong {
-  color: #4a2e30 !important;
+  color: rgba(255, 245, 240, 0.9) !important;
 }
 .page-contact .map-frame {
   border: 2px solid #d4af37 !important;
-  box-shadow: 0 12px 32px rgba(63, 0, 2, 0.12);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
 }
 .page-contact .directions-btn {
-  background: #3f0002;
-  color: #ffffff;
-  border: 1.5px solid #d4af37;
+  background: linear-gradient(135deg, #d4af37, #e5c158);
+  color: #3f0002;
+  border: 1.5px solid #fff3c4;
 }
 .page-contact .directions-btn svg {
-  stroke: #e5c158;
+  stroke: #3f0002;
 }
 .page-contact .directions-btn:hover {
-  background: #d4af37;
+  background: #ffffff;
   color: #3f0002;
+  border-color: #d4af37;
 }
 .page-contact .directions-btn:hover svg {
   stroke: #3f0002;
@@ -584,7 +585,7 @@
 .page-contact .form-group textarea {
   background: #ffffff !important;
   color: #3f0002 !important;
-  border: 1.5px solid rgba(63, 0, 2, 0.2) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.5) !important;
 }
 .page-contact .form-group input::placeholder,
 .page-contact .form-group textarea::placeholder {
@@ -592,44 +593,45 @@
 }
 .page-contact .form-group input:focus,
 .page-contact .form-group textarea:focus {
-  border-color: #d4af37 !important;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+  border-color: #e5c158 !important;
+  box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.28) !important;
 }
 .page-contact .form-group .fl {
-  color: #3f0002 !important;
-  background: #fbf6f0 !important;
+  color: #e5c158 !important;
+  background: #360002 !important;
   font-weight: 600;
 }
 .page-contact .services-label {
-  color: #3f0002 !important;
+  color: #e5c158 !important;
   font-weight: 600;
 }
 .page-contact .chip label {
-  background: #ffffff !important;
-  color: #3f0002 !important;
-  border: 1.5px solid rgba(63, 0, 2, 0.2) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(229, 193, 88, 0.42) !important;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .page-contact .chip input:checked + label {
-  background: linear-gradient(135deg, #3f0002, #610004) !important;
-  color: #ffffff !important;
-  border-color: #d4af37 !important;
+  background: linear-gradient(135deg, #d4af37, #e5c158) !important;
+  color: #3f0002 !important;
+  border-color: #fff3c4 !important;
 }
 .page-contact .submit-btn {
-  background: linear-gradient(135deg, #3f0002, #640005) !important;
-  color: #ffffff !important;
-  border: 1.5px solid #d4af37 !important;
+  background: linear-gradient(135deg, #d4af37, #e5c158) !important;
+  color: #3f0002 !important;
+  border: 1.5px solid #fff3c4 !important;
   min-height: 48px;
 }
 .page-contact .submit-btn .btn-arrow {
-  stroke: #e5c158;
+  stroke: #3f0002;
 }
 .page-contact .submit-btn:hover {
-  background: linear-gradient(135deg, #d4af37, #e5c158) !important;
+  background: #ffffff !important;
   color: #3f0002 !important;
+  border-color: #d4af37 !important;
 }
 .page-contact .submit-btn:hover .btn-arrow {
   stroke: #3f0002;

@@ -516,16 +516,16 @@
   color: #f8efea;
 }
 .page-ai .ai-services-band {
-  background: linear-gradient(180deg, #fbf6f0 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #3f0002 0%, #2a0001 55%, #3f0002 100%);
 }
 .page-ai .ai-services-band .section-tag {
-  color: #9c7412;
+  color: #e5c158;
 }
 .page-ai .ai-services-band .section-h2 {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-ai .ai-services-band .section-p {
-  color: #5c3f41;
+  color: rgba(255, 245, 240, 0.85);
 }
 .page-ai .ai-card {
   background: #ffffff !important;

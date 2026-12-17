@@ -732,7 +732,16 @@
   color: #ffffff;
 }
 .page-about .leadership-section {
-  background: linear-gradient(180deg, #fbf6f0 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #3f0002 0%, #2a0001 55%, #3f0002 100%);
+}
+.page-about .leadership-header .section-heading {
+  color: #ffffff;
+}
+.page-about .leadership-header .section-eyebrow .line {
+  background: #e5c158;
+}
+.page-about .leadership-header .section-eyebrow .label {
+  color: #e5c158;
 }
 .page-about .leadership-showcase-card {
   background: #ffffff !important;

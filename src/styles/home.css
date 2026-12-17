@@ -1010,9 +1010,9 @@
         .page-home .home-projects-sec {
             position: relative;
             padding: clamp(45px, 6vw, 100px) clamp(16px, 3.5vw, 50px);
-            background: linear-gradient(180deg, #ffffff 0%, #fbf5ee 100%);
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            background: linear-gradient(180deg, #3f0002 0%, #2a0001 50%, #3f0002 100%);
+            border-top: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
             overflow: hidden;
             box-sizing: border-box;
         }
@@ -2048,17 +2048,25 @@
 
 /* ── WHITE, BURGUNDY & GOLD EDITORIAL POLISH (Home) ── */
 .page-home .hp-tag {
-  background: #ffffff;
-  color: #3f0002;
-  border: 1px solid rgba(212, 175, 55, 0.6);
-  box-shadow: 0 4px 14px rgba(63, 0, 2, 0.06);
+  background: rgba(212, 175, 55, 0.14);
+  color: #e5c158;
+  border: 1px solid rgba(229, 193, 88, 0.55);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .page-home .hp-title {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-home .hp-subtitle {
-  color: #5c3f41;
+  color: rgba(255, 245, 240, 0.85);
   font-weight: 400;
+}
+.page-home .hp-card {
+  border: 1.5px solid rgba(212, 175, 55, 0.48);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+}
+.page-home .hp-card:hover {
+  border-color: #e5c158;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48), 0 0 28px rgba(212, 175, 55, 0.35);
 }
 .page-home .hp-card-title {
   color: #3f0002;
@@ -2066,10 +2074,15 @@
 .page-home .hp-card:hover .hp-card-title {
   color: #9c7412;
 }
-.page-home .hp-pill {
-  color: #3f0002;
-  background: #fbf6f0;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+.page-home .hp-pill,
+.page-home .hp-card:hover .hp-pill {
+  color: #3f0002 !important;
+  background: #fbf6f0 !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+}
+.page-home .hp-card:hover .hp-pill {
+  background: #fff3d1 !important;
+  border-color: #d4af37 !important;
 }
 .page-home .hp-pill::before {
   color: #b8860b;
@@ -2082,15 +2095,16 @@
   color: #9c7412;
 }
 .page-home .hp-cta-btn {
-  background: linear-gradient(135deg, #3f0002 0%, #640005 100%);
-  color: #ffffff;
-  border: 1.5px solid #d4af37;
-  box-shadow: 0 10px 30px rgba(63, 0, 2, 0.25);
-}
-.page-home .hp-cta-btn:hover {
   background: linear-gradient(135deg, #d4af37 0%, #e5c158 100%);
   color: #3f0002;
-  box-shadow: 0 14px 36px rgba(212, 175, 55, 0.45);
+  border: 1.5px solid #fff3c4;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+}
+.page-home .hp-cta-btn:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #fbf6f0 100%);
+  color: #3f0002;
+  border-color: #d4af37;
+  box-shadow: 0 14px 36px rgba(212, 175, 55, 0.55);
 }
 .page-home .clients-section h2 {
   background: linear-gradient(135deg, #3f0002 0%, #6b080d 55%, #b8860b 100%);
