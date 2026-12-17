@@ -1855,7 +1855,7 @@
                 align-items: center !important;
                 width: 100% !important;
                 box-sizing: border-box !important;
-                background: linear-gradient(to bottom, rgba(48, 0, 2, 0.96) 0%, rgba(63, 0, 2, 0.84) 70%, transparent 100%) !important;
+                background: rgba(255, 255, 255, 0.97) !important;
             }
 
             .page-home .header-left {
