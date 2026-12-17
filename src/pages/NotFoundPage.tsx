@@ -28,10 +28,10 @@ export function NotFoundPage() {
           width: '100%',
           padding: '44px 28px',
           borderRadius: '20px',
-          background: '#ffffff',
-          color: '#3a2223',
+          background: 'linear-gradient(155deg, #4b0003 0%, #3f0002 58%, #260001 100%)',
+          color: '#ffffff',
           border: '2px solid #d4af37',
-          boxShadow: '0 24px 60px rgba(25, 0, 1, 0.55)',
+          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(212, 175, 55, 0.2)',
         }}
       >
         <Link
@@ -41,7 +41,7 @@ export function NotFoundPage() {
             alignItems: 'center',
             gap: '10px',
             textDecoration: 'none',
-            color: '#3f0002',
+            color: '#ffffff',
             fontWeight: 700,
             letterSpacing: '2px',
             fontSize: '0.95rem',
@@ -51,7 +51,7 @@ export function NotFoundPage() {
           <img
             src="/assets/images/logo_icon.png"
             alt="Sneha Enterprises"
-            style={{ height: '36px', width: 'auto', borderRadius: '6px' }}
+            style={{ height: '36px', width: 'auto', borderRadius: '6px', border: '1px solid #d4af37' }}
           />
           <span>SNEHA ENTERPRISES</span>
         </Link>
@@ -61,7 +61,7 @@ export function NotFoundPage() {
             fontSize: '4.5rem',
             lineHeight: 1,
             fontWeight: 700,
-            background: 'linear-gradient(135deg, #3f0002, #b8860b, #d4af37)',
+            background: 'linear-gradient(135deg, #fff5c0, #e5c158, #d4af37)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             marginBottom: '12px',
@@ -75,12 +75,12 @@ export function NotFoundPage() {
             fontSize: '1.75rem',
             fontWeight: 700,
             marginBottom: '12px',
-            color: '#3f0002',
+            color: '#ffffff',
           }}
         >
           This Page Could Not Be Found
         </h1>
-        <p style={{ fontSize: '0.95rem', lineHeight: 1.65, color: '#5c3f41', marginBottom: '28px' }}>
+        <p style={{ fontSize: '0.95rem', lineHeight: 1.65, color: 'rgba(255, 245, 240, 0.88)', marginBottom: '28px' }}>
           The page you requested may have moved or no longer exists. Explore our agency portfolio, services, and AI
           solutions below.
         </p>
@@ -88,9 +88,9 @@ export function NotFoundPage() {
           <Link
             to="/"
             style={{
-              background: 'linear-gradient(135deg, #3f0002, #5e0004)',
-              color: '#ffffff',
-              border: '1px solid #d4af37',
+              background: 'linear-gradient(135deg, #d4af37, #e5c158)',
+              color: '#3f0002',
+              border: '1px solid #fff3c4',
               fontWeight: 700,
               padding: '12px 24px',
               borderRadius: '999px',
@@ -113,9 +113,9 @@ export function NotFoundPage() {
               key={link.to}
               to={link.to}
               style={{
-                border: '1px solid rgba(63, 0, 2, 0.25)',
-                background: '#fbf6f0',
-                color: '#3f0002',
+                border: '1px solid rgba(229, 193, 88, 0.55)',
+                background: 'rgba(40, 0, 1, 0.85)',
+                color: '#e5c158',
                 fontWeight: 600,
                 padding: '12px 18px',
                 borderRadius: '999px',

@@ -680,13 +680,13 @@
 }
 
 
-/* ── WHITE, BURGUNDY & GOLD REDESIGN (About) ── */
+/* ── ALL-BURGUNDY, GOLD & WHITE REDESIGN (About) ── */
 .page-about {
-  --bg: #ffffff;
+  --bg: #3f0002;
   --brown: #3f0002;
   --brown-light: #5c0004;
-  background: #ffffff;
-  color: #3a2223;
+  background: #3f0002;
+  color: #ffffff;
 }
 .page-about .hero {
   background: radial-gradient(circle at 50% 42%, #5c0004 0%, #3f0002 58%, #220001 100%);
@@ -701,28 +701,22 @@
   color: #ffffff;
   border-bottom: 1.5px solid #d4af37;
 }
-.page-about .story-section .section-heading {
-  color: #ffffff;
-}
-.page-about .story-section .section-eyebrow .line {
-  background: #e5c158;
-}
-.page-about .story-section .section-eyebrow .label {
-  color: #e5c158;
-}
+.page-about .story-section .section-heading,
 .page-about .leadership-header .section-heading,
 .page-about .values-header .section-heading,
 .page-about .timeline-header .section-heading {
-  color: #3f0002;
+  color: #ffffff;
+}
+.page-about .story-section .section-eyebrow .line,
+.page-about .section-eyebrow .line {
+  background: #e5c158;
+}
+.page-about .story-section .section-eyebrow .label,
+.page-about .section-eyebrow .label {
+  color: #e5c158;
 }
 .page-about .story-text p {
-  color: rgba(255, 245, 240, 0.9);
-}
-.page-about .section-eyebrow .line {
-  background: #9c7412;
-}
-.page-about .section-eyebrow .label {
-  color: #9c7412;
+  color: rgba(255, 245, 240, 0.92);
 }
 .page-about .story-text p:first-of-type::first-letter {
   color: #e5c158;
@@ -732,18 +726,23 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 30px rgba(212, 175, 55, 0.25);
 }
 .page-about .stats-bar {
-  background: #ffffff !important;
+  background: linear-gradient(90deg, #2b0001 0%, #4b0003 50%, #2b0001 100%) !important;
   border-top: 2px solid #d4af37;
   border-bottom: 2px solid #d4af37;
 }
 .page-about .stat-item {
-  border-right-color: rgba(212, 175, 55, 0.35);
+  border-right-color: rgba(229, 193, 88, 0.35);
 }
 .page-about .stat-number {
-  color: #3f0002 !important;
+  background: linear-gradient(135deg, #fff5c0 0%, #e5c158 55%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #e5c158 !important;
+  filter: drop-shadow(0 3px 12px rgba(212, 175, 55, 0.35));
 }
 .page-about .stat-label {
-  color: #5c3f41 !important;
+  color: rgba(255, 245, 240, 0.9) !important;
   font-weight: 600;
 }
 .page-about .leadership-section {
@@ -759,91 +758,96 @@
   color: #e5c158;
 }
 .page-about .leadership-showcase-card {
-  background: #ffffff !important;
-  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
-  box-shadow: 0 24px 64px rgba(63, 0, 2, 0.12), 0 0 30px rgba(212, 175, 55, 0.16) !important;
+  background: linear-gradient(155deg, #4b0003 0%, #380002 58%, #260001 100%) !important;
+  border: 1.5px solid rgba(229, 193, 88, 0.6) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), 0 0 32px rgba(212, 175, 55, 0.2) !important;
 }
 .page-about .cmd-name {
-  color: #3f0002 !important;
+  color: #ffffff !important;
 }
 .page-about .cmd-role-descriptor {
-  color: #9c7412 !important;
+  color: #e5c158 !important;
 }
 .page-about .leadership-quote-card {
-  background: #fbf6f0 !important;
-  border: 1px solid rgba(63, 0, 2, 0.12);
-  border-left: 4px solid #3f0002 !important;
+  background: linear-gradient(135deg, #2d0001 0%, #440003 100%) !important;
+  border: 1px solid rgba(229, 193, 88, 0.38);
+  border-left: 4px solid #e5c158 !important;
+}
+.page-about .quote-icon {
+  color: rgba(229, 193, 88, 0.45);
 }
 .page-about .leadership-quote-card .quote-body {
-  color: #3f0002 !important;
+  color: #ffffff !important;
 }
 .page-about .leadership-bio p {
-  color: #4a2e30 !important;
+  color: rgba(255, 245, 240, 0.9) !important;
 }
 .page-about .leadership-bio p strong {
-  color: #3f0002 !important;
+  color: #e5c158 !important;
 }
 .page-about .pillar-box {
-  background: #fbf6f0 !important;
-  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  background: linear-gradient(155deg, #3a0002 0%, #260001 100%) !important;
+  border: 1.5px solid rgba(229, 193, 88, 0.52) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
 }
 .page-about .pillar-num {
-  color: #3f0002 !important;
+  color: #e5c158 !important;
 }
 .page-about .pillar-txt {
-  color: #5c3f41 !important;
+  color: rgba(255, 245, 240, 0.9) !important;
 }
 .page-about .lead-btn-primary {
-  background: linear-gradient(135deg, #3f0002, #5e0004) !important;
-  color: #ffffff !important;
-  border: 1px solid #d4af37 !important;
+  background: linear-gradient(135deg, #d4af37, #e5c158) !important;
+  color: #3f0002 !important;
+  border: 1.5px solid #fff3c4 !important;
 }
 .page-about .lead-btn-primary:hover {
-  background: linear-gradient(135deg, #d4af37, #e5c158) !important;
+  background: linear-gradient(135deg, #f3d97d, #fff0b8) !important;
   color: #3f0002 !important;
 }
 .page-about .lead-btn-outline {
-  background: #ffffff !important;
-  color: #3f0002 !important;
-  border: 1.5px solid #3f0002 !important;
+  background: rgba(40, 0, 1, 0.8) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #e5c158 !important;
 }
 .page-about .lead-btn-outline:hover {
-  background: rgba(63, 0, 2, 0.06) !important;
-  color: #3f0002 !important;
-  border-color: #d4af37 !important;
+  background: rgba(229, 193, 88, 0.18) !important;
+  color: #e5c158 !important;
+  border-color: #fff3c4 !important;
 }
 .page-about .values-section {
-  background: #ffffff !important;
-  color: #3a2223;
-  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(180deg, #3f0002 0%, #2a0001 55%, #3f0002 100%) !important;
+  color: #ffffff;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.45);
 }
 .page-about .values-section .section-heading {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-about .values-header .section-heading span {
-  color: #b8860b !important;
+  color: #e5c158 !important;
 }
 .page-about .values-section .section-eyebrow .label {
-  color: #9c7412;
+  color: #e5c158;
 }
 .page-about .values-section .section-eyebrow .line {
-  background: #d4af37;
+  background: #e5c158;
 }
 .page-about .value-card {
-  background: linear-gradient(155deg, #4b0003 0%, #3f0002 60%, #270001 100%) !important;
-  border: 1.5px solid #d4af37 !important;
-  box-shadow: 0 18px 42px rgba(63, 0, 2, 0.24) !important;
+  background: linear-gradient(155deg, #4b0003 0%, #3a0002 60%, #260001 100%) !important;
+  border: 1.5px solid rgba(229, 193, 88, 0.55) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42) !important;
 }
 .page-about .value-card:hover {
-  border-color: #e5c158 !important;
-  box-shadow: 0 24px 54px rgba(63, 0, 2, 0.34), 0 0 24px rgba(212, 175, 55, 0.28) !important;
+  border-color: #fff3c4 !important;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), 0 0 26px rgba(212, 175, 55, 0.3) !important;
 }
 .page-about .value-icon {
-  background: linear-gradient(135deg, #e5c158, #d4af37) !important;
-  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+  background: linear-gradient(135deg, #2b0001, #4b0003) !important;
+  border: 1.5px solid #e5c158 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 16px rgba(212, 175, 55, 0.22);
 }
 .page-about .value-icon svg {
-  stroke: #3f0002 !important;
+  stroke: #e5c158 !important;
 }
 .page-about .value-title {
   color: #ffffff !important;
@@ -852,21 +856,21 @@
   color: rgba(255, 245, 240, 0.88) !important;
 }
 .page-about .innovative-services-section {
-  background: linear-gradient(180deg, #fbf6f0 0%, #ffffff 100%);
-  border-top: 1px solid rgba(212, 175, 55, 0.35);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(160deg, #4b0003 0%, #3f0002 55%, #280001 100%) !important;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
 }
 .page-about .innovative-services-grid .section-heading {
-  color: #3f0002;
+  color: #ffffff;
 }
 .page-about .innovative-services-grid .section-heading span {
-  color: #9c7412 !important;
+  color: #e5c158 !important;
 }
 .page-about .innovative-services-grid .results-statement-p {
-  color: #4a2e30 !important;
+  color: rgba(255, 245, 240, 0.9) !important;
 }
 .page-about .innovative-services-grid .results-statement-p strong {
-  color: #9c7412 !important;
+  color: #e5c158 !important;
 }
 .page-about .timeline-section {
   background: linear-gradient(165deg, #3f0002 0%, #2a0001 58%, #4b0003 100%) !important;
@@ -898,7 +902,7 @@
   color: #ffffff;
 }
 .page-about .tl-desc {
-  color: rgba(255, 245, 240, 0.86);
+  color: rgba(255, 245, 240, 0.88);
 }
 .page-about .cta-section {
   background: radial-gradient(circle at 50% 45%, #5c0004 0%, #3f0002 65%, #240001 100%) !important;
@@ -908,10 +912,11 @@
 .page-about .cta-section .section-eyebrow .label { color: #e5c158; }
 .page-about .cta-title { color: #ffffff; }
 .page-about .cta-title .gold { color: #e5c158; }
-.page-about .cta-desc { color: rgba(255, 245, 240, 0.85); }
+.page-about .cta-desc { color: rgba(255, 245, 240, 0.88); }
 .page-about .cta-btn {
   background: linear-gradient(135deg, #d4af37, #e5c158);
   color: #3f0002;
+  border: 1.5px solid #fff3c4;
 }
 @media (max-width: 768px) {
   .page-about .hero {

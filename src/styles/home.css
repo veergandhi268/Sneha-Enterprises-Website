@@ -1,3 +1,8 @@
+        .page-home {
+            background: #3f0002;
+            color: #ffffff;
+        }
+
         .page-home .video-section {
             position: relative;
             width: 100%;
@@ -509,7 +514,7 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #8b5e3c, #c8813a, #8b5e3c, transparent);
+            background: linear-gradient(90deg, transparent, #d4af37, #fff0b8, #d4af37, transparent);
         }
 
         .page-home .wcu-container {
@@ -855,7 +860,7 @@
         .page-home .wcu-desc {
             font-size: 1.1rem;
             line-height: 1.8;
-            color: rgba(255, 225, 185, 0.82);
+            color: rgba(255, 245, 240, 0.9);
             margin-bottom: 40px;
         }
 
@@ -1941,7 +1946,12 @@
             }
 
             /* Video Section & Full-Bleed Golden Hero in Phone Landscape */
-            .page-home .video-section {
+            .page-home {
+            background: #3f0002;
+            color: #ffffff;
+        }
+
+        .page-home .video-section {
                 height: 100vh !important;
                 min-height: 100vh !important;
                 position: relative !important;
@@ -2161,9 +2171,9 @@
   box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
 }
 .page-home .hp-cta-btn:hover {
-  background: linear-gradient(135deg, #ffffff 0%, #fbf6f0 100%);
+  background: linear-gradient(135deg, #f3d97d 0%, #fff0b8 100%);
   color: #3f0002;
-  border-color: #d4af37;
+  border-color: #fff3c4;
   box-shadow: 0 14px 36px rgba(212, 175, 55, 0.55);
 }
 .page-home .clients-section h2 {

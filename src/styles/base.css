@@ -501,8 +501,8 @@ header.site-header.scrolled {
 .work-done-pill {
   font-size: 0.76rem;
   font-weight: 600;
-  color: #3f0002;
-  background: #ffffff;
+  color: #ffffff;
+  background: rgba(75, 0, 3, 0.9);
   border: 1px solid #d4af37;
   padding: 4px 12px;
   border-radius: 20px;
@@ -514,7 +514,7 @@ header.site-header.scrolled {
 .work-done-pill::before {
   content: '✦';
   font-size: 0.65rem;
-  color: #b8860b;
+  color: #e5c158;
 }
 
 .modal-gallery {
@@ -531,7 +531,7 @@ header.site-header.scrolled {
   border: 1.5px solid rgba(212, 175, 55, 0.45);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
   display: block;
-  background: #ffffff;
+  background: #3f0002;
 }
 
 .modal-seq-nav {
@@ -627,7 +627,7 @@ header.site-header.scrolled {
   font-family: 'Bodoni Moda', serif;
   font-size: 1.65rem;
   font-style: italic;
-  color: #3f0002;
+  color: #ffffff;
   margin-bottom: 20px;
   text-align: left;
 }
@@ -639,8 +639,8 @@ header.site-header.scrolled {
 }
 
 .similar-card {
-  background: #fbf6f0;
-  border: 1px solid rgba(63, 0, 2, 0.14);
+  background: #3f0002;
+  border: 1px solid rgba(229, 193, 88, 0.45);
   border-radius: 14px;
   overflow: hidden;
   cursor: pointer;
@@ -650,7 +650,7 @@ header.site-header.scrolled {
 .similar-card:hover {
   border-color: #d4af37;
   transform: translate3d(0, -4px, 0);
-  box-shadow: 0 12px 28px rgba(63, 0, 2, 0.16);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
 }
 
 .similar-card-img {
@@ -674,14 +674,14 @@ header.site-header.scrolled {
   font-family: 'Bodoni Moda', serif;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #3f0002;
+  color: #ffffff;
   margin-bottom: 5px;
 }
 
 .similar-card-cat {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #9c7412;
+  color: #e5c158;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }

@@ -295,7 +295,7 @@ export function AiPage() {
       const cy = H / 2;
       const orbsRadius = 60;
       const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, orbsRadius);
-      grd.addColorStop(0, 'rgba(63, 0, 2, 0.14)');
+      grd.addColorStop(0, 'rgba(229, 193, 88, 0.28)');
       grd.addColorStop(1, 'rgba(212, 175, 55, 0)');
       ctx.fillStyle = grd;
       ctx.beginPath();
@@ -309,7 +309,7 @@ export function AiPage() {
       orbits.forEach((orb) => {
         ctx.beginPath();
         ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(63, 0, 2, 0.18)';
+        ctx.strokeStyle = 'rgba(229, 193, 88, 0.34)';
         ctx.lineWidth = 1.25;
         ctx.stroke();
 
@@ -318,7 +318,7 @@ export function AiPage() {
           const x = cx + Math.cos(item.angle) * orb.r;
           const y = cy + Math.sin(item.angle) * orb.r;
           const g = ctx.createRadialGradient(x, y, 0, x, y, 22);
-          g.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+          g.addColorStop(0, 'rgba(229, 193, 88, 0.45)');
           g.addColorStop(1, 'rgba(212, 175, 55, 0)');
           ctx.fillStyle = g;
           ctx.beginPath();
@@ -327,15 +327,15 @@ export function AiPage() {
 
           ctx.beginPath();
           ctx.arc(x, y, 7, 0, Math.PI * 2);
-          ctx.fillStyle = '#3f0002';
+          ctx.fillStyle = '#e5c158';
           ctx.fill();
-          ctx.strokeStyle = '#d4af37';
+          ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 2;
           ctx.stroke();
           ctx.font = 'bold 12px Outfit';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#3f0002';
+          ctx.fillStyle = '#ffffff';
           ctx.fillText(item.label, x, y - 22);
         });
       });
@@ -470,7 +470,7 @@ export function AiPage() {
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.04, rootMargin: '60px 0px' }
     );
     revealEls.forEach((el) => revObs.observe(el));
 
@@ -708,7 +708,7 @@ export function AiPage() {
             </div>
             <div className="why-ai-points">
               <div className="why-point">
-                <div className="why-point-icon" style={{ background: 'rgba(0,245,255,0.1)' }}>
+                <div className="why-point-icon">
                   ⚡
                 </div>
                 <div className="why-point-body">
@@ -720,7 +720,7 @@ export function AiPage() {
                 </div>
               </div>
               <div className="why-point">
-                <div className="why-point-icon" style={{ background: 'rgba(123,47,255,0.1)' }}>
+                <div className="why-point-icon">
                   🎯
                 </div>
                 <div className="why-point-body">
@@ -732,7 +732,7 @@ export function AiPage() {
                 </div>
               </div>
               <div className="why-point">
-                <div className="why-point-icon" style={{ background: 'rgba(212,175,55,0.1)' }}>
+                <div className="why-point-icon">
                   💡
                 </div>
                 <div className="why-point-body">
@@ -744,7 +744,7 @@ export function AiPage() {
                 </div>
               </div>
               <div className="why-point">
-                <div className="why-point-icon" style={{ background: 'rgba(255,45,120,0.1)' }}>
+                <div className="why-point-icon">
                   🔮
                 </div>
                 <div className="why-point-body">

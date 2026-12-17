@@ -201,7 +201,7 @@
 
         .page-portfolio .search-box {
             position: relative;
-            min-width: 280px;
+            min-width: 340px;
         }
         .page-portfolio .search-box input {
             width: 100%;
@@ -972,15 +972,15 @@
   box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
 }
 .page-portfolio .search-box input {
-  background: #ffffff;
-  color: #3f0002;
+  background: #2b0001;
+  color: #ffffff;
   border: 1.5px solid #d4af37;
 }
 .page-portfolio .search-box input::placeholder {
-  color: #7d5b5d;
+  color: rgba(255, 245, 240, 0.55);
 }
 .page-portfolio .search-box svg {
-  stroke: #3f0002;
+  stroke: #e5c158;
 }
 .page-portfolio .section-tag {
   color: #e5c158;
@@ -1086,7 +1086,7 @@
   box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
 }
 .page-portfolio .btn-gold:hover {
-  background: linear-gradient(135deg, #ffffff, #fbf6f0);
+  background: linear-gradient(135deg, #f3d97d, #fff0b8);
   color: #3f0002;
 }
 .page-portfolio .btn-outline {
