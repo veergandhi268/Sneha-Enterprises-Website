@@ -10,7 +10,7 @@ import { HOME_SCHEMA, useSeoMeta } from '@/hooks/useSeoMeta';
 import { useViewportVideo } from '@/hooks/useViewportVideo';
 import '@/styles/home.css';
 
-const HOME_PROJECTS = PROJECTS.slice(0, 5);
+const HOME_PROJECTS = PROJECTS.slice(0, 6);
 
 const WHY_CHOOSE_ITEMS = [
   'Highest Success Rates',

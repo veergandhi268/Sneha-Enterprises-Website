@@ -25,9 +25,8 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
       } else if (e.key === 'ArrowRight' && showSequenceNav && projectIdx >= 0) {
         const nextProj = PROJECTS[(projectIdx + 1) % total];
         onSelectSlug(nextProj.slug);
-      } else if (e.key === 'ArrowLeft' && showSequenceNav && projectIdx >= 0) {
-        const prevProj = PROJECTS[(projectIdx - 1 + total) % total];
-        onSelectSlug(prevProj.slug);
+      } else if (e.key === 'ArrowLeft' && showSequenceNav && projectIdx > 0) {
+        onSelectSlug(PROJECTS[projectIdx - 1].slug);
       }
     };
     document.addEventListener('keydown', handleKey);
@@ -40,7 +39,7 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
     return null;
   }
 
-  const prevIdx = projectIdx >= 0 ? (projectIdx - 1 + total) % total : -1;
+  const prevIdx = projectIdx > 0 ? projectIdx - 1 : -1;
   const nextIdx = projectIdx >= 0 ? (projectIdx + 1) % total : -1;
   const prevProj = prevIdx >= 0 ? PROJECTS[prevIdx] : null;
   const nextProj = nextIdx >= 0 ? PROJECTS[nextIdx] : null;
@@ -110,19 +109,23 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
             ))}
           </div>
 
-          {showSequenceNav && projectIdx >= 0 && prevProj && nextProj && (
+          {showSequenceNav && projectIdx >= 0 && nextProj && (
             <div className="modal-seq-nav">
-              <button type="button" className="seq-btn seq-btn-prev" onClick={() => onSelectSlug(prevProj.slug)}>
-                <span className="seq-btn-dir">&larr; Previous Project (#{prevIdx + 1})</span>
-                <span className="seq-btn-name">{prevProj.title}</span>
-              </button>
+              {prevProj && (
+                <button type="button" className="seq-btn seq-btn-prev" onClick={() => onSelectSlug(prevProj.slug)}>
+                  <span className="seq-btn-dir">&larr; Previous Project (#{prevIdx + 1})</span>
+                  <span className="seq-btn-name">{prevProj.title}</span>
+                </button>
+              )}
 
               <span className="seq-progress-badge">
                 #{projectIdx + 1} / {total}
               </span>
 
               <button type="button" className="seq-btn seq-btn-next" onClick={() => onSelectSlug(nextProj.slug)}>
-                <span className="seq-btn-dir">Next Project (#{nextIdx + 1}) &rarr;</span>
+                <span className="seq-btn-dir">
+                  {projectIdx < total - 1 ? `Next Project (#${nextIdx + 1}) \u2192` : 'Back to First Project (#1) \u21BB'}
+                </span>
                 <span className="seq-btn-name">{nextProj.title}</span>
               </button>
             </div>
