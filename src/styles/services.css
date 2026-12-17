@@ -1192,10 +1192,11 @@
   background: linear-gradient(145deg, #4b0003 0%, #3f0002 58%, #2a0001 100%) !important;
 }
 .page-services .service-slide.slide-burgundy .slide-num {
-  background: linear-gradient(135deg, #fff3c4 0%, #e5c158 55%, #b8860b 100%);
+  background: linear-gradient(135deg, #fff5c0 0%, #f2cf5b 45%, #d4af37 85%, #b8860b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  opacity: 0.35;
+  opacity: 1 !important;
+  filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.45));
 }
 .page-services .service-slide.slide-burgundy .slide-category {
   background: rgba(212, 175, 55, 0.14);
@@ -1253,10 +1254,11 @@
   border-color: rgba(63, 0, 2, 0.12) !important;
 }
 .page-services .service-slide.slide-white .slide-num {
-  background: linear-gradient(135deg, #3f0002 0%, #9c7412 58%, #d4af37 100%);
+  background: linear-gradient(135deg, #e5c158 0%, #c89614 50%, #996c06 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  opacity: 0.25;
+  opacity: 1 !important;
+  filter: drop-shadow(0 3px 12px rgba(184, 134, 11, 0.28));
 }
 .page-services .service-slide.slide-white .slide-category {
   background: #fbf6f0;

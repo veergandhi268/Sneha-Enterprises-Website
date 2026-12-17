@@ -572,8 +572,10 @@
                 justify-content: center;
             }
             .page-about .values-grid { grid-template-columns: 1fr; }
-            .page-about .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-            .page-about .stat-item { padding: 30px 14px; }
+            .page-about .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0; }
+            .page-about .stat-item { padding: 28px 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.28); }
+            .page-about .stat-item:nth-child(2n) { border-right: none; }
+            .page-about .stat-item:nth-last-child(-n+2) { border-bottom: none; }
             .page-about .hero-title { font-size: 2.3rem; }
             .page-about .section-heading { font-size: 2rem; }
             .page-about .timeline { padding-left: 36px !important; }
@@ -695,17 +697,26 @@
               linear-gradient(180deg, rgba(40, 0, 1, 0.45) 0%, transparent 50%, rgba(34, 0, 1, 0.88) 100%);
 }
 .page-about .story-section {
-  background: #ffffff;
-  color: #3a2223;
+  background: linear-gradient(165deg, #3f0002 0%, #2a0001 58%, #4b0003 100%);
+  color: #ffffff;
+  border-bottom: 1.5px solid #d4af37;
 }
-.page-about .section-heading,
+.page-about .story-section .section-heading {
+  color: #ffffff;
+}
+.page-about .story-section .section-eyebrow .line {
+  background: #e5c158;
+}
+.page-about .story-section .section-eyebrow .label {
+  color: #e5c158;
+}
 .page-about .leadership-header .section-heading,
 .page-about .values-header .section-heading,
 .page-about .timeline-header .section-heading {
   color: #3f0002;
 }
 .page-about .story-text p {
-  color: #4a2e30;
+  color: rgba(255, 245, 240, 0.9);
 }
 .page-about .section-eyebrow .line {
   background: #9c7412;
@@ -714,22 +725,26 @@
   color: #9c7412;
 }
 .page-about .story-text p:first-of-type::first-letter {
-  color: #3f0002;
+  color: #e5c158;
 }
 .page-about .story-video-wrap {
   border: 2px solid #d4af37;
-  box-shadow: 0 24px 60px rgba(63, 0, 2, 0.16), 0 0 30px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 30px rgba(212, 175, 55, 0.25);
 }
 .page-about .stats-bar {
-  background: linear-gradient(135deg, #3f0002 0%, #2a0001 60%, #4f0003 100%);
+  background: #ffffff !important;
   border-top: 2px solid #d4af37;
   border-bottom: 2px solid #d4af37;
 }
+.page-about .stat-item {
+  border-right-color: rgba(212, 175, 55, 0.35);
+}
 .page-about .stat-number {
-  color: #e5c158;
+  color: #3f0002 !important;
 }
 .page-about .stat-label {
-  color: #ffffff;
+  color: #5c3f41 !important;
+  font-weight: 600;
 }
 .page-about .leadership-section {
   background: linear-gradient(180deg, #3f0002 0%, #2a0001 55%, #3f0002 100%);

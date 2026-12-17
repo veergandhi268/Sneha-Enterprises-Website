@@ -41,8 +41,8 @@ const ABOUT_SCHEMA: Record<string, unknown> = {
 
 const STATS = [
   { target: 25, label: 'Years of Excellence' },
-  { target: 1000, label: 'Satisfied Clients' },
-  { target: 1000, label: 'Projects Delivered' },
+  { target: 500, label: 'Satisfied Clients' },
+  { target: 500, label: 'Projects Delivered' },
   { target: 360, label: 'Degree Solutions' },
 ] as const;
 
@@ -64,8 +64,8 @@ const MILESTONES = [
   },
   {
     year: '2020',
-    title: '1000+ Clients Milestone',
-    desc: 'Crossed the landmark of serving 1000+ satisfied clients, including leading brands like Sony, Tanishq, Big Bazaar, Croma, and Tata Sky.',
+    title: '500+ Clients Milestone',
+    desc: 'Crossed the landmark of serving 500+ satisfied clients, including leading brands like Sony, Tanishq, Big Bazaar, Croma, and Tata Sky.',
   },
   {
     year: '2026',
@@ -420,7 +420,7 @@ export function AboutPage() {
                   <div className="pillar-txt">Years of Visionary Leadership</div>
                 </div>
                 <div className="pillar-box">
-                  <div className="pillar-num">1000+</div>
+                  <div className="pillar-num">500+</div>
                   <div className="pillar-txt">Brand Campaigns Directed</div>
                 </div>
                 <div className="pillar-box">

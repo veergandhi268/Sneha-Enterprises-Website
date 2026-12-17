@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { PROJECTS, PROJECTS_BY_SLUG, type ProjectItem } from '@/data/projects';
+import { PROJECTS, type ProjectItem } from '@/data/projects';
 
 interface ProjectModalProps {
   readonly project: ProjectItem | null;
@@ -8,7 +8,7 @@ interface ProjectModalProps {
   readonly showSequenceNav?: boolean;
 }
 
-export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav = false }: ProjectModalProps) {
+export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav = true }: ProjectModalProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const projectIdx = project ? PROJECTS.findIndex((item) => item.slug === project.slug) : -1;
@@ -25,8 +25,9 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
       } else if (e.key === 'ArrowRight' && showSequenceNav && projectIdx >= 0) {
         const nextProj = PROJECTS[(projectIdx + 1) % total];
         onSelectSlug(nextProj.slug);
-      } else if (e.key === 'ArrowLeft' && showSequenceNav && projectIdx > 0) {
-        onSelectSlug(PROJECTS[projectIdx - 1].slug);
+      } else if (e.key === 'ArrowLeft' && showSequenceNav && projectIdx >= 0) {
+        const prevProj = PROJECTS[(projectIdx - 1 + total) % total];
+        onSelectSlug(prevProj.slug);
       }
     };
     document.addEventListener('keydown', handleKey);
@@ -39,8 +40,10 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
     return null;
   }
 
-  const prevProj = projectIdx > 0 ? PROJECTS[projectIdx - 1] : null;
-  const nextProj = projectIdx >= 0 ? PROJECTS[(projectIdx + 1) % total] : null;
+  const prevIdx = projectIdx >= 0 ? (projectIdx - 1 + total) % total : -1;
+  const nextIdx = projectIdx >= 0 ? (projectIdx + 1) % total : -1;
+  const prevProj = prevIdx >= 0 ? PROJECTS[prevIdx] : null;
+  const nextProj = nextIdx >= 0 ? PROJECTS[nextIdx] : null;
 
   return (
     <div
@@ -61,10 +64,13 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
           <div className="modal-header">
             {showSequenceNav && projectIdx >= 0 && (
               <div className="modal-seq-badge">
-                Project {projectIdx + 1} of {total}
+                Project #{projectIdx + 1} of {total}
               </div>
             )}
-            <h2 className="modal-title">{project.title}</h2>
+            <h2 className="modal-title">
+              {projectIdx >= 0 ? `#${String(projectIdx + 1).padStart(2, '0')} · ` : ''}
+              {project.title}
+            </h2>
             <div className="modal-meta">
               <span>
                 {project.brandLogo ? (
@@ -104,79 +110,23 @@ export function ProjectModal({ project, onSelectSlug, onClose, showSequenceNav =
             ))}
           </div>
 
-          {showSequenceNav && projectIdx >= 0 && nextProj && (
+          {showSequenceNav && projectIdx >= 0 && prevProj && nextProj && (
             <div className="modal-seq-nav">
-              {prevProj ? (
-                <button type="button" className="seq-btn seq-btn-prev" onClick={() => onSelectSlug(prevProj.slug)}>
-                  <span className="seq-btn-dir">&larr; Previous Project (#{projectIdx})</span>
-                  <span className="seq-btn-name">{prevProj.title}</span>
-                </button>
-              ) : (
-                <button type="button" className="seq-btn seq-btn-prev" disabled>
-                  <span className="seq-btn-dir">Start of Portfolio</span>
-                  <span className="seq-btn-name">Project #1 of {total}</span>
-                </button>
-              )}
+              <button type="button" className="seq-btn seq-btn-prev" onClick={() => onSelectSlug(prevProj.slug)}>
+                <span className="seq-btn-dir">&larr; Previous Project (#{prevIdx + 1})</span>
+                <span className="seq-btn-name">{prevProj.title}</span>
+              </button>
 
               <span className="seq-progress-badge">
-                {projectIdx + 1} / {total}
+                #{projectIdx + 1} / {total}
               </span>
 
               <button type="button" className="seq-btn seq-btn-next" onClick={() => onSelectSlug(nextProj.slug)}>
-                <span className="seq-btn-dir">
-                  {projectIdx < total - 1 ? `Go to Next Project (#${projectIdx + 2}) \u2192` : 'Back to First Project (#1) \u21BB'}
-                </span>
-                <span className="seq-btn-name">
-                  {nextProj.title} &mdash; {nextProj.client}
-                </span>
+                <span className="seq-btn-dir">Next Project (#{nextIdx + 1}) &rarr;</span>
+                <span className="seq-btn-name">{nextProj.title}</span>
               </button>
             </div>
           )}
-
-          <div className="modal-similar-section">
-            <h3 className="similar-heading">Similar Works</h3>
-            <div className="similar-grid">
-              {project.similar.map((simSlug) => {
-                const simProj = PROJECTS_BY_SLUG[simSlug];
-                if (!simProj) return null;
-                const simIdx = PROJECTS.findIndex((item) => item.slug === simSlug);
-                const isLogoMode = simProj.thumbMode === 'logo' || (simProj.thumbnail.endsWith('.png') && simProj.slug === 'wockhardt');
-                return (
-                  <div
-                    key={simProj.slug}
-                    className="similar-card"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => onSelectSlug(simProj.slug)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onSelectSlug(simProj.slug);
-                      }
-                    }}
-                  >
-                    <img
-                      src={simProj.thumbnail}
-                      alt={simProj.title}
-                      className={`similar-card-img${isLogoMode ? ' logo-mode' : ''}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="similar-card-body">
-                      <h4 className="similar-card-title">
-                        {showSequenceNav && simIdx >= 0 ? `#${simIdx + 1} ` : ''}
-                        {simProj.title}
-                      </h4>
-                      <div className="similar-card-cat">
-                        {simProj.brandLogo ? 'Project by ' : ''}
-                        {simProj.client} &bull; {simProj.workDone[0]}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
     </div>

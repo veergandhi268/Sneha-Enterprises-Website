@@ -444,11 +444,11 @@ export function PortfolioPage() {
               <div className="stat-label">Years Experience</div>
             </div>
             <div className="stat-item">
-              <div className="stat-num">1000+</div>
+              <div className="stat-num">500+</div>
               <div className="stat-label">Satisfied Clients</div>
             </div>
             <div className="stat-item">
-              <div className="stat-num">1000+</div>
+              <div className="stat-num">500+</div>
               <div className="stat-label">Projects Delivered</div>
             </div>
             <div className="stat-item">
@@ -600,8 +600,8 @@ export function PortfolioPage() {
             <div className="exp-features">
               {[
                 'Highest Success Rates',
-                '1000+ Satisfied Clients',
-                '1000+ Projects Delivered',
+                '500+ Satisfied Clients',
+                '500+ Projects Delivered',
                 'A to Z Creative Solutions',
                 'End-to-End Execution',
               ].map((feat) => (

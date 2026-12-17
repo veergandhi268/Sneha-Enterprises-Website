@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CLIENT_LOGOS } from '@/data/clients';
-import { HOME_FEATURED_CARDS, PROJECTS_BY_SLUG } from '@/data/projects';
+import { PROJECTS, PROJECTS_BY_SLUG } from '@/data/projects';
 import { Navbar } from '@/components/Navbar';
 import { FloatingSocial } from '@/components/FloatingSocial';
 import { Footer } from '@/components/Footer';
@@ -10,10 +10,12 @@ import { HOME_SCHEMA, useSeoMeta } from '@/hooks/useSeoMeta';
 import { useViewportVideo } from '@/hooks/useViewportVideo';
 import '@/styles/home.css';
 
+const HOME_PROJECTS = PROJECTS.slice(0, 5);
+
 const WHY_CHOOSE_ITEMS = [
   'Highest Success Rates',
-  '1000+ Satisfied Clients',
-  '1000+ Projects Delivered',
+  '500+ Satisfied Clients',
+  '500+ Projects Delivered',
   'A to Z creative solutions',
 ] as const;
 
@@ -318,7 +320,7 @@ export function HomePage() {
             </div>
             <div className="hqs-divider" />
             <div className="hqs-item">
-              <span className="hqs-num">1000+</span>
+              <span className="hqs-num">500+</span>
               <span className="hqs-label">Projects Delivered</span>
             </div>
             <div className="hqs-divider" />
@@ -472,33 +474,42 @@ export function HomePage() {
         </div>
 
         <div className="hp-grid" ref={projectsGridRef}>
-          {HOME_FEATURED_CARDS.map((card) => (
+          {HOME_PROJECTS.map((project, idx) => (
             <div
-              key={card.slug}
-              className={`hp-card hp-reveal-init${revealedCards[card.slug] ? ' hp-revealed' : ''}`}
-              data-slug={card.slug}
+              key={project.slug}
+              className={`hp-card hp-reveal-init${revealedCards[project.slug] ? ' hp-revealed' : ''}`}
+              data-slug={project.slug}
               role="button"
               tabIndex={0}
-              aria-label={`View ${card.title} Project`}
-              onClick={() => setSelectedSlug(card.slug)}
+              aria-label={`View Project #${idx + 1}: ${project.title}`}
+              onClick={() => setSelectedSlug(project.slug)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  setSelectedSlug(card.slug);
+                  setSelectedSlug(project.slug);
                 }
               }}
             >
-              <img src={card.image} alt={card.imageAlt} className="hp-card-img" loading="lazy" decoding="async" />
+              <div className="hp-card-media">
+                <span className="hp-seq-badge">#{String(idx + 1).padStart(2, '0')}</span>
+                <img
+                  src={project.thumbnail}
+                  alt={project.title}
+                  className={`hp-card-img${project.thumbMode === 'logo' ? ' thumb-logo' : ''}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <div className="hp-card-body">
-                <h3 className="hp-card-title">{card.title}</h3>
+                <h3 className="hp-card-title">{project.title}</h3>
                 <div className="hp-work-pills">
-                  {card.pills.map((pill) => (
+                  {project.workDone.slice(0, 3).map((pill) => (
                     <span key={pill} className="hp-pill">
                       {pill}
                     </span>
                   ))}
                 </div>
-                <div className="hp-btn">View Project Showcase &rarr;</div>
+                <div className="hp-btn">View Project #{idx + 1} Showcase &rarr;</div>
               </div>
             </div>
           ))}
@@ -517,7 +528,7 @@ export function HomePage() {
         project={activeModalProject}
         onSelectSlug={(slug) => setSelectedSlug(slug)}
         onClose={() => setSelectedSlug(null)}
-        showSequenceNav={false}
+        showSequenceNav
       />
     </div>
   );

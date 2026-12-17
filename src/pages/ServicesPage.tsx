@@ -165,8 +165,8 @@ const SERVICE_SLIDES: readonly ServiceSlideEntry[] = [
 
 const STATS = [
   { target: 25, suffix: '+', label: 'Years of Excellence' },
-  { target: 1000, suffix: '+', label: 'Projects Delivered' },
-  { target: 1000, suffix: '+', label: 'Satisfied Clients' },
+  { target: 500, suffix: '+', label: 'Projects Delivered' },
+  { target: 500, suffix: '+', label: 'Satisfied Clients' },
   { target: 5, suffix: '', label: 'Core Service Pillars' },
 ] as const;
 
