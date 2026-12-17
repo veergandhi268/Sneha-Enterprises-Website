@@ -94,7 +94,7 @@ header.site-header.scrolled {
 }
 
 .header-logo .brand-text {
-  color: #3f0002;
+  color: #3f0002 !important;
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 1px;
@@ -931,16 +931,25 @@ header.site-header.scrolled {
 
 @media (max-width: 768px) {
   .floating-social {
-    top: auto !important;
-    bottom: 14px !important;
+    top: 50% !important;
+    bottom: auto !important;
     right: 0 !important;
-    transform: none !important;
-    gap: 6px;
+    transform: translate3d(0, -50%, 0) !important;
+    gap: 7px;
   }
   .social-btn {
+    width: 34px;
     height: 34px;
-    padding-left: 9px;
-    padding-right: 9px;
+    padding: 0;
+    justify-content: center;
+    border-color: rgba(229, 193, 88, 0.55);
+    box-shadow: -3px 2px 12px rgba(0, 0, 0, 0.32);
+  }
+  .social-btn::before {
+    display: none;
+  }
+  .social-btn .social-label {
+    display: none;
   }
   .social-btn .social-icon {
     width: 16px;

@@ -1465,7 +1465,7 @@
             }
 
             .page-home .brand-text {
-                color: #ffffff !important;
+                color: #3f0002 !important;
                 font-size: 1.1rem;
             }
 
@@ -1603,9 +1603,9 @@
 
             .page-home .floating-social {
                 display: flex !important;
-                top: auto !important;
-                bottom: 14px !important;
-                transform: none !important;
+                top: 50% !important;
+                bottom: auto !important;
+                transform: translate3d(0, -50%, 0) !important;
                 right: 0 !important;
             }
 
@@ -2164,12 +2164,13 @@
 }
 @media (max-width: 768px) {
   .page-home .final-content {
-    padding: 88px 20px 68px 20px !important;
+    padding: 88px 42px 68px 20px !important;
   }
   .page-home .floating-social {
-    top: auto !important;
-    bottom: 18px !important;
-    transform: none !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate3d(0, -50%, 0) !important;
+    right: 0 !important;
   }
   .page-home .marquee-container {
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;

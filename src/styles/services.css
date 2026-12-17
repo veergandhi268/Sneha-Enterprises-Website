@@ -1388,7 +1388,7 @@
   border: 1.5px solid rgba(255, 255, 255, 0.65);
 }
 @media (max-width: 768px) {
-  .page-services .hero { padding: 92px 16px 36px; }
+  .page-services .hero { padding: 92px 40px 36px; }
   .page-services .slide-cta { width: 100%; justify-content: center; min-height: 46px; }
 }
 

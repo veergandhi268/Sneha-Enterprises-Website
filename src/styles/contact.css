@@ -647,7 +647,7 @@
   border-color: #d4af37;
 }
 @media (max-width: 768px) {
-  .page-contact .hero { padding: 112px 16px 42px; min-height: 42vh; }
+  .page-contact .hero { padding: 112px 40px 42px; min-height: 42vh; }
   .page-contact .info-row { padding: 28px 14px; }
   .page-contact .map-side, .page-contact .form-side { padding: 30px 14px; }
   .page-contact .submit-btn { width: 100%; justify-content: center; }
