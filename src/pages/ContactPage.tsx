@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { ParticleField } from '@/components/ParticleField';
 import { SITE_INFO } from '@/data/site';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
+import { useViewportVideo } from '@/hooks/useViewportVideo';
 import '@/styles/contact.css';
 
 const SERVICE_CHIPS = [
@@ -26,8 +27,22 @@ export function ContactPage() {
 
   const heroRef = useRef<HTMLElement>(null);
   const heroCanvasRef = useRef<HTMLCanvasElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 769px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 769px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useViewportVideo(heroVideoRef, { threshold: 0.15, enabled: isDesktop });
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -249,24 +264,44 @@ export function ContactPage() {
           <div key={sp} className={`sparkle ${sp}`} />
         ))}
 
-        <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="eyebrow-line" />
-            Let&apos;s Connect
-            <span className="eyebrow-line" />
+        <div className="hero-inner">
+          <div className="hero-content">
+            <div className="hero-eyebrow">
+              <span className="eyebrow-line" />
+              Let&apos;s Connect
+              <span className="eyebrow-line" />
+            </div>
+
+            <h1 className="hero-title">
+              Got Big Plans for Your
+              <br />
+              <span className="gold-text">Brand or a New Project?</span>
+            </h1>
+
+            <svg className="brand-underline" viewBox="0 0 540 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 10 Q 60 4, 120 10 Q 180 16, 240 10 Q 300 4, 360 10 Q 420 16, 480 10 Q 520 7, 536 10" />
+            </svg>
+
+            <p className="hero-sub">25 years of creative excellence. Let&apos;s build something unforgettable together.</p>
           </div>
 
-          <h1 className="hero-title">
-            Got Big Plans for Your
-            <br />
-            <span className="gold-text">Brand or a New Project?</span>
-          </h1>
-
-          <svg className="brand-underline" viewBox="0 0 540 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 10 Q 60 4, 120 10 Q 180 16, 240 10 Q 300 4, 360 10 Q 420 16, 480 10 Q 520 7, 536 10" />
-          </svg>
-
-          <p className="hero-sub">25 years of creative excellence. Let&apos;s build something unforgettable together.</p>
+          {isDesktop && (
+            <div className="hero-video-stage">
+              <div className="hero-video-frame">
+                <video
+                  ref={heroVideoRef}
+                  src="/assets/videos/contact_hero_desktop.mp4"
+                  poster="/assets/images/contact_hero_desktop_poster.jpg"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="Sneha Enterprises logo formation animation"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
