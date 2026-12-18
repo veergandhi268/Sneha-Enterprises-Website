@@ -577,14 +577,29 @@
 }
 @media (max-width: 768px) {
   .page-contact .hero {
-    padding: 106px 24px 36px;
-    min-height: 36vh;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    min-height: 85dvh;
+    min-height: 700px;
+    padding: 76px 46px 18px 16px;
+    align-items: flex-start;
+    justify-content: flex-end;
+    text-align: left;
   }
-  .page-contact .hero-content { text-align: center; margin: 0 auto; max-width: 100%; }
-  .page-contact .brand-underline { margin: 6px auto 0; }
+  .page-contact .hero-video-bg {
+    top: 56px;
+  }
+  .page-contact .hero-video-bg video {
+    transform: none;
+    object-position: center 15%;
+  }
+  .page-contact .hero-video-scrim {
+    background:
+      linear-gradient(180deg, rgba(24, 0, 1, 0.06) 0%, transparent 18%, transparent 74%, rgba(22, 0, 1, 0.72) 86%, rgba(22, 0, 1, 0.94) 100%);
+  }
+  .page-contact .hero-content { text-align: left; margin: 0; max-width: 280px; }
+  .page-contact .hero-eyebrow { font-size: 0.6rem; letter-spacing: 3.5px; margin-bottom: 5px; gap: 8px; }
+  .page-contact .eyebrow-line { width: 22px; }
+  .page-contact .hero-title { font-size: 1.32rem; line-height: 1.1; margin-bottom: 4px; }
+  .page-contact .brand-underline { margin: 2px 0 0; max-width: 185px; }
   .page-contact .clean-form-grid { grid-template-columns: 1fr; }
   .page-contact .clean-field.full { grid-column: auto; }
   .page-contact .chip-grid { grid-template-columns: repeat(2, 1fr); }

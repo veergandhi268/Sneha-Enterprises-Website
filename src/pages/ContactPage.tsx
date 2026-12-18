@@ -26,7 +26,6 @@ export function ContactPage() {
   });
 
   const heroRef = useRef<HTMLElement>(null);
-  const heroCanvasRef = useRef<HTMLCanvasElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -42,7 +41,7 @@ export function ContactPage() {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  useViewportVideo(heroVideoRef, { threshold: 0.15, enabled: isDesktop });
+  useViewportVideo(heroVideoRef, { threshold: 0.15 });
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -54,120 +53,6 @@ export function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorText, setErrorText] = useState('Unable to submit form. Please use direct contact options below:');
-
-  // Popping Hero Stars Canvas (paused when scrolled out of hero)
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    const canvas = heroCanvasRef.current;
-    if (!heroEl || !canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let W = 0;
-    let H = 0;
-    let time = 0;
-    let rafId = 0;
-    let visible = true;
-
-    interface HeroStar {
-      x: number;
-      y: number;
-      r: number;
-      vx: number;
-      vy: number;
-      baseAlpha: number;
-      phase: number;
-      popSpeed: number;
-      isFlareStar: boolean;
-      color: string;
-    }
-
-    let stars: HeroStar[] = [];
-
-    const initStars = (n: number) => {
-      stars = Array.from({ length: n }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 2.0 + 0.4,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        baseAlpha: Math.random() * 0.7 + 0.2,
-        phase: Math.random() * Math.PI * 2,
-        popSpeed: Math.random() * 0.035 + 0.015,
-        isFlareStar: Math.random() < 0.2,
-        color: Math.random() > 0.35 ? '#ffffff' : Math.random() > 0.5 ? '#e5c158' : '#ffd700',
-      }));
-    };
-
-    const resize = () => {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = heroEl.offsetHeight || window.innerHeight * 0.52;
-      initStars(window.innerWidth < 768 ? 90 : 0);
-    };
-    resize();
-
-    const drawDiamondStar = (x: number, y: number, size: number, alpha: number, color: string) => {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.fillRect(x - 0.75, y - size, 1.5, size * 2);
-      ctx.fillRect(x - size, y - 0.75, size * 2, 1.5);
-      ctx.restore();
-    };
-
-    const draw = () => {
-      if (!visible) return;
-      ctx.clearRect(0, 0, W, H);
-      time += 0.018;
-
-      for (let i = 0; i < stars.length; i += 1) {
-        const p = stars[i];
-        p.phase += p.popSpeed;
-        p.x += p.vx + Math.sin(time + p.phase) * 0.25;
-        p.y += p.vy + Math.cos(time + p.phase) * 0.25;
-
-        if (p.x < -10) p.x = W + 10;
-        if (p.x > W + 10) p.x = -10;
-        if (p.y < -10) p.y = H + 10;
-        if (p.y > H + 10) p.y = -10;
-
-        const popFactor = 0.5 + 0.5 * Math.sin(p.phase);
-        const renderR = p.r * (0.6 + popFactor * 0.7);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, renderR, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-
-        if (p.isFlareStar && popFactor > 0.85) {
-          const flareAlpha = ((popFactor - 0.85) / 0.15) * p.baseAlpha;
-          drawDiamondStar(p.x, p.y, renderR * 4, flareAlpha, p.color);
-        }
-      }
-      rafId = window.requestAnimationFrame(draw);
-    };
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visible = entry.isIntersecting;
-          if (visible) {
-            window.cancelAnimationFrame(rafId);
-            rafId = window.requestAnimationFrame(draw);
-          }
-        }
-      },
-      { threshold: 0.05 }
-    );
-    obs.observe(heroEl);
-    window.addEventListener('resize', resize);
-
-    return () => {
-      visible = false;
-      window.cancelAnimationFrame(rafId);
-      obs.disconnect();
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
 
   const toggleChip = (val: string) => {
     setSelectedChips((prev) => (prev.includes(val) ? prev.filter((item) => item !== val) : [...prev, val]));
@@ -232,36 +117,26 @@ export function ContactPage() {
       <FloatingSocial visible />
       <Navbar visible />
 
-      <section className={`hero${isDesktop ? ' hero-desktop-video' : ''}`} ref={heroRef}>
-        {isDesktop ? (
-          <div className="hero-video-bg" aria-hidden="true">
-            <video
-              ref={heroVideoRef}
-              src="/assets/videos/contact_hero_desktop.mp4"
-              poster="/assets/images/contact_hero_desktop_poster.jpg"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-label="Sneha Enterprises logo formation animation"
-            />
-            <div className="hero-video-scrim" />
-          </div>
-        ) : (
-          <>
-            <canvas id="contact-hero-canvas" ref={heroCanvasRef} />
-            <div className="hero-ring ring-1" />
-            <div className="hero-ring ring-2" />
-            <div className="hero-ring ring-3" />
-            <div className="hero-orb" />
-            <div className="hero-orb-2" />
-
-            {['sp1', 'sp2', 'sp3', 'sp4', 'sp5', 'sp6', 'sp7', 'sp8', 'sp9', 'sp10'].map((sp) => (
-              <div key={sp} className={`sparkle ${sp}`} />
-            ))}
-          </>
-        )}
+      <section className="hero hero-desktop-video" ref={heroRef}>
+        <div className="hero-video-bg" aria-hidden="true">
+          <video
+            key={isDesktop ? 'desktop' : 'mobile'}
+            ref={heroVideoRef}
+            src={isDesktop ? '/assets/videos/contact_hero_desktop.mp4' : '/assets/videos/contact_hero_mobile.mp4'}
+            poster={
+              isDesktop
+                ? '/assets/images/contact_hero_desktop_poster.jpg'
+                : '/assets/images/contact_hero_mobile_poster.jpg'
+            }
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Sneha Enterprises logo formation animation"
+          />
+          <div className="hero-video-scrim" />
+        </div>
 
         <div className="hero-content">
           <div className="hero-eyebrow">
