@@ -30,15 +30,17 @@ export function ContactPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 769px)').matches : true
+    typeof window !== 'undefined'
+      ? !window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches
+      : true
   );
 
   const [videoVisible, setVideoVisible] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 769px)');
+    const mq = window.matchMedia('(max-width: 768px) and (orientation: portrait)');
     const sync = () => {
-      setIsDesktop(mq.matches);
+      setIsDesktop(!mq.matches);
       setVideoVisible(false);
     };
     sync();

@@ -585,36 +585,121 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 768px) {
+@media (max-width: 768px) and (orientation: portrait) {
   .page-contact .hero {
-    min-height: 85dvh;
-    min-height: 700px;
-    padding: 76px 46px 18px 16px;
-    align-items: flex-start;
-    justify-content: flex-end;
+    min-height: 0;
+    height: auto;
+    padding: 65px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     text-align: left;
+    background: radial-gradient(circle at 50% 42%, #4a0609 0%, #230001 75%, #160001 100%);
   }
   .page-contact .hero-video-bg {
-    top: 56px;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: min(100%, calc((100vh - 65px) * 9 / 16));
+    width: min(100%, calc((100dvh - 65px) * 9 / 16));
+    aspect-ratio: 9 / 16;
+    background: #1a0001;
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 18px 48px rgba(0, 0, 0, 0.55);
   }
   .page-contact .hero-video-poster,
   .page-contact .hero-video-bg video {
     transform: none;
-    object-position: center 15%;
+    object-fit: cover;
+    object-position: center center;
   }
   .page-contact .hero-video-scrim {
     background:
-      linear-gradient(180deg, rgba(24, 0, 1, 0.06) 0%, transparent 18%, transparent 74%, rgba(22, 0, 1, 0.72) 86%, rgba(22, 0, 1, 0.94) 100%);
+      linear-gradient(180deg, rgba(20, 0, 1, 0.04) 0%, transparent 18%, transparent 74%, rgba(20, 0, 1, 0.7) 88%, rgba(20, 0, 1, 0.94) 100%);
   }
-  .page-contact .hero-content { text-align: left; margin: 0; max-width: 280px; }
+  .page-contact .hero-content {
+    position: absolute;
+    left: 16px;
+    right: 48px;
+    bottom: 16px;
+    z-index: 10;
+    text-align: left;
+    margin: 0;
+    max-width: 280px;
+  }
   .page-contact .hero-eyebrow { font-size: 0.6rem; letter-spacing: 3.5px; margin-bottom: 5px; gap: 8px; }
   .page-contact .eyebrow-line { width: 22px; }
   .page-contact .hero-title { font-size: 1.32rem; line-height: 1.1; margin-bottom: 4px; }
   .page-contact .brand-underline { margin: 2px 0 0; max-width: 185px; }
+}
+@media (max-width: 576px) and (orientation: portrait) {
+  .page-contact .hero {
+    padding-top: 59px;
+  }
+  .page-contact .hero-video-bg {
+    width: min(100%, calc((100vh - 59px) * 9 / 16));
+    width: min(100%, calc((100dvh - 59px) * 9 / 16));
+  }
+  .page-contact .hero-content {
+    bottom: 14px;
+  }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .page-contact .hero {
+    align-items: stretch;
+  }
+  .page-contact .hero-video-bg {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: calc(100vh - 59px);
+    max-height: calc(100dvh - 59px);
+    box-shadow: none;
+  }
+}
+@media (max-width: 768px) {
   .page-contact .clean-form-grid { grid-template-columns: 1fr; }
   .page-contact .clean-field.full { grid-column: auto; }
   .page-contact .chip-grid { grid-template-columns: repeat(2, 1fr); }
   .page-contact .location-maps-btn { width: 100%; justify-content: center; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .page-contact .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 65px 46px 14px 18px;
+    justify-content: flex-end;
+    background: radial-gradient(circle at 50% 45%, #4a0609 0%, #230001 75%, #160001 100%);
+  }
+  .page-contact .hero-video-bg {
+    top: 65px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(100%, calc((100vh - 65px) * 16 / 9));
+    width: min(100%, calc((100dvh - 65px) * 16 / 9));
+    background: #1a0001;
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25);
+  }
+  .page-contact .hero-video-poster,
+  .page-contact .hero-video-bg video {
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.16);
+  }
+  .page-contact .hero-video-scrim {
+    background:
+      radial-gradient(ellipse 260px 210px at 0% 100%, rgba(22, 0, 1, 0.88) 0%, rgba(26, 0, 1, 0.52) 55%, transparent 100%),
+      linear-gradient(180deg, rgba(24, 0, 1, 0.08) 0%, transparent 20%, transparent 78%, rgba(24, 0, 1, 0.42) 100%);
+  }
+  .page-contact .hero-content {
+    max-width: 280px;
+  }
+  .page-contact .hero-eyebrow { font-size: 0.58rem; letter-spacing: 3px; margin-bottom: 4px; gap: 8px; }
+  .page-contact .eyebrow-line { width: 20px; }
+  .page-contact .hero-title { font-size: 1.24rem; line-height: 1.08; margin-bottom: 4px; }
+  .page-contact .brand-underline { margin: 2px 0 0; max-width: 175px; }
 }
 @media (max-width: 440px) {
   .page-contact .chip-grid { grid-template-columns: 1fr; }
