@@ -102,7 +102,7 @@ export function ContactPage() {
     const resize = () => {
       W = canvas.width = window.innerWidth;
       H = canvas.height = heroEl.offsetHeight || window.innerHeight * 0.52;
-      initStars(window.innerWidth < 768 ? 90 : 180);
+      initStars(window.innerWidth < 768 ? 90 : 0);
     };
     resize();
 
@@ -252,56 +252,55 @@ export function ContactPage() {
       <FloatingSocial visible />
       <Navbar visible />
 
-      <section className="hero" ref={heroRef}>
-        <canvas id="contact-hero-canvas" ref={heroCanvasRef} />
-        <div className="hero-ring ring-1" />
-        <div className="hero-ring ring-2" />
-        <div className="hero-ring ring-3" />
-        <div className="hero-orb" />
-        <div className="hero-orb-2" />
+      <section className={`hero${isDesktop ? ' hero-desktop-video' : ''}`} ref={heroRef}>
+        {isDesktop ? (
+          <div className="hero-video-bg" aria-hidden="true">
+            <video
+              ref={heroVideoRef}
+              src="/assets/videos/contact_hero_desktop.mp4"
+              poster="/assets/images/contact_hero_desktop_poster.jpg"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              aria-label="Sneha Enterprises logo formation animation"
+            />
+            <div className="hero-video-scrim" />
+          </div>
+        ) : (
+          <>
+            <canvas id="contact-hero-canvas" ref={heroCanvasRef} />
+            <div className="hero-ring ring-1" />
+            <div className="hero-ring ring-2" />
+            <div className="hero-ring ring-3" />
+            <div className="hero-orb" />
+            <div className="hero-orb-2" />
 
-        {['sp1', 'sp2', 'sp3', 'sp4', 'sp5', 'sp6', 'sp7', 'sp8', 'sp9', 'sp10'].map((sp) => (
-          <div key={sp} className={`sparkle ${sp}`} />
-        ))}
+            {['sp1', 'sp2', 'sp3', 'sp4', 'sp5', 'sp6', 'sp7', 'sp8', 'sp9', 'sp10'].map((sp) => (
+              <div key={sp} className={`sparkle ${sp}`} />
+            ))}
+          </>
+        )}
 
-        <div className="hero-inner">
-          <div className="hero-content">
-            <div className="hero-eyebrow">
-              <span className="eyebrow-line" />
-              Let&apos;s Connect
-              <span className="eyebrow-line" />
-            </div>
-
-            <h1 className="hero-title">
-              Got Big Plans for Your
-              <br />
-              <span className="gold-text">Brand or a New Project?</span>
-            </h1>
-
-            <svg className="brand-underline" viewBox="0 0 540 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M4 10 Q 60 4, 120 10 Q 180 16, 240 10 Q 300 4, 360 10 Q 420 16, 480 10 Q 520 7, 536 10" />
-            </svg>
-
-            <p className="hero-sub">25 years of creative excellence. Let&apos;s build something unforgettable together.</p>
+        <div className="hero-content">
+          <div className="hero-eyebrow">
+            <span className="eyebrow-line" />
+            Let&apos;s Connect
+            <span className="eyebrow-line" />
           </div>
 
-          {isDesktop && (
-            <div className="hero-video-stage">
-              <div className="hero-video-frame">
-                <video
-                  ref={heroVideoRef}
-                  src="/assets/videos/contact_hero_desktop.mp4"
-                  poster="/assets/images/contact_hero_desktop_poster.jpg"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label="Sneha Enterprises logo formation animation"
-                />
-              </div>
-            </div>
-          )}
+          <h1 className="hero-title">
+            Got Big Plans for Your
+            <br />
+            <span className="gold-text">Brand or a New Project?</span>
+          </h1>
+
+          <svg className="brand-underline" viewBox="0 0 540 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 10 Q 60 4, 120 10 Q 180 16, 240 10 Q 300 4, 360 10 Q 420 16, 480 10 Q 520 7, 536 10" />
+          </svg>
+
+          <p className="hero-sub">25 years of creative excellence. Let&apos;s build something unforgettable together.</p>
         </div>
       </section>
 
