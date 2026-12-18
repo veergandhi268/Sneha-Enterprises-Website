@@ -587,20 +587,20 @@
 }
 @media (max-width: 768px) {
   .page-contact .hero {
-    min-height: calc(52px + 177.78vw);
-    padding: 68px 46px 20px 16px;
+    min-height: 85dvh;
+    min-height: 700px;
+    padding: 76px 46px 18px 16px;
     align-items: flex-start;
     justify-content: flex-end;
     text-align: left;
   }
   .page-contact .hero-video-bg {
-    top: 52px;
+    top: 56px;
   }
   .page-contact .hero-video-poster,
   .page-contact .hero-video-bg video {
     transform: none;
-    object-fit: contain;
-    object-position: center center;
+    object-position: center 15%;
   }
   .page-contact .hero-video-scrim {
     background:
@@ -615,16 +615,6 @@
   .page-contact .clean-field.full { grid-column: auto; }
   .page-contact .chip-grid { grid-template-columns: repeat(2, 1fr); }
   .page-contact .location-maps-btn { width: 100%; justify-content: center; }
-}
-@media (min-width: 481px) and (max-width: 768px) {
-  .page-contact .hero {
-    min-height: min(calc(52px + 177.78vw), 92dvh);
-  }
-  .page-contact .hero-video-poster,
-  .page-contact .hero-video-bg video {
-    object-fit: cover;
-    object-position: center 40%;
-  }
 }
 @media (max-width: 440px) {
   .page-contact .chip-grid { grid-template-columns: 1fr; }

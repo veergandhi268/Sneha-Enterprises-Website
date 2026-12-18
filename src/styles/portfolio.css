@@ -25,15 +25,6 @@
             background: #240001;
             overflow: hidden;
         }
-        .page-portfolio .hero-bg-picture {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-            display: block;
-        }
         .page-portfolio .hero-bg-photo {
             position: absolute;
             inset: 0;
@@ -763,22 +754,10 @@
             .page-portfolio,
 .page-portfolio { overflow-x: hidden !important; width: 100%; }
             .page-portfolio .header-contact { display: none; }
-            .page-portfolio .portfolio-hero {
-                padding: clamp(290px, 78vw, 450px) 54px 28px 16px;
-                min-height: auto;
-                align-items: flex-end;
-            }
-            .page-portfolio .hero-bg-photo {
-                top: 50px;
-                left: 0;
-                width: 100%;
-                height: min(calc(100% - 50px), 177.78vw);
-                object-fit: cover;
-                object-position: center 10%;
-            }
+            .page-portfolio .portfolio-hero { padding: 96px 50px 32px 16px; min-height: auto; }
             .page-portfolio .hero-scrim {
                 background:
-                  linear-gradient(180deg, rgba(24, 0, 1, 0.08) 0%, rgba(24, 0, 1, 0.0) 26%, rgba(28, 0, 1, 0.72) 48%, rgba(28, 0, 1, 0.94) 64%, #240001 100%);
+                  linear-gradient(180deg, rgba(28, 0, 2, 0.88) 0%, rgba(45, 0, 3, 0.82) 60%, rgba(35, 0, 2, 0.90) 100%);
             }
             .page-portfolio .hero-breadcrumb { font-size: 0.68rem; letter-spacing: 1.8px; margin-bottom: 12px; }
             .page-portfolio .hero-title { font-size: 1.55rem; letter-spacing: -0.5px; margin-bottom: 12px; }
@@ -833,7 +812,7 @@
 
         @media (max-width: 480px) {
 
-            .page-portfolio .portfolio-hero { padding-top: clamp(285px, 78vw, 375px); }
+            .page-portfolio .portfolio-hero { padding-top: 88px; }
             .page-portfolio .hero-title { font-size: 1.6rem; }
             .page-portfolio .hero-subtitle { font-size: 0.85rem; }
             .page-portfolio .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -870,7 +849,7 @@
             }
             
             .page-portfolio .portfolio-hero {
-                padding: clamp(270px, 76vw, 290px) 48px 24px 12px !important;
+                padding: 80px 12px 24px !important;
             }
             .page-portfolio .hero-title {
                 font-size: 1.45rem !important;
@@ -1115,6 +1094,10 @@
   border-color: #e5c158;
 }
 @media (max-width: 768px) {
+  .page-portfolio .portfolio-hero {
+    padding: 96px 50px 32px 16px;
+    min-height: auto;
+  }
   .page-portfolio .hero-stats {
     grid-template-columns: repeat(2, 1fr) !important;
   }

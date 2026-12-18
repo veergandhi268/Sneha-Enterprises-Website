@@ -755,21 +755,18 @@
 }
 @media (max-width: 768px) {
   .page-ai .ai-hero {
-    min-height: auto;
+    min-height: 785px;
     align-items: flex-end;
-    padding: clamp(290px, 78vw, 450px) 54px 28px 16px;
+    padding: 375px 50px 30px 16px;
   }
   .page-ai .hero-bg-photo {
-    top: 50px;
-    left: 0;
-    width: 100%;
-    height: min(calc(100% - 50px), 177.78vw);
-    object-fit: cover;
-    object-position: center 12%;
+    top: 48px;
+    height: calc(100% - 48px);
+    object-position: center top;
   }
   .page-ai .hero-scrim {
     background:
-      linear-gradient(180deg, rgba(24, 0, 1, 0.08) 0%, rgba(24, 0, 1, 0.0) 26%, rgba(28, 0, 1, 0.72) 48%, rgba(28, 0, 1, 0.94) 64%, #240001 100%);
+      linear-gradient(180deg, rgba(24, 0, 1, 0.14) 0%, rgba(24, 0, 1, 0.02) 26%, rgba(28, 0, 1, 0.72) 48%, rgba(28, 0, 1, 0.94) 63%, rgba(24, 0, 1, 0.97) 100%);
   }
   .page-ai .hero-top-meta {
     gap: 8px;
