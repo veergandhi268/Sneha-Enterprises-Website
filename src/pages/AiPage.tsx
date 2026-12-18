@@ -13,6 +13,13 @@ const AI_STATS = [
   { target: 4, suffix: 'x', label: 'Higher Engagement', caption: 'Real-time personalisation & predictive ROI' },
 ] as const;
 
+const HERO_AI_PROMPTS = [
+  { tag: 'GEN-VISUAL', text: 'Synthesizing 4K luxury architectural key visuals & photoreal renders...' },
+  { tag: 'BRAND-GPT', text: 'Training fine-tuned brand-voice copy models across campaigns...' },
+  { tag: 'AI VIDEO', text: 'Rendering AI presenter films & auto-edited social reels in hours...' },
+  { tag: 'ROI ENGINE', text: 'Predicting audience conversion lift & dynamic creative winners...' },
+] as const;
+
 const AI_CARDS = [
   {
     variant: 'cyan',
@@ -67,6 +74,8 @@ export function AiPage() {
   });
 
   const pageRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const heroNeuralRef = useRef<HTMLCanvasElement>(null);
   const orbitCanvasRef = useRef<HTMLCanvasElement>(null);
   const ctaSectionRef = useRef<HTMLElement>(null);
   const ctaCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -75,6 +84,7 @@ export function AiPage() {
   const statsBarRef = useRef<HTMLElement>(null);
 
   const [statCounts, setStatCounts] = useState<string[]>(['10x', '85%', '300+', '4x']);
+  const [promptIdx, setPromptIdx] = useState(0);
 
   const dustParticles = useMemo(
     () =>
@@ -129,6 +139,125 @@ export function AiPage() {
     return () => {
       window.cancelAnimationFrame(rafId);
       document.removeEventListener('mousemove', onMove);
+    };
+  }, []);
+
+  // Rotate live AI capability telemetry chip smoothly
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setPromptIdx((prev) => (prev + 1) % HERO_AI_PROMPTS.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Lightweight Interactive Neural Synapse Overlay (pauses offscreen)
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    const canvas = heroNeuralRef.current;
+    if (!heroEl || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let W = 0;
+    let H = 0;
+    let rafId = 0;
+    let visible = true;
+
+    const resize = () => {
+      W = canvas.width = heroEl.offsetWidth || window.innerWidth;
+      H = canvas.height = heroEl.offsetHeight || 560;
+    };
+    resize();
+
+    const count = window.innerWidth < 768 ? 18 : 34;
+    const maxDist = window.innerWidth < 768 ? 120 : 165;
+    const nodes = Array.from({ length: count }, (_, idx) => ({
+      x: (idx < count * 0.3 ? 0.1 + Math.random() * 0.45 : 0.42 + Math.random() * 0.56) * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: Math.random() * 1.8 + 1.1,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    let mx = W * 0.68;
+    let my = H * 0.48;
+    const onMove = (e: MouseEvent) => {
+      const rect = heroEl.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+    };
+
+    const draw = () => {
+      if (!visible) return;
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        n.phase += 0.03;
+        const dx = mx - n.x;
+        const dy = my - n.y;
+        const distMouse = Math.hypot(dx, dy);
+        if (distMouse > 8 && distMouse < 190) {
+          n.vx += (dx / distMouse) * 0.008;
+          n.vy += (dy / distMouse) * 0.008;
+        }
+        const sp = Math.hypot(n.vx, n.vy);
+        if (sp > 0.85) {
+          n.vx *= 0.85 / sp;
+          n.vy *= 0.85 / sp;
+        }
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * 0.34;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(229, 193, 88, ${alpha})`;
+            ctx.lineWidth = (1 - d / maxDist) * 1.1;
+            ctx.stroke();
+          }
+        }
+
+        const pulse = 0.65 + 0.35 * Math.sin(n.phase);
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 241, 184, ${0.72 * pulse})`;
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(draw);
+    };
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visible = entry.isIntersecting;
+          if (visible) {
+            window.cancelAnimationFrame(rafId);
+            rafId = window.requestAnimationFrame(draw);
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(heroEl);
+    heroEl.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('resize', resize);
+
+    return () => {
+      visible = false;
+      window.cancelAnimationFrame(rafId);
+      obs.disconnect();
+      heroEl.removeEventListener('mousemove', onMove);
+      window.removeEventListener('resize', resize);
     };
   }, []);
 
@@ -418,22 +547,30 @@ export function AiPage() {
         ))}
       </div>
 
-      <section className="ai-hero">
+      <section className="ai-hero" ref={heroRef}>
         <img
           src="/assets/images/ai/ai_hero_bg.jpg"
-          alt="Sneha Enterprises Generative AI Creative Studio"
+          alt="Sneha Enterprises Generative AI Neural Core Architecture"
           className="hero-bg-photo"
           fetchPriority="high"
           loading="eager"
           decoding="async"
         />
         <div className="hero-scrim" />
+        <canvas className="hero-neural-canvas" ref={heroNeuralRef} aria-hidden="true" />
+        <div className="hero-ai-grid" aria-hidden="true" />
 
         <div className="hero-content">
-          <div className="hero-breadcrumb">
-            <Link to="/">HOME</Link>
-            <span className="crumb-sep">/</span>
-            <span className="crumb-active">AI STUDIO</span>
+          <div className="hero-top-meta">
+            <div className="hero-breadcrumb">
+              <Link to="/">HOME</Link>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-active">AI STUDIO</span>
+            </div>
+            <div className="hero-engine-badge">
+              <span className="pulse-dot" />
+              <span>NEURAL ENGINE ACTIVE</span>
+            </div>
           </div>
 
           <h1 className="hero-h1">
@@ -443,9 +580,24 @@ export function AiPage() {
           </h1>
 
           <p className="hero-sub">
-            We harness cutting-edge generative AI, predictive intelligence, and brand automation to craft campaigns,
-            visuals, and creative assets that scale effortlessly across India.
+            We fuse neural synthesis, predictive intelligence, and automated creative pipelines to launch campaigns,
+            photoreal visuals, and content that scale 10x faster across India.
           </p>
+
+          <button
+            type="button"
+            className="hero-ai-console"
+            onClick={() => setPromptIdx((prev) => (prev + 1) % HERO_AI_PROMPTS.length)}
+            title="Click to cycle live AI capabilities"
+          >
+            <span className="ai-eq" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="ai-console-tag">{HERO_AI_PROMPTS[promptIdx].tag}</span>
+            <span className="ai-console-text">{HERO_AI_PROMPTS[promptIdx].text}</span>
+          </button>
 
           <div className="hero-filter-row">
             <Link to="/contact" className="hero-pill active">
