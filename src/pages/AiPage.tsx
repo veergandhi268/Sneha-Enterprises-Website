@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { FloatingSocial } from '@/components/FloatingSocial';
@@ -7,10 +7,10 @@ import { useSeoMeta } from '@/hooks/useSeoMeta';
 import '@/styles/ai.css';
 
 const AI_STATS = [
-  { target: 10, suffix: 'x', label: 'Faster Content' },
-  { target: 85, suffix: '%', label: 'Cost Reduction' },
-  { target: 300, suffix: '+', label: 'AI Campaigns' },
-  { target: 4, suffix: 'x', label: 'Higher Engagement' },
+  { target: 10, suffix: 'x', label: 'Faster Content', caption: 'Automated copy, visuals & campaign variants' },
+  { target: 85, suffix: '%', label: 'Cost Reduction', caption: 'Streamlined AI production vs traditional shoots' },
+  { target: 300, suffix: '+', label: 'AI Campaigns', caption: 'Deployed across digital, social & performance' },
+  { target: 4, suffix: 'x', label: 'Higher Engagement', caption: 'Real-time personalisation & predictive ROI' },
 ] as const;
 
 const AI_CARDS = [
@@ -67,16 +67,14 @@ export function AiPage() {
   });
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const neuralCanvasRef = useRef<HTMLCanvasElement>(null);
   const orbitCanvasRef = useRef<HTMLCanvasElement>(null);
   const ctaSectionRef = useRef<HTMLElement>(null);
   const ctaCanvasRef = useRef<HTMLCanvasElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const statsBarRef = useRef<HTMLDivElement>(null);
+  const statsBarRef = useRef<HTMLElement>(null);
 
-  const [statCounts, setStatCounts] = useState<string[]>(['0', '0', '0', '0']);
+  const [statCounts, setStatCounts] = useState<string[]>(['10x', '85%', '300+', '4x']);
 
   const dustParticles = useMemo(
     () =>
@@ -131,128 +129,6 @@ export function AiPage() {
     return () => {
       window.cancelAnimationFrame(rafId);
       document.removeEventListener('mousemove', onMove);
-    };
-  }, []);
-
-  // Neural Canvas (paused when hero scrolled away)
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    const canvas = neuralCanvasRef.current;
-    if (!heroEl || !canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let W = 0;
-    let H = 0;
-    let rafId = 0;
-    let visible = true;
-
-    const resize = () => {
-      W = canvas.width = canvas.offsetWidth || window.innerWidth;
-      H = canvas.height = canvas.offsetHeight || window.innerHeight;
-    };
-    resize();
-
-    const N = window.innerWidth < 768 ? 45 : 90;
-    const MAX = 180;
-    const nodes = Array.from({ length: N }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: Math.random() * 2.5 + 1,
-      hue: Math.random() < 0.5 ? 45 : Math.random() < 0.5 ? 38 : 50,
-    }));
-
-    let mX = W / 2;
-    let mY = H / 2;
-    const onMove = (e: MouseEvent) => {
-      const r = canvas.getBoundingClientRect();
-      mX = e.clientX - r.left;
-      mY = e.clientY - r.top;
-    };
-
-    const frame = () => {
-      if (!visible) return;
-      ctx.clearRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.6);
-      g.addColorStop(0, 'rgba(84, 0, 4, 0.96)');
-      g.addColorStop(1, 'rgba(34, 0, 1, 1)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-
-      nodes.forEach((n) => {
-        const dx = mX - n.x;
-        const dy = mY - n.y;
-        const d = Math.hypot(dx, dy);
-        if (d > 0 && d < 220) {
-          n.vx += (dx / d) * 0.012;
-          n.vy += (dy / d) * 0.012;
-        }
-        const sp = Math.hypot(n.vx, n.vy);
-        if (sp > 1.2) {
-          n.vx *= 1.2 / sp;
-          n.vy *= 1.2 / sp;
-        }
-      });
-
-      for (let i = 0; i < nodes.length; i += 1) {
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-          if (d < MAX) {
-            const a = (1 - d / MAX) * 0.45;
-            const h = (nodes[i].hue + nodes[j].hue) / 2;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `hsla(${h},80%,55%,${a})`;
-            ctx.lineWidth = (1 - d / MAX) * 1.2;
-            ctx.stroke();
-          }
-        }
-      }
-
-      nodes.forEach((n) => {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > W) n.vx *= -1;
-        if (n.y < 0 || n.y > H) n.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${n.hue},85%,60%,0.85)`;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${n.hue},85%,60%,0.15)`;
-        ctx.fill();
-      });
-
-      rafId = window.requestAnimationFrame(frame);
-    };
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visible = entry.isIntersecting;
-          if (visible) {
-            window.cancelAnimationFrame(rafId);
-            rafId = window.requestAnimationFrame(frame);
-          }
-        }
-      },
-      { threshold: 0.05 }
-    );
-    obs.observe(heroEl);
-    heroEl.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('resize', resize);
-
-    return () => {
-      visible = false;
-      window.cancelAnimationFrame(rafId);
-      obs.disconnect();
-      heroEl.removeEventListener('mousemove', onMove);
-      window.removeEventListener('resize', resize);
     };
   }, []);
 
@@ -504,7 +380,7 @@ export function AiPage() {
             }
           }
         },
-        { threshold: 0.5 }
+        { threshold: 0.15 }
       );
       statsObs.observe(statsEl);
     }
@@ -542,52 +418,63 @@ export function AiPage() {
         ))}
       </div>
 
-      <section className="ai-hero" ref={heroRef}>
-        <canvas id="neural-canvas" ref={neuralCanvasRef} />
-        <div className="hero-grid-overlay" />
+      <section className="ai-hero">
+        <img
+          src="/assets/images/ai/ai_hero_bg.jpg"
+          alt="Sneha Enterprises Generative AI Creative Studio"
+          className="hero-bg-photo"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+        />
+        <div className="hero-scrim" />
+
         <div className="hero-content">
-          <div className="ai-eyebrow">
-            <span className="pulse-dot" />
-            Powered by Artificial Intelligence
+          <div className="hero-breadcrumb">
+            <Link to="/">HOME</Link>
+            <span className="crumb-sep">/</span>
+            <span className="crumb-active">AI STUDIO</span>
           </div>
+
           <h1 className="hero-h1">
-            Marketing
+            <span className="title-white">MARKETING RE-IMAGINED</span>
             <br />
-            <span className="word-ai">Re-Imagined</span>
-            <br />
-            <span className="word-power">With AI</span>
+            <span className="gold-gradient">WITH GENERATIVE AI.</span>
           </h1>
+
           <p className="hero-sub">
-            We harness cutting-edge generative AI to create content, campaigns, and creative assets that are faster,
-            smarter, and more impactful than ever before.
+            We harness cutting-edge generative AI, predictive intelligence, and brand automation to craft campaigns,
+            visuals, and creative assets that scale effortlessly across India.
           </p>
-          <div className="hero-cta-group">
-            <Link to="/contact" className="btn-primary">
-              <span>Start AI Project</span>
-              <span>&#8594;</span>
+
+          <div className="hero-filter-row">
+            <Link to="/contact" className="hero-pill active">
+              START AI PROJECT &#8594;
             </Link>
-            <a href="#ai-services" className="btn-outline">
-              Explore AI Services
+            <a href="#ai-services" className="hero-pill">
+              CREATIVE SERVICES
+            </a>
+            <a href="#ai-process" className="hero-pill">
+              AI WORKFLOW
+            </a>
+            <a href="#ai-why" className="hero-pill">
+              THE ADVANTAGE
             </a>
           </div>
         </div>
-        <div className="scroll-hint">
-          <span>Scroll</span>
-          <span className="scroll-arrow">&#8595;</span>
-        </div>
       </section>
 
-      <div className="stats-bar" ref={statsBarRef}>
-        {AI_STATS.map((stat, idx) => (
-          <Fragment key={stat.label}>
-            {idx > 0 && <div className="stat-divider" />}
-            <div className="stat-item">
+      <section className="hero-stats-band" ref={statsBarRef} aria-label="AI Studio Metrics">
+        <div className="hero-stats">
+          {AI_STATS.map((stat, idx) => (
+            <div key={stat.label} className="stat-item visible">
               <div className="stat-num">{statCounts[idx]}</div>
               <div className="stat-label">{stat.label}</div>
+              <div className="stat-caption">{stat.caption}</div>
             </div>
-          </Fragment>
-        ))}
-      </div>
+          ))}
+        </div>
+      </section>
 
       <section id="ai-services" className="ai-services-band">
         <div className="ai-services">
@@ -638,7 +525,7 @@ export function AiPage() {
         </div>
       </section>
 
-      <section className="ai-process">
+      <section id="ai-process" className="ai-process">
         <div className="ai-process-inner">
           <div className="section-tag violet">
             <span className="tag-line" />
@@ -691,7 +578,7 @@ export function AiPage() {
         </div>
       </section>
 
-      <section className="ai-why-band">
+      <section id="ai-why" className="ai-why-band">
         <div className="why-ai-wrap">
           <div className="section-tag gold">
             <span className="tag-line" />
