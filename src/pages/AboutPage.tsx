@@ -50,27 +50,27 @@ const MILESTONES = [
   {
     year: '2001',
     title: 'The Beginning',
-    desc: 'Sneha Enterprises was founded in Borivali, Mumbai, with a vision to redefine 360-degree advertising through creativity and a client-first approach.',
+    desc: 'Founded in Borivali, Mumbai to deliver client-first 360° advertising.',
   },
   {
     year: '2007',
-    title: 'Expansion into Print & Outdoor',
-    desc: 'Established partnerships with major print publications and outdoor media houses, becoming a go-to agency for billboard and transit advertising across Mumbai.',
+    title: 'Print & Outdoor Expansion',
+    desc: 'Partnered with leading publications and OOH media houses across Mumbai.',
   },
   {
     year: '2014',
-    title: 'Digital Transformation',
-    desc: 'Launched our dedicated digital marketing division, embracing social media, performance marketing, and modern digital branding.',
+    title: 'Digital Division Launch',
+    desc: 'Expanded into social media, performance marketing, and digital branding.',
   },
   {
     year: '2020',
     title: '500+ Clients Milestone',
-    desc: 'Crossed the landmark of serving 500+ satisfied clients, including leading brands like Sony, Tanishq, Big Bazaar, Croma, and Tata Sky.',
+    desc: 'Surpassed 500+ clients including Sony, Tanishq, Croma, and Tata Sky.',
   },
   {
     year: '2026',
-    title: '25 Years of Excellence',
-    desc: 'Celebrating 25 years of accelerating brands with impactful creativity — now powered by AI-driven insights and next-generation marketing tools.',
+    title: '25 Years & AI Studio',
+    desc: 'Integrating generative AI and automation across 360° brand campaigns.',
   },
 ] as const;
 
@@ -348,14 +348,12 @@ export function AboutPage() {
               Creative Excellence
             </h2>
             <p>
-              Sneha Enterprises is a full-service, 360-degree advertising firm founded in 2001 in Mumbai. Over 25
-              remarkable years, we have evolved from a traditional mainline agency into a powerhouse of integrated
-              marketing — blending the best of classic advertising with cutting-edge digital solutions.
+              Founded in Mumbai in 2001, Sneha Enterprises is a 360° advertising powerhouse blending classic mainline
+              campaigns with modern digital &amp; AI marketing.
             </p>
             <p>
-              We are not restricted to any particular vertical. From real estate giants and FMCG leaders to tech startups
-              and luxury brands, our portfolio spans every industry. We believe every brand has a unique story — and we
-              are here to tell it in the most impactful way possible.
+              We work across real estate, pharma, FMCG, and luxury — turning every brand story into lasting market
+              impact.
             </p>
           </div>
         </div>
@@ -402,15 +400,9 @@ export function AboutPage() {
 
               <div className="leadership-bio">
                 <p>
-                  For more than 25 years, <strong>Mr. Tushar Gandhi</strong> has guided Sneha Enterprises with
-                  unwavering creative conviction and astute commercial vision. From pioneering innovative mainline
-                  advertising campaigns to steering multi-channel digital transformations, his leadership has cemented
-                  the agency&apos;s standing as a trusted partner for India&apos;s leading enterprises, real estate pioneers and
-                  luxury brands.
-                </p>
-                <p>
-                  Under his direction, Sneha Enterprises operates on a client-first philosophy: fusing bold artistic
-                  expression with precise strategic execution to deliver measurable, monumental impact.
+                  For 25+ years, <strong>Mr. Tushar Gandhi</strong> has steered Sneha Enterprises across mainline,
+                  digital, and AI campaigns — partnering with India&apos;s premier developers, enterprises, and luxury
+                  brands with a focus on measurable growth.
                 </p>
               </div>
 
@@ -481,8 +473,7 @@ export function AboutPage() {
               Our Currency
             </h3>
             <p className="value-desc">
-              We love what we do. We exist for the joy of creating — crafting ideas that move people, stir emotions, and
-              build brands that last generations.
+              Ideas built to move audiences, earn trust, and outlast trends.
             </p>
           </div>
           <div className="value-card">
@@ -497,8 +488,7 @@ export function AboutPage() {
               Learning
             </h3>
             <p className="value-desc">
-              A mindset of learning is more than talent. We constantly evolve — studying trends, mastering new platforms,
-              and pushing beyond the boundaries of what&apos;s possible.
+              Always evolving — mastering emerging platforms, design craft, and AI.
             </p>
           </div>
           <div className="value-card">
@@ -515,8 +505,7 @@ export function AboutPage() {
               is Our Reward
             </h3>
             <p className="value-desc">
-              Our success is strongly related to the success of our clients. When your brand grows, when your audience
-              connects — that&apos;s the reward that drives us forward.
+              Your growth is our benchmark — every campaign is engineered for results.
             </p>
           </div>
         </div>
@@ -586,8 +575,7 @@ export function AboutPage() {
           Ready to <span className="gold">Elevate</span> Your Brand?
         </h2>
         <p className="cta-desc">
-          Whether you&apos;re launching something new or reimagining an iconic brand — we&apos;re ready to bring your
-          vision to life.
+          Launching or reimagining a brand? Let&apos;s bring your vision to life.
         </p>
         <Link to="/contact" className="cta-btn">
           Get In Touch

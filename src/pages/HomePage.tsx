@@ -310,8 +310,7 @@ export function HomePage() {
             <span className="gold-gradient-text">With Impactful Creativity</span>
           </h3>
           <p>
-            Sneha Enterprises is a premier 360° creative advertising and branding agency with 25+ years of excellence in
-            mainline advertising, digital marketing, web design, and media production in Mumbai.
+            Mumbai&apos;s 360° creative, branding &amp; digital agency — 25+ years of measurable impact.
           </p>
           <div className="hero-quick-stats">
             <div className="hqs-item">
@@ -426,9 +425,7 @@ export function HomePage() {
 
           <div className="wcu-right">
             <p className="wcu-desc">
-              The 25-year-old advertising firm Sneha Enterprises offers 360-degree solutions. We are not restricted to
-              any particular vertical. Like a new era of marketing solutions, we function as a mainline agency and also
-              offer totally digital solutions.
+              A 25-year 360° advertising firm delivering mainline, digital, and AI brand solutions across every vertical.
             </p>
             <h3 className="wcu-subtitle">More reason to choose us.</h3>
             <ul className="wcu-list">
@@ -468,8 +465,7 @@ export function HomePage() {
           <span className="hp-tag">✦ Selected Creative Works</span>
           <h2 className="hp-title">25 Years Of Impactful Brand Architecture</h2>
           <p className="hp-subtitle">
-            Explore featured projects engineered for pharma pioneers, high-rise real estate, global travel brands, and
-            luxury jewellers.
+            Selected works across pharma, real estate, travel, and luxury jewellery.
           </p>
         </div>
 

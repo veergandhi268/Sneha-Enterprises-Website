@@ -94,32 +94,32 @@ const SERVICE_SLIDES: readonly ServiceSlideEntry[] = [
       {
         icon: '🤖',
         text: 'AI Content Generation',
-        desc: 'Fine-tuned brand-voice ad copy, social captions, blogs & multi-language product copy (GPT-4).',
+        desc: 'On-brand ad copy, blogs & multi-language assets (GPT-4).',
       },
       {
         icon: '🎨',
         text: 'Generative Visual AI',
-        desc: 'On-brand product visuals, campaign imagery & studio assets via DALL-E 3, Midjourney & Stable Diffusion.',
+        desc: 'Studio product visuals & campaign artwork via generative diffusion.',
       },
       {
         icon: '📊',
         text: 'Predictive Analytics',
-        desc: 'Audience behaviour forecasting, campaign ROI prediction & optimal timing and channel selection.',
+        desc: 'Audience forecasting, ROI prediction & channel optimization.',
       },
       {
         icon: '🎬',
         text: 'AI Video Production',
-        desc: 'Script-to-video commercials featuring AI avatars, voiceovers, animations & auto-edited reels (Heygen, Runway ML).',
+        desc: 'AI avatar films, voiceovers & auto-edited social reels.',
       },
       {
         icon: '💬',
         text: 'Conversational AI',
-        desc: '24/7 website chat & WhatsApp AI assistants engineered to engage visitors and qualify leads automatically.',
+        desc: '24/7 WhatsApp & website bots that qualify leads.',
       },
       {
         icon: '⚡',
         text: 'Hyper-Personalisation',
-        desc: 'Dynamic ad creatives, automated A/B email flows & real-time adaptive landing pages.',
+        desc: 'Dynamic ad creatives, emails & adaptive landing flows.',
       },
     ],
     ctaLabel: 'Explore AI Solutions',
@@ -498,8 +498,7 @@ export function ServicesPage() {
             <span className="italic-gold">That Dominate</span>
           </h1>
           <p className="hero-subtitle">
-            Our team specializes in a variety of services that assist, elevate, and empower your business. We
-            collaborate with you to develop comprehensive, meaningful, and purpose-driven identities and experiences.
+            Strategy, print, AI, film, and digital solutions — engineered for brand growth.
           </p>
           <div className="hero-scroll">
             <span>Scroll to Discover</span>
@@ -510,9 +509,7 @@ export function ServicesPage() {
 
       <section className="intro-section">
         <p className="reveal">
-          Let&apos;s speak about how our services can <strong>benefit your organization</strong>. For{' '}
-          <strong>25+ years</strong>, we have partnered with industry leaders across pharma, real estate, hospitality,
-          jewellery, and beyond — crafting <strong>iconic brand experiences</strong> that stand the test of time.
+          <strong>25+ years</strong> crafting iconic brands across pharma, real estate, jewellery &amp; enterprise.
         </p>
       </section>
 
@@ -618,25 +615,25 @@ export function ServicesPage() {
                 num: '1',
                 icon: '🎯',
                 title: 'Discover',
-                desc: 'Deep-dive into your brand, market, and audience to uncover core truths and opportunities.',
+                desc: 'Audit your brand, market, and audience opportunities.',
               },
               {
                 num: '2',
                 icon: '💡',
                 title: 'Strategize',
-                desc: 'We build a bespoke creative strategy and communication roadmap tailored to your goals.',
+                desc: 'Map the creative direction and channel roadmap.',
               },
               {
                 num: '3',
                 icon: '✏️',
                 title: 'Create',
-                desc: 'Our award-winning creative team brings ideas to life across print, digital, film, and web.',
+                desc: 'Produce print, AI, film, and digital assets.',
               },
               {
                 num: '4',
                 icon: '🚀',
                 title: 'Launch & Grow',
-                desc: 'Execute campaigns with precision, measure performance, and continuously optimize for growth.',
+                desc: 'Deploy, track performance, and scale results.',
               },
             ].map((step, i) => (
               <div key={step.num} className={`timeline-item reveal reveal-d${i + 1}`}>
@@ -660,8 +657,7 @@ export function ServicesPage() {
           <span className="italic-gold">Your Brand?</span>
         </h2>
         <p className="cta-sub reveal">
-          Let&apos;s craft extraordinary creative experiences together. From concept to completion — we are your
-          strategic creative partner.
+          Your strategic creative partner from concept to launch.
         </p>
         <div className="cta-btns reveal">
           <Link to="/contact" className="btn-gold">

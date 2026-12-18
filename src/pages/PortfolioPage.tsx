@@ -211,8 +211,7 @@ export function PortfolioPage() {
           </h1>
 
           <p className="hero-subtitle">
-            A curated archive of 25+ years of luxury branding, architectural literature, exhibition pavilions, and
-            high-impact 360° creative executions across India.
+            25+ years of branding, architecture, exhibitions, and 360° creative campaigns.
           </p>
 
           <div className="hero-filter-row">
@@ -250,22 +249,22 @@ export function PortfolioPage() {
           <div className="stat-item">
             <div className="stat-num">500+</div>
             <div className="stat-label">Projects Delivered</div>
-            <div className="stat-caption">Across real estate, pharma, luxury &amp; retail</div>
+            <div className="stat-caption">Real estate, pharma, luxury &amp; retail</div>
           </div>
           <div className="stat-item">
             <div className="stat-num">500+</div>
             <div className="stat-label">Satisfied Clients</div>
-            <div className="stat-caption">Long-standing enterprise &amp; developer partnerships</div>
+            <div className="stat-caption">Enterprise &amp; developer partners</div>
           </div>
           <div className="stat-item">
             <div className="stat-num">25+</div>
             <div className="stat-label">Years Experience</div>
-            <div className="stat-caption">360° creative &amp; brand architecture since 2001</div>
+            <div className="stat-caption">Mumbai studio since 2001</div>
           </div>
           <div className="stat-item">
             <div className="stat-num">100%</div>
             <div className="stat-label">Custom Strategy</div>
-            <div className="stat-caption">Tailored concept-to-execution delivery</div>
+            <div className="stat-caption">Concept to execution</div>
           </div>
         </div>
       </section>
@@ -374,9 +373,8 @@ export function PortfolioPage() {
           </div>
           <div className="exp-right">
             <p>
-              The 25-year-old advertising firm <strong>Sneha Enterprises</strong> offers 360-degree solutions. We are not
-              restricted to any particular vertical. Like a new era of marketing solutions, we function as a mainline
-              agency and also offer totally digital &amp; AI solutions.
+              <strong>Sneha Enterprises</strong> delivers 25+ years of 360° mainline, digital, and AI marketing across
+              every industry vertical.
             </p>
             <div className="exp-features">
               {[
@@ -400,7 +398,7 @@ export function PortfolioPage() {
 
       <section className="cta-section">
         <h2 className="cta-title">Ready To Boost Your Brand?</h2>
-        <p className="cta-subtitle">Let&apos;s craft extraordinary experiences and technological innovations together.</p>
+        <p className="cta-subtitle">Let&apos;s build something unforgettable together.</p>
         <div className="cta-btn-group">
           <Link to="/contact" className="btn-gold">
             Start A Project &rarr;

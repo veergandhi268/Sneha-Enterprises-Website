@@ -7,10 +7,10 @@ import { useSeoMeta } from '@/hooks/useSeoMeta';
 import '@/styles/ai.css';
 
 const AI_STATS = [
-  { target: 10, suffix: 'x', label: 'Faster Content', caption: 'Automated copy, visuals & campaign variants' },
-  { target: 85, suffix: '%', label: 'Cost Reduction', caption: 'Streamlined AI production vs traditional shoots' },
-  { target: 300, suffix: '+', label: 'AI Campaigns', caption: 'Deployed across digital, social & performance' },
-  { target: 4, suffix: 'x', label: 'Higher Engagement', caption: 'Real-time personalisation & predictive ROI' },
+  { target: 10, suffix: 'x', label: 'Faster Content', caption: 'Automated copy & visuals' },
+  { target: 85, suffix: '%', label: 'Cost Reduction', caption: 'Streamlined AI production' },
+  { target: 300, suffix: '+', label: 'AI Campaigns', caption: 'Digital, social & search' },
+  { target: 4, suffix: 'x', label: 'Higher Engagement', caption: 'Predictive personalisation' },
 ] as const;
 
 const HERO_AI_PROMPTS = [
@@ -25,42 +25,42 @@ const AI_CARDS = [
     variant: 'cyan',
     icon: '🤖',
     title: 'AI Content Generation',
-    desc: 'Generate high-converting ad copy, social captions, blogs, and product descriptions at scale using fine-tuned language models trained on your brand voice.',
+    desc: 'High-converting ad copy, blogs, and product text fine-tuned to your brand voice.',
     tags: ['GPT-4', 'Brand Voice', 'Multi-Language'],
   },
   {
     variant: 'violet',
     icon: '🎨',
     title: 'Generative Visual AI',
-    desc: 'Create stunning product visuals, campaign imagery, and marketing assets using diffusion models — on-brand, on-demand, at a fraction of traditional costs.',
+    desc: 'Studio-grade product visuals and campaign imagery produced on demand.',
     tags: ['DALL-E 3', 'Midjourney', 'Stable Diffusion'],
   },
   {
     variant: 'gold',
     icon: '📊',
     title: 'Predictive Analytics',
-    desc: 'AI models that analyse audience behaviour, predict campaign ROI, and suggest optimal timing, channels, and creatives before you spend a single rupee.',
+    desc: 'Forecast audience behaviour, channel timing, and campaign ROI before launch.',
     tags: ['Forecasting', 'Audience AI', 'ROI Prediction'],
   },
   {
     variant: 'pink',
     icon: '🎬',
     title: 'AI Video Production',
-    desc: 'Transform scripts into full marketing videos with AI avatars, voiceovers, animations, and auto-edited reels — in hours, not weeks.',
+    desc: 'Turn scripts into AI avatar films, voiceovers, and social reels in hours.',
     tags: ['Heygen', 'Runway ML', 'Auto-Reels'],
   },
   {
     variant: 'cyan',
     icon: '💬',
     title: 'Conversational AI',
-    desc: 'Intelligent chatbots and AI assistants that engage website visitors, qualify leads, and convert enquiries into customers — 24/7 without human intervention.',
+    desc: '24/7 website and WhatsApp AI assistants that engage and qualify leads.',
     tags: ['Lead Gen Bot', 'WhatsApp AI', 'Website Chat'],
   },
   {
     variant: 'violet',
     icon: '⚡',
     title: 'Hyper-Personalisation',
-    desc: 'AI-driven dynamic content that adapts to every user — personalised email sequences, landing pages, and ad creatives based on real-time behavioural data.',
+    desc: 'Dynamic ad creatives, emails, and landing pages driven by real-time behaviour.',
     tags: ['Dynamic Ads', 'Email AI', 'A/B Automation'],
   },
 ] as const;
@@ -583,8 +583,7 @@ export function AiPage() {
           </h1>
 
           <p className="hero-sub">
-            We fuse neural synthesis, predictive intelligence, and automated creative pipelines to launch campaigns,
-            photoreal visuals, and content that scale 10x faster across India.
+            Generative AI, predictive analytics, and automated creative pipelines — built to scale 10x faster.
           </p>
 
           <button
@@ -644,8 +643,7 @@ export function AiPage() {
               Creative Services
             </h2>
             <p className="section-p">
-              From intelligent content generation to hyper-personalised campaigns — our AI suite covers every dimension
-              of modern marketing.
+              Intelligent content, visuals, video, and predictive analytics in one suite.
             </p>
           </div>
           <div className="ai-services-grid">
@@ -692,7 +690,7 @@ export function AiPage() {
             Your AI Campaign
           </h2>
           <p className="section-p">
-            A structured, human-AI collaborative workflow that delivers measurable outcomes every time.
+            Human creativity paired with AI speed for measurable growth.
           </p>
           <div className="process-timeline">
             {[
@@ -700,25 +698,25 @@ export function AiPage() {
                 num: '01',
                 cls: 'c1',
                 title: 'Brand Intelligence Intake',
-                desc: 'We onboard your brand guidelines, past campaigns, and audience data. Our AI learns your voice, visual identity, and competitive landscape within hours, not weeks.',
+                desc: 'We train our AI on your brand guidelines, tone, and audience data in hours.',
               },
               {
                 num: '02',
                 cls: 'c2',
                 title: 'AI Strategy Generation',
-                desc: 'Generative models produce dozens of campaign concepts, content strategies, and channel plans. Our creative team curates and refines the most powerful ones for your goals.',
+                desc: 'Models generate campaign concepts and channel plans refined by our creative directors.',
               },
               {
                 num: '03',
                 cls: 'c3',
                 title: 'Rapid Creative Production',
-                desc: 'AI generates copy, visuals, videos, and complete campaign assets simultaneously. What used to take 3 weeks now takes 48 hours — with higher creative variety.',
+                desc: 'Simultaneous production of copy, visuals, and reels within 48 hours.',
               },
               {
                 num: '04',
                 cls: 'c4',
                 title: 'Launch, Learn and Optimise',
-                desc: 'We deploy across platforms and let AI continuously analyse performance, automatically iterate creatives, and reallocate budget — your campaign evolves in real time.',
+                desc: 'Continuous real-time performance tracking and automated creative optimization.',
               },
             ].map((step) => (
               <div key={step.num} className="process-step">
@@ -755,10 +753,7 @@ export function AiPage() {
                 </div>
                 <div className="why-point-body">
                   <h4>Speed at Scale</h4>
-                  <p>
-                    Generate 100 ad variants in the time it takes to create one manually. AI enables your brand to move
-                    at the speed of culture.
-                  </p>
+                  <p>Produce 100+ ad variants in minutes instead of weeks.</p>
                 </div>
               </div>
               <div className="why-point">
@@ -767,10 +762,7 @@ export function AiPage() {
                 </div>
                 <div className="why-point-body">
                   <h4>Precision Targeting</h4>
-                  <p>
-                    AI analyses millions of data points to find the exact audience segments most likely to convert —
-                    eliminating wasted spend.
-                  </p>
+                  <p>Pinpoint high-converting audience segments and cut wasted spend.</p>
                 </div>
               </div>
               <div className="why-point">
@@ -779,10 +771,7 @@ export function AiPage() {
                 </div>
                 <div className="why-point-body">
                   <h4>Always-On Optimisation</h4>
-                  <p>
-                    Unlike human campaigns that stagnate, AI-driven campaigns continuously evolve — improving performance
-                    with every impression.
-                  </p>
+                  <p>Campaigns adapt and improve automatically with every impression.</p>
                 </div>
               </div>
               <div className="why-point">
@@ -791,10 +780,7 @@ export function AiPage() {
                 </div>
                 <div className="why-point-body">
                   <h4>Predictive Intelligence</h4>
-                  <p>
-                    Our models predict trends before they peak, allowing your brand to ride cultural moments ahead of
-                    competitors.
-                  </p>
+                  <p>Spot winning trends and creative formats ahead of competitors.</p>
                 </div>
               </div>
             </div>
@@ -815,8 +801,7 @@ export function AiPage() {
             Your Brand with <span className="cta-highlight">AI</span>?
           </h2>
           <p className="cta-sub">
-            Partner with Sneha Enterprises and transform how you create, distribute, and optimise your marketing —
-            intelligently.
+            Transform how you create, launch, and scale marketing with AI.
           </p>
           <div className="hero-cta-group">
             <Link to="/contact" className="btn-primary">

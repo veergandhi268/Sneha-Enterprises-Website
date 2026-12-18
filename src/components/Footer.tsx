@@ -11,8 +11,7 @@ export function Footer() {
               <img src="/assets/images/logo_footer_v3.png" alt="Sneha Enterprises Logo" className="logo" loading="lazy" decoding="async" width={110} height={110} />
             </Link>
             <p>
-              Sneha Enterprises is a premier 360° creative advertising and branding agency with 25+ years of excellence
-              in mainline advertising, digital marketing, web design, and media production in Mumbai.
+              Mumbai&apos;s 360° creative, branding, digital &amp; AI advertising agency since 2001.
             </p>
           </div>
 
