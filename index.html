@@ -93,6 +93,11 @@
 
   <!-- Preload ONLY the critical above-the-fold hero poster image -->
   <link rel="preload" href="/assets/images/video_first_frame.jpg" as="image" />
+  <script>
+    if (location.pathname === '/' || location.pathname === '/index.html') {
+      document.documentElement.style.background = "#967342 url('/assets/images/video_first_frame.jpg') center/cover fixed no-repeat";
+    }
+  </script>
 </head>
 
 <body>

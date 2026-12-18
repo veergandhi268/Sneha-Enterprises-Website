@@ -38,7 +38,6 @@ export function HomePage() {
   const skippedInMobileRef = useRef(false);
   const tapTimerRef = useRef<number | null>(null);
 
-  const [heroTextHidden, setHeroTextHidden] = useState(false);
   const [heroRevealed, setHeroRevealed] = useState(false);
   const [wcuVisible, setWcuVisible] = useState(false);
   const [activeTapKey, setActiveTapKey] = useState<string | null>(null);
@@ -57,13 +56,11 @@ export function HomePage() {
     if (!video) return;
 
     const revealAll = () => {
-      setHeroTextHidden(true);
       setHeroRevealed(true);
     };
 
     const applyMobileHold = () => {
       skippedInMobileRef.current = true;
-      setHeroTextHidden(true);
       video.pause();
       try {
         video.currentTime = 0.4;
@@ -84,12 +81,6 @@ export function HomePage() {
       if (isSmallScreen() && !skippedInMobileRef.current && (video.currentTime >= 6.8 || progress >= 0.68)) {
         applyMobileHold();
         return;
-      }
-
-      if (progress >= 0.25 || skippedInMobileRef.current) {
-        setHeroTextHidden(true);
-      } else {
-        setHeroTextHidden(false);
       }
 
       if (progress >= 0.75 || video.duration - video.currentTime <= 1.5) {
@@ -292,11 +283,6 @@ export function HomePage() {
         >
           <source src="/assets/images/Sneha enterprises home page.mp4" type="video/mp4" />
         </video>
-
-        <div className={`hero-text${heroTextHidden ? ' hidden' : ''}`} id="hero-text">
-          <h2>Welcome To</h2>
-          <h1>Sneha Enterprises</h1>
-        </div>
 
         <div className={`final-content${heroRevealed ? ' visible' : ''}`} id="final-content">
           <div className="hero-eyebrow-pill">

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import HomePage from '@/pages/HomePage';
 
-const HomePage = lazy(() => import('@/pages/HomePage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const ServicesPage = lazy(() => import('@/pages/ServicesPage'));
 const PortfolioPage = lazy(() => import('@/pages/PortfolioPage'));
@@ -18,24 +18,7 @@ function ScrollToTopOnRouteChange() {
 }
 
 function PageFallback() {
-  return (
-    <div
-      style={{
-        minHeight: '100vh',
-        backgroundColor: '#3f0002',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: '#e5c158',
-        fontFamily: "'Montserrat', sans-serif",
-        letterSpacing: '2px',
-        fontSize: '0.85rem',
-        textTransform: 'uppercase',
-      }}
-    >
-      Sneha Enterprises
-    </div>
-  );
+  return <div style={{ minHeight: '100vh', backgroundColor: '#ffffff' }} />;
 }
 
 export function App() {

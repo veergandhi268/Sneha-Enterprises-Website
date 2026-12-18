@@ -33,15 +33,20 @@ export function ContactPage() {
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 769px)').matches : true
   );
 
+  const [videoVisible, setVideoVisible] = useState(false);
+
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 769px)');
-    const sync = () => setIsDesktop(mq.matches);
+    const sync = () => {
+      setIsDesktop(mq.matches);
+      setVideoVisible(false);
+    };
     sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  useViewportVideo(heroVideoRef, { threshold: 0.15 });
+  useViewportVideo(heroVideoRef, { playbackRate: 1.25, startTime: 1.2, threshold: 0.15 });
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -119,6 +124,18 @@ export function ContactPage() {
 
       <section className="hero hero-desktop-video" ref={heroRef}>
         <div className="hero-video-bg" aria-hidden="true">
+          <img
+            src={
+              isDesktop
+                ? '/assets/images/contact_hero_desktop_poster.jpg'
+                : '/assets/images/contact_hero_mobile_poster.jpg'
+            }
+            alt=""
+            className="hero-video-poster"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
           <video
             key={isDesktop ? 'desktop' : 'mobile'}
             ref={heroVideoRef}
@@ -128,11 +145,19 @@ export function ContactPage() {
                 ? '/assets/images/contact_hero_desktop_poster.jpg'
                 : '/assets/images/contact_hero_mobile_poster.jpg'
             }
+            className={videoVisible ? 'is-ready' : undefined}
             autoPlay
-            loop
             muted
             playsInline
             preload="auto"
+            onPlaying={() => {
+              const v = heroVideoRef.current;
+              if (v && v.currentTime >= 1.15) setVideoVisible(true);
+            }}
+            onTimeUpdate={() => {
+              const v = heroVideoRef.current;
+              if (v && !videoVisible && v.currentTime >= 1.15) setVideoVisible(true);
+            }}
             aria-label="Sneha Enterprises logo formation animation"
           />
           <div className="hero-video-scrim" />
