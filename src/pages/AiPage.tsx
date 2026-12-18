@@ -548,14 +548,17 @@ export function AiPage() {
       </div>
 
       <section className="ai-hero" ref={heroRef}>
-        <img
-          src="/assets/images/ai/ai_hero_bg.jpg"
-          alt="Sneha Enterprises Generative AI Neural Core Architecture"
-          className="hero-bg-photo"
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-        />
+        <picture className="hero-bg-picture">
+          <source media="(max-width: 768px)" srcSet="/assets/images/ai/ai_hero_mobile.jpg" />
+          <img
+            src="/assets/images/ai/ai_hero_bg.jpg"
+            alt="Sneha Enterprises Generative AI Couture and Neural Architecture"
+            className="hero-bg-photo"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
         <div className="hero-scrim" />
         <canvas className="hero-neural-canvas" ref={heroNeuralRef} aria-hidden="true" />
         <div className="hero-ai-grid" aria-hidden="true" />
