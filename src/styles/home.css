@@ -7,8 +7,9 @@
             position: relative;
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
-            background: #967342 url('/assets/images/video_first_frame.jpg') center/cover no-repeat;
+            background: #240001;
         }
 
         .page-home .video-section video {
@@ -17,12 +18,18 @@
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center center;
             z-index: 1;
             transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
             will-change: transform;
-            background: #967342 url('/assets/images/video_first_frame.jpg') center/cover no-repeat;
+            background: #240001 url('/assets/images/video_first_frame.jpg') center/contain no-repeat;
+        }
+
+        .page-home .hero-mobile-complete-img,
+        .page-home .hero-mobile-complete-scrim {
+            display: none;
         }
 
         .page-home .hero-text {
@@ -1399,18 +1406,23 @@
         .page-home .video-showcase-sec {
             position: relative;
             width: 100%;
-            height: 100vh;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            max-height: 92vh;
             background: #240001;
             overflow: hidden;
             border-top: 1px solid rgba(212, 175, 55, 0.35);
             border-bottom: 1px solid rgba(212, 175, 55, 0.35);
             box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .page-home .video-showcase-sec video {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
             image-rendering: -webkit-optimize-contrast;
             image-rendering: crisp-edges;
@@ -1659,7 +1671,7 @@
             }
 
             .page-home .hero-scroll-indicator {
-                bottom: 18px !important;
+                display: none !important;
             }
 
             .page-home .scroll-mouse {
@@ -1973,6 +1985,106 @@
         
 }
 
+        /* ── Mobile Aspect Ratio & Portrait Tablets: Post-MP4 Showcase Artwork Overlay ── */
+        @media (max-width: 768px), (max-width: 1024px) and (orientation: portrait) {
+            .page-home .video-section.is-revealed {
+                height: auto !important;
+                min-height: 100vh !important;
+                min-height: 100dvh !important;
+                background: #240001 !important;
+            }
+
+            .page-home .video-section.is-revealed video {
+                opacity: 0 !important;
+                transition: opacity 0.65s ease !important;
+            }
+
+            .page-home .hero-mobile-complete-img {
+                display: block;
+                position: absolute;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                height: min(calc(100% - 50px), 177.78vw);
+                object-fit: cover;
+                object-position: center top;
+                z-index: 2;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .page-home .hero-mobile-complete-img.visible {
+                opacity: 1;
+            }
+
+            .page-home .hero-mobile-complete-scrim {
+                display: block;
+                position: absolute;
+                inset: 0;
+                z-index: 3;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+                background:
+                  linear-gradient(180deg, rgba(24, 0, 1, 0.08) 0%, rgba(24, 0, 1, 0.0) 26%, rgba(28, 0, 1, 0.72) 48%, rgba(28, 0, 1, 0.94) 64%, #240001 100%);
+            }
+
+            .page-home .hero-mobile-complete-scrim.visible {
+                opacity: 1;
+            }
+
+            .page-home .video-section.is-revealed .final-content {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                min-height: 100vh !important;
+                min-height: 100dvh !important;
+                justify-content: flex-end !important;
+                padding: clamp(285px, 78vw, 450px) 54px 30px 18px !important;
+                background: transparent !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+
+            .page-home .hero-quick-stats {
+                gap: 8px !important;
+                padding: 10px 12px !important;
+            }
+
+            .page-home .hqs-item {
+                padding: 0 3px !important;
+            }
+
+            .page-home .hqs-label {
+                font-size: 0.56rem !important;
+                letter-spacing: 0.35px !important;
+                line-height: 1.25 !important;
+            }
+
+            .page-home .hero-scroll-indicator {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .page-home .hero-eyebrow-pill {
+                padding: 5px 11px !important;
+            }
+
+            .page-home .hero-eyebrow-pill .pill-text {
+                font-size: 0.6rem !important;
+                letter-spacing: 1.2px !important;
+            }
+
+            .page-home .hqs-label {
+                font-size: 0.52rem !important;
+                letter-spacing: 0.25px !important;
+            }
+        }
+
         /* ── Landscape Mode on Phones (Height < 550px) - Full-Screen Golden Hero ── */
         @media (max-height: 550px) and (orientation: landscape) {
 
@@ -2037,7 +2149,8 @@
             .page-home .video-section video {
                 height: 100% !important;
                 width: 100% !important;
-                object-fit: cover !important;
+                object-fit: contain !important;
+                background-size: contain !important;
             }
 
             .page-home .final-content {

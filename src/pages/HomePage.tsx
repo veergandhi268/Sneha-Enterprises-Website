@@ -44,7 +44,9 @@ export function HomePage() {
   const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
 
-  const isSmallScreen = () => window.innerWidth < 1250;
+  const isPortraitMobile = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(max-width: 768px), (max-width: 1024px) and (orientation: portrait)').matches;
 
   // Pause mid-section video out of viewport and play at 0.70x speed when visible
   useViewportVideo(midVideoRef, { playbackRate: 0.7, threshold: 0.15 });
@@ -62,34 +64,38 @@ export function HomePage() {
     const applyMobileHold = () => {
       skippedInMobileRef.current = true;
       video.pause();
-      try {
-        video.currentTime = 0.4;
-      } catch {
-        // Ignore seek errors prior to metadata
-      }
       setHeroRevealed(true);
     };
 
     if (video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => {
+        if (isPortraitMobile()) {
+          applyMobileHold();
+        } else {
+          revealAll();
+        }
+      });
     }
 
     const handleTimeUpdate = () => {
       if (!video.duration) return;
+      const remaining = video.duration - video.currentTime;
       const progress = video.currentTime / video.duration;
 
-      if (isSmallScreen() && !skippedInMobileRef.current && (video.currentTime >= 6.8 || progress >= 0.68)) {
-        applyMobileHold();
+      if (isPortraitMobile()) {
+        if (!skippedInMobileRef.current && (remaining <= 0.15 || progress >= 0.985)) {
+          applyMobileHold();
+        }
         return;
       }
 
-      if (progress >= 0.75 || video.duration - video.currentTime <= 1.5) {
+      if (progress >= 0.75 || remaining <= 1.5) {
         setHeroRevealed(true);
       }
     };
 
     const handleEnded = () => {
-      if (isSmallScreen()) {
+      if (isPortraitMobile()) {
         applyMobileHold();
       } else {
         revealAll();
@@ -97,13 +103,11 @@ export function HomePage() {
     };
 
     const handleResize = () => {
-      if (!isSmallScreen()) {
+      if (!isPortraitMobile() && skippedInMobileRef.current) {
         skippedInMobileRef.current = false;
-        if (video.paused && video.duration && video.currentTime < video.duration - 0.5) {
+        if (video.paused && (!video.duration || video.currentTime < video.duration - 0.5)) {
           video.play().catch(() => {});
         }
-      } else if (!skippedInMobileRef.current) {
-        applyMobileHold();
       }
     };
 
@@ -271,7 +275,7 @@ export function HomePage() {
       <Navbar visible={heroRevealed} />
 
       {/* ══════════ HERO VIDEO SECTION ══════════ */}
-      <div className="video-section" ref={heroSectionRef}>
+      <div className={`video-section${heroRevealed ? ' is-revealed' : ''}`} ref={heroSectionRef}>
         <video
           ref={heroVideoRef}
           id="intro-video"
@@ -283,6 +287,15 @@ export function HomePage() {
         >
           <source src="/assets/images/Sneha enterprises home page.mp4" type="video/mp4" />
         </video>
+
+        <img
+          src="/assets/images/home/home_hero_mobile.jpg"
+          alt="Sneha Enterprises 360° Creative Architecture Studio"
+          className={`hero-mobile-complete-img${heroRevealed ? ' visible' : ''}`}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className={`hero-mobile-complete-scrim${heroRevealed ? ' visible' : ''}`} aria-hidden="true" />
 
         <div className={`final-content${heroRevealed ? ' visible' : ''}`} id="final-content">
           <div className="hero-eyebrow-pill">
