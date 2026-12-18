@@ -296,7 +296,8 @@ export function HomePage() {
             <span className="gold-gradient-text">With Impactful Creativity</span>
           </h3>
           <p>
-            Mumbai&apos;s 360° creative, branding &amp; digital agency — 25+ years of measurable impact.
+            Sneha Enterprises is a premier 360° creative advertising and branding agency with 25+ years of excellence in
+            mainline advertising, digital marketing, web design, and media production in Mumbai.
           </p>
           <div className="hero-quick-stats">
             <div className="hqs-item">

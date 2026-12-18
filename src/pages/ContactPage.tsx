@@ -17,6 +17,14 @@ const SERVICE_CHIPS = [
   'Digital Marketing',
 ] as const;
 
+function shouldUseLandscapeVideo(): boolean {
+  if (typeof window === 'undefined') return true;
+  const w = window.innerWidth;
+  const headerH = w <= 576 ? 59 : w <= 992 ? 65 : w < 1400 ? 69 : 75;
+  const heroH = Math.max(window.innerHeight - headerH, 300);
+  return w / heroH > 0.9;
+}
+
 export function ContactPage() {
   useSeoMeta({
     title: 'Contact Us | Sneha Enterprises',
@@ -27,26 +35,53 @@ export function ContactPage() {
 
   const heroRef = useRef<HTMLElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const probeCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined'
-      ? !window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches
-      : true
-  );
-
+  const [isDesktop, setIsDesktop] = useState(shouldUseLandscapeVideo);
   const [videoVisible, setVideoVisible] = useState(false);
+  const [isLightBg, setIsLightBg] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px) and (orientation: portrait)');
     const sync = () => {
-      setIsDesktop(!mq.matches);
-      setVideoVisible(false);
+      const next = shouldUseLandscapeVideo();
+      setIsDesktop((prev) => {
+        if (prev !== next) {
+          setVideoVisible(false);
+          setIsLightBg(false);
+        }
+        return next;
+      });
     };
     sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    return () => {
+      window.removeEventListener('resize', sync);
+      window.removeEventListener('orientationchange', sync);
+    };
   }, []);
+
+  const syncHeroContrast = () => {
+    const v = heroVideoRef.current;
+    if (!v || v.readyState < 2 || !v.videoWidth || !v.videoHeight) return;
+    let canvas = probeCanvasRef.current;
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.width = 8;
+      canvas.height = 8;
+      probeCanvasRef.current = canvas;
+    }
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    ctx.drawImage(v, 0, 0, 8, 8);
+    // Sample bottom-left zone (col 1, row 6..7) right under "LET'S CONNECT / Got Plans"
+    const px = ctx.getImageData(1, 6, 1, 2).data;
+    const lumTop = 0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2];
+    const lumBot = 0.299 * px[4] + 0.587 * px[5] + 0.114 * px[6];
+    const light = (lumTop + lumBot) * 0.5 >= 125;
+    setIsLightBg((prev) => (prev === light ? prev : light));
+  };
 
   useViewportVideo(heroVideoRef, { playbackRate: 1.25, startTime: 1.2, threshold: 0.15 });
 
@@ -125,7 +160,10 @@ export function ContactPage() {
       <Navbar visible />
 
       <section className="hero hero-desktop-video" ref={heroRef}>
-        <div className="hero-video-bg" aria-hidden="true">
+        <div
+          className={`hero-video-bg ${isDesktop ? 'hero-video-bg--landscape' : 'hero-video-bg--portrait'}`}
+          aria-hidden="true"
+        >
           <img
             src={
               isDesktop
@@ -155,17 +193,19 @@ export function ContactPage() {
             onPlaying={() => {
               const v = heroVideoRef.current;
               if (v && v.currentTime >= 1.15) setVideoVisible(true);
+              syncHeroContrast();
             }}
+            onSeeked={syncHeroContrast}
             onTimeUpdate={() => {
               const v = heroVideoRef.current;
               if (v && !videoVisible && v.currentTime >= 1.15) setVideoVisible(true);
+              syncHeroContrast();
             }}
             aria-label="Sneha Enterprises logo formation animation"
           />
-          <div className="hero-video-scrim" />
         </div>
 
-        <div className="hero-content">
+        <div className={`hero-content${isLightBg ? ' is-light-bg' : ''}`}>
           <div className="hero-eyebrow">
             <span className="eyebrow-line" />
             Let&apos;s Connect

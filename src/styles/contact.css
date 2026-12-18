@@ -25,7 +25,7 @@
         }
         .page-contact .hero-video-bg {
             position: absolute;
-            top: 62px;
+            top: 75px;
             left: 0;
             right: 0;
             bottom: 0;
@@ -42,9 +42,13 @@
             height: 100%;
             object-fit: cover;
             object-position: center center;
-            transform: scale(1.22);
+            transform: none;
             transform-origin: center center;
             display: block;
+        }
+        .page-contact .hero-video-bg--landscape .hero-video-poster,
+        .page-contact .hero-video-bg--landscape video {
+            transform: scale(1.14);
         }
         .page-contact .hero-video-bg video {
             opacity: 0;
@@ -52,14 +56,6 @@
         }
         .page-contact .hero-video-bg video.is-ready {
             opacity: 1;
-        }
-        .page-contact .hero-video-scrim {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background:
-              radial-gradient(ellipse 560px 440px at 0% 100%, rgba(22, 0, 1, 0.94) 0%, rgba(26, 0, 1, 0.82) 56%, transparent 100%),
-              linear-gradient(180deg, rgba(24, 0, 1, 0.1) 0%, transparent 16%, transparent 66%, rgba(24, 0, 1, 0.65) 100%);
         }
         .page-contact #contact-hero-canvas {
             position: absolute; inset: 0; width: 100%; height: 100%;
@@ -157,10 +153,12 @@
             font-size:0.75rem; letter-spacing:6px; text-transform:uppercase; color:var(--gold);
             margin-bottom:16px; display:inline-flex; align-items:center; gap:14px;
             opacity:1; transform:none;
+            transition: color 0.35s ease;
         }
         .page-contact .eyebrow-line {
             display:block; height:1px; background:var(--gold);
             width:35px;
+            transition: background 0.35s ease;
         }
 
         /* ── Title ── */
@@ -170,8 +168,28 @@
             font-weight:700; font-style:italic; line-height:1.14;
             margin-bottom:8px;
             color: #ffffff;
-            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
             opacity:1; transform:none;
+            transition: color 0.35s ease, text-shadow 0.35s ease;
+        }
+        .page-contact .hero-content.is-light-bg .hero-eyebrow {
+            color: #8c6510;
+        }
+        .page-contact .hero-content.is-light-bg .eyebrow-line {
+            background: #a87b16;
+        }
+        .page-contact .hero-content.is-light-bg .hero-title {
+            color: #3f0002;
+            text-shadow: none;
+        }
+        .page-contact .hero-content.is-light-bg .gold-text {
+            background: linear-gradient(110deg, #9c7412 0%, #c69a24 50%, #7d5b0c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .page-contact .hero-content.is-light-bg .brand-underline path {
+            stroke: #a87b16;
         }
 
         /* ── Gold text shimmer ── */
@@ -580,126 +598,71 @@
             display: block;
         }
 
+@media (max-width: 1399px) and (min-width: 993px) {
+  .page-contact .hero-video-bg {
+    top: 69px;
+  }
+}
+@media (max-width: 992px) {
+  .page-contact .hero-video-bg {
+    top: 65px;
+  }
+}
 @media (max-width: 900px) {
   .page-contact .contact-cards-grid {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 768px) and (orientation: portrait) {
+@media (max-width: 768px) {
   .page-contact .hero {
-    min-height: 0;
-    height: auto;
-    padding: 65px 0 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: left;
-    background: radial-gradient(circle at 50% 42%, #4a0609 0%, #230001 75%, #160001 100%);
-  }
-  .page-contact .hero-video-bg {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: min(100%, calc((100vh - 65px) * 9 / 16));
-    width: min(100%, calc((100dvh - 65px) * 9 / 16));
-    aspect-ratio: 9 / 16;
-    background: #1a0001;
-    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 18px 48px rgba(0, 0, 0, 0.55);
-  }
-  .page-contact .hero-video-poster,
-  .page-contact .hero-video-bg video {
-    transform: none;
-    object-fit: cover;
-    object-position: center center;
-  }
-  .page-contact .hero-video-scrim {
-    background:
-      linear-gradient(180deg, rgba(20, 0, 1, 0.04) 0%, transparent 18%, transparent 74%, rgba(20, 0, 1, 0.7) 88%, rgba(20, 0, 1, 0.94) 100%);
+    padding: 76px 48px 12px 16px;
   }
   .page-contact .hero-content {
-    position: absolute;
-    left: 16px;
-    right: 48px;
-    bottom: 16px;
-    z-index: 10;
     text-align: left;
     margin: 0;
-    max-width: 280px;
+    max-width: 230px;
   }
-  .page-contact .hero-eyebrow { font-size: 0.6rem; letter-spacing: 3.5px; margin-bottom: 5px; gap: 8px; }
-  .page-contact .eyebrow-line { width: 22px; }
-  .page-contact .hero-title { font-size: 1.32rem; line-height: 1.1; margin-bottom: 4px; }
-  .page-contact .brand-underline { margin: 2px 0 0; max-width: 185px; }
-}
-@media (max-width: 576px) and (orientation: portrait) {
-  .page-contact .hero {
-    padding-top: 59px;
-  }
-  .page-contact .hero-video-bg {
-    width: min(100%, calc((100vh - 59px) * 9 / 16));
-    width: min(100%, calc((100dvh - 59px) * 9 / 16));
-  }
-  .page-contact .hero-content {
-    bottom: 14px;
-  }
-}
-@media (max-width: 480px) and (orientation: portrait) {
-  .page-contact .hero {
-    align-items: stretch;
-  }
-  .page-contact .hero-video-bg {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    max-height: calc(100vh - 59px);
-    max-height: calc(100dvh - 59px);
-    box-shadow: none;
-  }
-}
-@media (max-width: 768px) {
+  .page-contact .hero-eyebrow { font-size: 0.56rem; letter-spacing: 3px; margin-bottom: 3px; gap: 6px; }
+  .page-contact .eyebrow-line { width: 18px; }
+  .page-contact .hero-title { font-size: 1.18rem; line-height: 1.08; margin-bottom: 3px; }
+  .page-contact .brand-underline { margin: 2px 0 0; max-width: 165px; }
   .page-contact .clean-form-grid { grid-template-columns: 1fr; }
   .page-contact .clean-field.full { grid-column: auto; }
   .page-contact .chip-grid { grid-template-columns: repeat(2, 1fr); }
   .page-contact .location-maps-btn { width: 100%; justify-content: center; }
 }
+@media (max-width: 576px) {
+  .page-contact .hero-video-bg {
+    top: 59px;
+  }
+  .page-contact .hero {
+    padding-bottom: 12px;
+  }
+}
 @media (orientation: landscape) and (max-height: 550px) {
   .page-contact .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 65px 46px 14px 18px;
+    padding: 72px 48px 10px 18px;
     justify-content: flex-end;
-    background: radial-gradient(circle at 50% 45%, #4a0609 0%, #230001 75%, #160001 100%);
   }
   .page-contact .hero-video-bg {
     top: 65px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    width: min(100%, calc((100vh - 65px) * 16 / 9));
-    width: min(100%, calc((100dvh - 65px) * 16 / 9));
-    background: #1a0001;
-    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25);
+    left: 0;
+    right: 0;
+    bottom: 0;
   }
-  .page-contact .hero-video-poster,
-  .page-contact .hero-video-bg video {
-    object-fit: cover;
-    object-position: center center;
-    transform: scale(1.16);
-  }
-  .page-contact .hero-video-scrim {
-    background:
-      radial-gradient(ellipse 260px 210px at 0% 100%, rgba(22, 0, 1, 0.88) 0%, rgba(26, 0, 1, 0.52) 55%, transparent 100%),
-      linear-gradient(180deg, rgba(24, 0, 1, 0.08) 0%, transparent 20%, transparent 78%, rgba(24, 0, 1, 0.42) 100%);
+  .page-contact .hero-video-bg--landscape .hero-video-poster,
+  .page-contact .hero-video-bg--landscape video {
+    transform: none;
   }
   .page-contact .hero-content {
-    max-width: 280px;
+    max-width: 240px;
   }
-  .page-contact .hero-eyebrow { font-size: 0.58rem; letter-spacing: 3px; margin-bottom: 4px; gap: 8px; }
-  .page-contact .eyebrow-line { width: 20px; }
-  .page-contact .hero-title { font-size: 1.24rem; line-height: 1.08; margin-bottom: 4px; }
-  .page-contact .brand-underline { margin: 2px 0 0; max-width: 175px; }
+  .page-contact .hero-eyebrow { font-size: 0.56rem; letter-spacing: 2.8px; margin-bottom: 3px; gap: 6px; }
+  .page-contact .eyebrow-line { width: 18px; }
+  .page-contact .hero-title { font-size: 1.16rem; line-height: 1.08; margin-bottom: 3px; }
+  .page-contact .brand-underline { margin: 2px 0 0; max-width: 165px; }
 }
 @media (max-width: 440px) {
   .page-contact .chip-grid { grid-template-columns: 1fr; }
