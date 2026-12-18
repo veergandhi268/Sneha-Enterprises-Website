@@ -488,14 +488,15 @@ header.site-header.scrolled {
 }
 
 .modal-brand-inline img {
-  height: 28px;
+  height: auto;
+  max-height: 28px;
   width: auto;
-  max-width: 78px;
+  max-width: 80px;
   object-fit: contain;
   background: #ffffff;
   border: 1px solid rgba(212, 175, 55, 0.5);
   border-radius: 6px;
-  padding: 2px 6px;
+  padding: 3px 6px;
 }
 
 .work-done-pill {

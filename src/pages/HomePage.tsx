@@ -490,15 +490,42 @@ export function HomePage() {
                 }
               }}
             >
-              <div className="hp-card-media">
+              <div className={`hp-card-media${project.brandLogo ? ' has-brand-by' : ''}`}>
                 <span className="hp-seq-badge">#{String(idx + 1).padStart(2, '0')}</span>
-                <img
-                  src={project.thumbnail}
-                  alt={project.title}
-                  className={`hp-card-img${project.thumbMode === 'logo' ? ' thumb-logo' : ''}`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {project.brandLogo ? (
+                  <>
+                    <div className="hp-thumb-wrap">
+                      <img
+                        src={project.thumbnail}
+                        alt={project.title}
+                        className={`hp-card-img${project.thumbMode === 'logo' ? ' thumb-logo' : ''}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="hp-brand-by-strip">
+                      <span className="brand-by-label">Project by</span>
+                      <span className="brand-by-chip">
+                        <img
+                          src={project.brandLogo}
+                          alt={`${project.client} logo`}
+                          className="brand-by-mini-logo"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="brand-by-name">{project.client}</span>
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <img
+                    src={project.thumbnail}
+                    alt={project.title}
+                    className={`hp-card-img${project.thumbMode === 'logo' ? ' thumb-logo' : ''}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </div>
               <div className="hp-card-body">
                 <h3 className="hp-card-title">{project.title}</h3>

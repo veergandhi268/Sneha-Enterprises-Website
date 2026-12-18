@@ -109,7 +109,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "On-Site Branding",
       "Digital Launch Experience"
     ],
-    "thumbnail": "/assets/images/portfolio/Amabram_feature_image-1.jpg",
+    "thumbnail": "/assets/images/portfolio/logos/ambaram.png",
+    "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/shree_varad_builders_developers_llp.png",
     "gallery": [
       "/assets/images/portfolio/Ambaram-Banner-1.jpg",
       "/assets/images/portfolio/Ambaram_1.jpg",
@@ -136,6 +138,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Property Catalog"
     ],
     "thumbnail": "/assets/images/portfolio/Arihant_feature.jpg",
+    "thumbMode": "logo",
     "gallery": [
       "/assets/images/portfolio/Arihant_banner.jpg",
       "/assets/images/portfolio/Arihant-Group.jpg"
@@ -224,7 +227,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     "slug": "alpine_primo",
     "title": "ALPINE PRIMO",
-    "client": "ALPINE PRIMO",
+    "client": "Alpine Infraheights LLP",
     "filterCategories": [
       "real-estate",
       "print-digital"
@@ -234,7 +237,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Architectural Brochure",
       "Social Media Creatives"
     ],
-    "thumbnail": "/assets/images/portfolio/Home_1.jpg",
+    "thumbnail": "/assets/images/portfolio/logos/alpine_primo.jpg",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/alpine_infraheights_llp.png",
     "gallery": [
       "/assets/images/portfolio/LOGO2.jpg",
       "/assets/images/portfolio/3.jpg",
@@ -285,7 +290,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Sales Brochure",
       "Outdoor Advertising & Social Ads"
     ],
-    "thumbnail": "/assets/images/portfolio/Home_2.jpg",
+    "thumbnail": "/assets/images/portfolio/logos/friends_business_bay.jpg",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/paresh_asher_hiren_asher.png",
     "gallery": [
       "/assets/images/portfolio/Logo-2.jpg",
       "/assets/images/portfolio/Brochure.jpg",
@@ -303,7 +310,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     "slug": "prem-nagar-legacy",
     "title": "Prem Nagar Legacy",
-    "client": "Chedda Group",
+    "client": "Chheda Group",
     "filterCategories": [
       "real-estate",
       "print-digital"
@@ -313,7 +320,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Luxury Sales Brochure",
       "Print Campaign"
     ],
-    "thumbnail": "/assets/images/portfolio/chedda_group_user_cover.png",
+    "thumbnail": "/assets/images/portfolio/logos/prem_nagar_legacy.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/chheda_group.png",
     "gallery": [
       "/assets/images/portfolio/Prem-nagar_-banner-1.jpg",
       "/assets/images/portfolio/Prem-nagar_ime_1-1.jpg",
@@ -342,6 +351,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Site Collateral"
     ],
     "thumbnail": "/assets/images/portfolio/shreeji_user_cover.png",
+    "thumbMode": "logo",
     "gallery": [
       "/assets/images/portfolio/Shreeji.jpg",
       "/assets/images/portfolio/Shriji.jpg"
@@ -469,6 +479,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/ocean_breeze_bhairav.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/bhairav_smile_infraprojects.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_04.jpg",
       "/assets/images/portfolio/projects/page_05.jpg"
@@ -493,8 +504,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Illuminated Site Signage",
       "Facade Branding"
     ],
-    "thumbnail": "/assets/images/clients/neo_smile_developers.png",
+    "thumbnail": "/assets/images/portfolio/logos/belmonte_corner.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/neo_smile_developers.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_06.jpg",
       "/assets/images/portfolio/projects/page_07.jpg"
@@ -600,8 +612,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Luxury Brochure",
       "Sales Office & Hoardings"
     ],
-    "thumbnail": "/assets/images/clients/dotom_realty.png",
+    "thumbnail": "/assets/images/portfolio/logos/dotom_domain.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/dotom_realty.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_14.jpg",
       "/assets/images/portfolio/projects/page_15.jpg"
@@ -626,8 +639,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Foil Carry Bag",
       "Brand Storytelling"
     ],
-    "thumbnail": "/assets/images/clients/smile_shelters_builders_developers.png",
+    "thumbnail": "/assets/images/portfolio/logos/emerald_borivali.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/smile_shelters_builders_developers.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_16.jpg"
     ],
@@ -650,8 +664,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "3D Lit Signage",
       "Boundary Wall Branding"
     ],
-    "thumbnail": "/assets/images/clients/jalaram_group.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/jalaram_enclave.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/jalaram_group.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_17.jpg"
     ],
@@ -698,8 +713,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Perimeter Hoarding",
       "Project Visual Boards"
     ],
-    "thumbnail": "/assets/images/clients/skyline_infraa.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/atul_tower.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/skyline_infraa.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_19.jpg"
     ],
@@ -799,6 +815,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/trivikram_residency.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/balajee.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_23.jpg"
     ],
@@ -823,6 +840,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/the_erica_hindustan.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/hindustan_realty.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_24.jpg"
     ],
@@ -845,8 +863,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Campaign Hoardings",
       "Site Perimeter Display"
     ],
-    "thumbnail": "/assets/images/clients/dgs_group.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/sheetal_ekta.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/dgs_group.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_25.jpg"
     ],
@@ -944,8 +963,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Lifestyle Illustration Campaign",
       "Lit Tower Display"
     ],
-    "thumbnail": "/assets/images/clients/sanskruti_nirman.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/sanskruti_vrushi.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/sanskruti_nirman.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_29.jpg"
     ],
@@ -1018,8 +1038,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Vertical Garden Sign",
       "Amenity Campaign Banners"
     ],
-    "thumbnail": "/assets/images/clients/yamuna_innovative_spaces.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/manorama_empress.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/yamuna_innovative_spaces.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_32.jpg"
     ],
@@ -1044,6 +1065,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/sanjar_oneworld.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/sanjar.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_33.jpg"
     ],
@@ -1066,8 +1088,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Reception Wall Logo",
       "Massive Skyline Hoardings"
     ],
-    "thumbnail": "/assets/images/clients/n_rose_developers_pvt_ltd.png",
+    "thumbnail": "/assets/images/portfolio/logos/northern_hills.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/n_rose_developers_pvt_ltd.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_34.jpg"
     ],
@@ -1090,8 +1113,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Tower Render Display",
       "Outdoor Sales Hoardings"
     ],
-    "thumbnail": "/assets/images/clients/parsh_precious_lifestyles.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/66_palazzio.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/parsh_precious_lifestyles.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_35.jpg"
     ],
@@ -1192,6 +1216,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/kabra_centroid.png",
     "thumbMode": "logo",
+    "brandLogo": "/assets/images/clients/kabra_group.svg",
     "gallery": [
       "/assets/images/portfolio/projects/page_39.jpg"
     ],
@@ -1289,8 +1314,9 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Glass Facade Graphics",
       "Amenity & Gallery Frames"
     ],
-    "thumbnail": "/assets/images/clients/shreeji_sharan_group_of_companies.png",
-    "thumbMode": "logo",
+    "thumbnail": "/assets/images/portfolio/logos/shreeji_paradise.png",
+    "thumbMode": "photo",
+    "brandLogo": "/assets/images/clients/shreeji_sharan_group_of_companies.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_43.jpg"
     ],

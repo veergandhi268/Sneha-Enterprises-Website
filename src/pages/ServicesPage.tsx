@@ -652,51 +652,6 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="approach-section">
-        <div className="approach-inner">
-          <div className="approach-header">
-            <span className="section-tag reveal">Our Methodology</span>
-            <h2 className="section-h2 reveal">Our Approach</h2>
-            <p className="reveal">
-              We love to work side by side with{' '}
-              <span className="hl">ambitious perfectionist and challenges-loving clients.</span>
-            </p>
-          </div>
-          <div className="approach-list">
-            {[
-              {
-                num: '01.',
-                title: 'Partnership',
-                desc: 'We believe in design partnership and co-creation. We like to discuss, plan and be a part of your team. Only sharing the same vision can achieve great results.',
-              },
-              {
-                num: '02.',
-                title: 'Closeness',
-                desc: 'We work closely and listen to our clients. We carefully research them to understand their story, their history, and their aspirations.',
-              },
-              {
-                num: '03.',
-                title: 'Future',
-                desc: 'We believe in strong and continuous relationships. We aim to become a trusted partner of our clients, not just a service provider.',
-              },
-              {
-                num: '04.',
-                title: 'Commitment',
-                desc: 'We commit to clients with international standards, time efficiency, production excellence, and flexible brand framework development that connects with users in all environments.',
-              },
-            ].map((item, i) => (
-              <div key={item.num} className={`approach-item reveal reveal-d${i + 1}`}>
-                <div className="approach-num">{item.num}</div>
-                <div className="approach-content">
-                  <h3 className="approach-title">{item.title}</h3>
-                  <p className="approach-desc">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="cta-section">
         <div className="cta-orb" />
         <h2 className="cta-h2 reveal">
