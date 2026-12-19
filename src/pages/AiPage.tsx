@@ -549,7 +549,7 @@ export function AiPage() {
 
       <section className="ai-hero" ref={heroRef}>
         <picture className="hero-bg-picture">
-          <source media="(max-width: 768px)" srcSet="/assets/images/ai/ai_hero_mobile.jpg" />
+          <source media="(max-width: 509px) and (orientation: portrait)" srcSet="/assets/images/ai/ai_hero_mobile.jpg" />
           <img
             src="/assets/images/ai/ai_hero_bg.jpg"
             alt="Sneha Enterprises Generative AI Couture and Neural Architecture"

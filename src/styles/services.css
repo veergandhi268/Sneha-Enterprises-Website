@@ -977,21 +977,36 @@
             }
 
             .page-services .service-slide {
-                grid-template-columns: 1fr;
-                min-height: auto;
+                grid-template-columns: 46% 54%;
+                min-height: 380px;
                 flex: 0 0 100%;
             }
 
             .page-services .slide-img-panel {
-                height: 280px;
+                height: auto;
+                min-height: 340px;
+                background: #1d0001;
+            }
+            .page-services .slide-img-panel img {
+                object-fit: cover;
+                object-position: center center;
             }
 
             .page-services .slide-text-panel {
-                padding: 40px 30px;
+                padding: 36px 26px;
+            }
+            .page-services .slide-num {
+                font-size: 3.5rem;
+                top: 18px;
+                right: 22px;
+            }
+            .page-services .slide-h3 {
+                padding-right: 68px;
             }
 
             .page-services .service-slide.reverse .slide-text-panel {
-                order: 0;
+                order: -1;
+                padding: 36px 26px;
             }
 
             .page-services .stats-grid {
@@ -1019,13 +1034,30 @@
 
 }
 
-        @media (max-width: 768px) {
+        @media (max-width: 680px) and (orientation: portrait), (max-width: 600px) {
 
-            .page-services,
-.page-services { overflow-x: hidden !important; width: 100%; }
+            .page-services { overflow-x: hidden !important; width: 100%; }
             .page-services .slide-rail { padding: 0 15px; }
+            .page-services .service-slide {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            .page-services .slide-img-panel {
+                width: 100%;
+                height: auto !important;
+                min-height: 0;
+                aspect-ratio: 1 / 1;
+            }
+            .page-services .service-slide.slide-burgundy .slide-img-panel::after,
+            .page-services .service-slide.slide-white .slide-img-panel::after,
+            .page-services .service-slide.slide-burgundy.reverse .slide-img-panel::after,
+            .page-services .service-slide.slide-white.reverse .slide-img-panel::after {
+                background: linear-gradient(180deg, transparent 74%, rgba(43, 0, 1, 0.65) 100%);
+            }
+            .page-services .service-slide.reverse .slide-text-panel {
+                order: 0;
+            }
             .page-services .slide-text-panel { padding: 32px 22px 28px; position: relative; }
-            .page-services .slide-img-panel { height: 220px; }
             .page-services .slide-num { font-size: 3.5rem; top: 16px; right: 18px; opacity: 0.6; }
             .page-services .stats-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
             .page-services .timeline { grid-template-columns: 1fr; gap: 30px; }
@@ -1035,7 +1067,7 @@
                 animation: svc_marqueeScroll 24s linear infinite !important;
                 gap: 24px !important;
             }
-        
+
 }
 
         @media (max-width: 480px) {
@@ -1088,7 +1120,8 @@
                 gap: 30px !important;
             }
             .page-services .slide-img-panel {
-                height: 180px !important;
+                height: auto !important;
+                aspect-ratio: 1 / 1;
             }
             .page-services .slide-text-panel {
                 padding: 20px 12px !important;
@@ -1363,5 +1396,13 @@
 @media (max-width: 768px) {
   .page-services .hero { padding: 92px 40px 36px; }
   .page-services .slide-cta { width: 100%; justify-content: center; min-height: 46px; }
+}
+@media (max-width: 680px) and (orientation: portrait), (max-width: 600px) {
+  .page-services .service-slide.slide-burgundy .slide-img-panel::after,
+  .page-services .service-slide.slide-white .slide-img-panel::after,
+  .page-services .service-slide.slide-burgundy.reverse .slide-img-panel::after,
+  .page-services .service-slide.slide-white.reverse .slide-img-panel::after {
+    background: linear-gradient(180deg, transparent 74%, rgba(43, 0, 1, 0.55) 100%);
+  }
 }
 
