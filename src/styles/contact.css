@@ -173,14 +173,16 @@
             transition: color 0.35s ease, text-shadow 0.35s ease;
         }
         .page-contact .hero-content.is-light-bg .hero-eyebrow {
-            color: #8c6510;
+            color: #7d5607;
+            font-weight: 700;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
         }
         .page-contact .hero-content.is-light-bg .eyebrow-line {
-            background: #a87b16;
+            background: #9c7412;
         }
         .page-contact .hero-content.is-light-bg .hero-title {
             color: #3f0002;
-            text-shadow: none;
+            text-shadow: 0 1px 12px rgba(255, 255, 255, 0.72);
         }
         .page-contact .hero-content.is-light-bg .gold-text {
             background: linear-gradient(110deg, #9c7412 0%, #c69a24 50%, #7d5b0c 100%);
@@ -613,37 +615,46 @@
     grid-template-columns: 1fr;
   }
 }
+@media (min-width: 510px) and (max-width: 900px) and (orientation: portrait) {
+  .page-contact .hero-video-bg--portrait .hero-video-poster,
+  .page-contact .hero-video-bg--portrait video {
+    object-position: center 54%;
+  }
+}
 @media (max-width: 768px) {
   .page-contact .hero {
-    padding: 76px 48px 12px 16px;
+    padding: 80px 46px 18px 18px;
   }
   .page-contact .hero-content {
     text-align: left;
     margin: 0;
-    max-width: 230px;
+    max-width: min(84vw, 330px);
   }
-  .page-contact .hero-eyebrow { font-size: 0.56rem; letter-spacing: 3px; margin-bottom: 3px; gap: 6px; }
-  .page-contact .eyebrow-line { width: 18px; }
-  .page-contact .hero-title { font-size: 1.18rem; line-height: 1.08; margin-bottom: 3px; }
-  .page-contact .brand-underline { margin: 2px 0 0; max-width: 165px; }
+  .page-contact .hero-eyebrow { font-size: clamp(0.75rem, 2.8vw, 0.88rem); letter-spacing: clamp(2.5px, 0.8vw, 4px); font-weight: 700; margin-bottom: 6px; gap: 8px; }
+  .page-contact .eyebrow-line { width: 26px; height: 1.5px; }
+  .page-contact .hero-title { font-size: clamp(1.55rem, 4.4vw, 2.15rem); line-height: 1.08; margin-bottom: 6px; }
+  .page-contact .brand-underline { margin: 2px 0 0; max-width: clamp(205px, 52vw, 275px); }
   .page-contact .clean-form-grid { grid-template-columns: 1fr; }
   .page-contact .clean-field.full { grid-column: auto; }
   .page-contact .chip-grid { grid-template-columns: repeat(2, 1fr); }
   .page-contact .location-maps-btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .page-contact .hero-title { font-size: clamp(1.65rem, 6.8vw, 2.05rem); }
 }
 @media (max-width: 576px) {
   .page-contact .hero-video-bg {
     top: 59px;
   }
   .page-contact .hero {
-    padding-bottom: 12px;
+    padding: 76px 44px 18px 16px;
   }
 }
 @media (orientation: landscape) and (max-height: 550px) {
   .page-contact .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 72px 48px 10px 18px;
+    padding: 72px 48px 14px 20px;
     justify-content: flex-end;
   }
   .page-contact .hero-video-bg {
@@ -657,12 +668,12 @@
     transform: none;
   }
   .page-contact .hero-content {
-    max-width: 240px;
+    max-width: 290px;
   }
-  .page-contact .hero-eyebrow { font-size: 0.56rem; letter-spacing: 2.8px; margin-bottom: 3px; gap: 6px; }
-  .page-contact .eyebrow-line { width: 18px; }
-  .page-contact .hero-title { font-size: 1.16rem; line-height: 1.08; margin-bottom: 3px; }
-  .page-contact .brand-underline { margin: 2px 0 0; max-width: 165px; }
+  .page-contact .hero-eyebrow { font-size: 0.72rem; letter-spacing: 3px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
+  .page-contact .eyebrow-line { width: 22px; height: 1.5px; }
+  .page-contact .hero-title { font-size: clamp(1.45rem, 3.6vw, 1.8rem); line-height: 1.08; margin-bottom: 4px; }
+  .page-contact .brand-underline { margin: 2px 0 0; max-width: 205px; }
 }
 @media (max-width: 440px) {
   .page-contact .chip-grid { grid-template-columns: 1fr; }

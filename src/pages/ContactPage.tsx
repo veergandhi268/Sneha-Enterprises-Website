@@ -83,7 +83,12 @@ export function ContactPage() {
     setIsLightBg((prev) => (prev === light ? prev : light));
   };
 
-  useViewportVideo(heroVideoRef, { playbackRate: 1.25, startTime: 1.2, threshold: 0.15 });
+  useViewportVideo(heroVideoRef, {
+    playbackRate: 1.25,
+    startTime: 1.2,
+    threshold: 0.15,
+    resetKey: isDesktop,
+  });
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

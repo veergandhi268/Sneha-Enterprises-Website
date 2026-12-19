@@ -6,6 +6,7 @@ interface UseViewportVideoOptions {
   readonly startTime?: number;
   readonly threshold?: number;
   readonly enabled?: boolean;
+  readonly resetKey?: unknown;
 }
 
 export function useViewportVideo(
@@ -16,6 +17,7 @@ export function useViewportVideo(
     startTime = 0,
     threshold = 0.25,
     enabled = true,
+    resetKey,
   }: UseViewportVideoOptions = {}
 ): void {
   useEffect(() => {
@@ -23,6 +25,16 @@ export function useViewportVideo(
     if (!video || !enabled) return;
 
     video.playbackRate = playbackRate;
+
+    const restartFromStart = () => {
+      try {
+        video.currentTime = startTime;
+      } catch {
+        // Ignore seek errors prior to metadata
+      }
+      video.playbackRate = playbackRate;
+      video.play().catch(() => {});
+    };
 
     const ensureStartOffset = () => {
       if (startTime > 0 && video.currentTime < startTime) {
@@ -40,19 +52,18 @@ export function useViewportVideo(
     };
 
     const handleEnded = () => {
-      if (startTime > 0) {
-        try {
-          video.currentTime = startTime;
-        } catch {
-          // Ignore seek errors
-        }
-        video.playbackRate = playbackRate;
-        video.play().catch(() => {});
+      restartFromStart();
+    };
+
+    const handleTimeUpdate = () => {
+      if (startTime > 0 && video.duration && video.currentTime >= video.duration - 0.22) {
+        restartFromStart();
       }
     };
 
     video.addEventListener('loadedmetadata', handleLoadedMetadata);
     video.addEventListener('ended', handleEnded);
+    video.addEventListener('timeupdate', handleTimeUpdate);
     ensureStartOffset();
 
     const observer = new IntersectionObserver(
@@ -81,6 +92,7 @@ export function useViewportVideo(
       observer.disconnect();
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
       video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('timeupdate', handleTimeUpdate);
     };
-  }, [videoRef, playbackRate, restartOnEnter, startTime, threshold, enabled]);
+  }, [videoRef, playbackRate, restartOnEnter, startTime, threshold, enabled, resetKey]);
 }
