@@ -44,6 +44,7 @@
             right: 0;
             bottom: 0;
             display: block;
+            overflow: hidden;
             z-index: 1;
         }
         .page-home .home-hero-overlay-photo {
@@ -2359,11 +2360,14 @@
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .page-home .home-hero-overlay-photo {
-    inset: 0;
+    top: -8%;
+    right: 0;
+    bottom: auto;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: 108%;
     object-fit: cover;
-    object-position: center 42%;
+    object-position: center 52%;
     mask-image: none;
     -webkit-mask-image: none;
   }
