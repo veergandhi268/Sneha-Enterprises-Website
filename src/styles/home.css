@@ -48,23 +48,13 @@
         }
         .page-home .home-hero-overlay-photo {
             position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: auto;
-            width: auto;
-            max-width: 100%;
+            inset: 0;
+            width: 100%;
             height: 100%;
-            object-fit: contain;
-            object-position: right center;
-            -webkit-mask-image:
-              linear-gradient(90deg, transparent 0%, #000 22%, #000 100%),
-              linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-            -webkit-mask-composite: source-in;
-            mask-image:
-              linear-gradient(90deg, transparent 0%, #000 22%, #000 100%),
-              linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-            mask-composite: intersect;
+            object-fit: cover;
+            object-position: 62% center;
+            mask-image: none;
+            -webkit-mask-image: none;
             display: block;
         }
         .page-home .home-hero-overlay-scrim {
@@ -73,8 +63,8 @@
             z-index: 2;
             pointer-events: none;
             background:
-              linear-gradient(95deg, rgba(22, 0, 1, 0.92) 0%, rgba(30, 0, 2, 0.72) 40%, rgba(30, 0, 2, 0.18) 56%, transparent 72%),
-              linear-gradient(180deg, rgba(22, 0, 1, 0.12) 0%, transparent 18%, transparent 86%, rgba(22, 0, 1, 0.48) 100%);
+              linear-gradient(95deg, rgba(20, 0, 1, 0.72) 0%, rgba(24, 0, 1, 0.44) 42%, rgba(24, 0, 1, 0.14) 64%, rgba(20, 0, 1, 0.06) 100%),
+              linear-gradient(180deg, rgba(18, 0, 1, 0.14) 0%, transparent 24%, transparent 78%, rgba(18, 0, 1, 0.36) 100%);
         }
 
         .page-home .hero-text {
@@ -2357,6 +2347,10 @@
     padding: 96px 24px 72px clamp(28px, 4vw, 56px) !important;
     justify-content: center !important;
   }
+  .page-home .hero-headline,
+  .page-home .hero-subheadline {
+    text-shadow: 0 3px 16px rgba(10, 0, 1, 0.85), 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
 }
 @media (max-width: 992px) {
   .page-home .home-hero-overlay-picture {
@@ -2365,26 +2359,27 @@
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .page-home .home-hero-overlay-photo {
-    left: 0;
-    right: 0;
+    inset: 0;
     width: 100%;
-    object-fit: contain;
-    object-position: center top;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
-    -webkit-mask-composite: source-over;
-    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
-    mask-composite: add;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .page-home .home-hero-overlay-scrim {
     background:
-      linear-gradient(180deg, transparent 0%, transparent 22%, rgba(28, 0, 1, 0.56) 44%, rgba(26, 0, 1, 0.92) 58%, rgba(22, 0, 1, 0.98) 100%);
+      linear-gradient(180deg, rgba(18, 0, 1, 0.14) 0%, rgba(22, 0, 1, 0.36) 36%, rgba(20, 0, 1, 0.56) 66%, rgba(16, 0, 1, 0.5) 100%);
   }
   .page-home .final-content {
     max-width: 100% !important;
     width: 100% !important;
     min-height: 100dvh !important;
     justify-content: flex-end !important;
-    padding: calc(65px + 54vw + 14px) 52px 72px 24px !important;
+    padding: 86px 54px 78px 22px !important;
+  }
+  .page-home .hero-scroll-indicator {
+    bottom: 10px !important;
   }
 }
 @media (max-width: 576px) and (orientation: portrait) {
@@ -2392,37 +2387,18 @@
     top: 59px;
   }
   .page-home .final-content {
-    padding: calc(59px + 54vw + 14px) 48px 66px 18px !important;
+    padding: 80px 48px 72px 18px !important;
   }
-}
-@media (max-width: 509px) and (orientation: portrait) {
-  .page-home .home-hero-overlay-photo {
-    left: 0;
-    right: 0;
-    width: 100%;
-    object-fit: cover;
-    object-position: center top;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .page-home .home-hero-overlay-scrim {
-    background:
-      linear-gradient(180deg, transparent 0%, transparent 24%, rgba(28, 0, 1, 0.62) 40%, rgba(24, 0, 1, 0.94) 56%, rgba(20, 0, 1, 0.98) 100%);
-  }
-  .page-home .final-content {
-    max-width: 100% !important;
-    width: 100% !important;
-    min-height: 100dvh !important;
-    justify-content: flex-end !important;
-    padding: clamp(295px, 78vw, 375px) 46px 66px 18px !important;
+  .page-home .hqs-item {
+    padding: 0 4px !important;
   }
   .page-home .hero-scroll-indicator {
-    bottom: 12px !important;
+    bottom: 10px !important;
   }
 }
 @media (max-width: 360px) and (orientation: portrait) {
   .page-home .final-content {
-    padding: clamp(245px, 74vw, 290px) 42px 62px 14px !important;
+    padding: 78px 42px 60px 14px !important;
   }
   .page-home .hero-quick-stats {
     gap: 4px !important;
@@ -2442,18 +2418,17 @@
     top: 65px;
   }
   .page-home .home-hero-overlay-photo {
-    left: auto;
-    right: 0;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: right center;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% center;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .page-home .home-hero-overlay-scrim {
     background:
-      linear-gradient(95deg, rgba(22, 0, 1, 0.94) 0%, rgba(28, 0, 1, 0.76) 44%, rgba(28, 0, 1, 0.22) 64%, transparent 80%);
+      linear-gradient(95deg, rgba(20, 0, 1, 0.72) 0%, rgba(24, 0, 1, 0.44) 44%, rgba(24, 0, 1, 0.14) 66%, rgba(20, 0, 1, 0.06) 100%);
   }
   .page-home .final-content {
     max-width: min(54%, 440px) !important;

@@ -188,7 +188,7 @@ export function PortfolioPage() {
 
       <section className="portfolio-hero">
         <picture className="hero-bg-picture">
-          <source media="(max-width: 509px) and (orientation: portrait)" srcSet="/assets/images/portfolio/portfolio_hero_mobile.jpg" />
+          <source media="(max-width: 900px) and (orientation: portrait)" srcSet="/assets/images/portfolio/portfolio_hero_mobile.jpg" />
           <img
             src="/assets/images/portfolio/portfolio_hero_bg.jpg"
             alt="Sneha Enterprises Creative Advertising and Branding Studio"

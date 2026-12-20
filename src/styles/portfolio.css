@@ -37,17 +37,13 @@
         }
         .page-portfolio .hero-bg-photo {
             position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: auto;
-            width: auto;
-            max-width: 100%;
+            inset: 0;
+            width: 100%;
             height: 100%;
-            object-fit: contain;
-            object-position: right center;
-            mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+            object-fit: cover;
+            object-position: 62% center;
+            mask-image: none;
+            -webkit-mask-image: none;
             z-index: 1;
             pointer-events: none;
         }
@@ -57,8 +53,8 @@
             z-index: 2;
             pointer-events: none;
             background:
-              linear-gradient(95deg, rgba(22, 0, 1, 0.92) 0%, rgba(28, 0, 2, 0.72) 38%, rgba(28, 0, 2, 0.22) 55%, transparent 72%),
-              linear-gradient(180deg, rgba(22, 0, 1, 0.12) 0%, transparent 18%, transparent 86%, rgba(22, 0, 1, 0.45) 100%);
+              linear-gradient(95deg, rgba(20, 0, 1, 0.72) 0%, rgba(24, 0, 1, 0.44) 40%, rgba(24, 0, 1, 0.14) 64%, rgba(20, 0, 1, 0.06) 100%),
+              linear-gradient(180deg, rgba(18, 0, 1, 0.14) 0%, transparent 24%, transparent 78%, rgba(18, 0, 1, 0.36) 100%);
         }
 
         .page-portfolio .hero-content {
@@ -103,23 +99,25 @@
             letter-spacing: -0.02em;
             max-width: 940px;
             text-transform: uppercase;
+            text-shadow: 0 3px 16px rgba(10, 0, 1, 0.85), 0 1px 4px rgba(0, 0, 0, 0.9);
         }
         .page-portfolio .hero-title .title-white {
             color: #ffffff;
         }
         .page-portfolio .gold-gradient {
-            background: linear-gradient(135deg, #fff1b8 0%, #e5c158 55%, #d4af37 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #f3d26b;
+            -webkit-text-fill-color: #f3d26b;
+            background: none;
             font-style: normal;
         }
         .page-portfolio .hero-subtitle {
             font-size: clamp(0.95rem, 1.15vw, 1.08rem);
-            color: rgba(255, 245, 240, 0.86);
+            color: rgba(255, 245, 240, 0.92);
             max-width: 640px;
             margin: 0 0 28px;
             font-weight: 400;
             line-height: 1.65;
+            text-shadow: 0 2px 12px rgba(10, 0, 1, 0.9), 0 1px 4px rgba(0, 0, 0, 0.9);
         }
 
         /* Integrated Hero Filters & Search */
@@ -772,48 +770,50 @@
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .page-portfolio .portfolio-hero {
-    min-height: 0;
+    min-height: clamp(640px, 100dvh, 860px);
     align-items: flex-end;
-    padding: calc(65px + 54vw + 16px) 52px 32px 22px;
+    padding: 96px 56px 38px 22px;
   }
   .page-portfolio .hero-bg-picture {
     top: 65px;
   }
   .page-portfolio .hero-bg-photo {
-    left: 0;
-    right: 0;
+    inset: 0;
     width: 100%;
-    object-fit: contain;
-    object-position: center top;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
     mask-image: none;
     -webkit-mask-image: none;
   }
   .page-portfolio .hero-scrim {
     background:
-      linear-gradient(180deg, transparent 0%, transparent 24%, rgba(26, 0, 2, 0.58) 46%, rgba(24, 0, 1, 0.94) 60%, rgba(22, 0, 1, 0.98) 100%);
+      linear-gradient(180deg, rgba(18, 0, 1, 0.14) 0%, rgba(22, 0, 1, 0.34) 36%, rgba(20, 0, 1, 0.56) 66%, rgba(16, 0, 1, 0.62) 100%);
   }
 }
 @media (max-width: 576px) and (orientation: portrait) {
+  .page-portfolio .portfolio-hero {
+    min-height: clamp(620px, 100dvh, 840px);
+    padding: 88px 48px 30px 16px;
+  }
   .page-portfolio .hero-bg-picture {
     top: 59px;
   }
 }
-@media (max-width: 509px) and (orientation: portrait) {
+@media (max-height: 550px) and (orientation: landscape) {
   .page-portfolio .portfolio-hero {
-    min-height: clamp(660px, 100dvh, 840px);
-    align-items: flex-end;
-    padding: clamp(245px, 68vw, 315px) 48px 28px 16px;
+    min-height: max(100dvh, 420px);
+    padding: 86px 56px 28px 24px;
   }
   .page-portfolio .hero-bg-picture {
-    top: 59px;
+    top: 65px;
   }
   .page-portfolio .hero-bg-photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    object-position: center top;
-  }
-  .page-portfolio .hero-scrim {
-    background:
-      linear-gradient(180deg, transparent 0%, transparent 26%, rgba(28, 0, 2, 0.68) 44%, rgba(26, 0, 2, 0.94) 60%, rgba(22, 0, 1, 0.98) 100%);
+    object-position: 62% center;
   }
 }
 
