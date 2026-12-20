@@ -17,21 +17,37 @@
 
         .page-portfolio .portfolio-hero {
             position: relative;
-            min-height: 540px;
+            min-height: clamp(580px, 76vh, 720px);
             display: flex;
             align-items: center;
             justify-content: flex-start;
             padding: 132px clamp(24px, 5vw, 72px) 60px;
-            background: #240001;
+            background: radial-gradient(circle at 74% 52%, #32080a 0%, #240001 58%, #160001 100%);
             overflow: hidden;
+        }
+        .page-portfolio .hero-bg-picture {
+            position: absolute;
+            top: 75px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+            pointer-events: none;
+            display: block;
         }
         .page-portfolio .hero-bg-photo {
             position: absolute;
-            inset: 0;
-            width: 100%;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: auto;
+            width: auto;
+            max-width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center right;
+            object-fit: contain;
+            object-position: right center;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
             z-index: 1;
             pointer-events: none;
         }
@@ -41,8 +57,8 @@
             z-index: 2;
             pointer-events: none;
             background:
-              linear-gradient(95deg, rgba(28, 0, 2, 0.92) 0%, rgba(45, 0, 3, 0.78) 46%, rgba(63, 0, 2, 0.34) 76%, rgba(35, 0, 2, 0.50) 100%),
-              linear-gradient(180deg, rgba(28, 0, 2, 0.35) 0%, transparent 25%, transparent 78%, rgba(35, 0, 2, 0.65) 100%);
+              linear-gradient(95deg, rgba(22, 0, 1, 0.92) 0%, rgba(28, 0, 2, 0.72) 38%, rgba(28, 0, 2, 0.22) 55%, transparent 72%),
+              linear-gradient(180deg, rgba(22, 0, 1, 0.12) 0%, transparent 18%, transparent 86%, rgba(22, 0, 1, 0.45) 100%);
         }
 
         .page-portfolio .hero-content {
@@ -742,26 +758,72 @@
 
 
 
+@media (max-width: 1399px) and (min-width: 993px) {
+  .page-portfolio .hero-bg-picture {
+    top: 69px;
+  }
+}
 @media (max-width: 992px) {
 
+  .page-portfolio .hero-bg-picture { top: 65px; }
   .page-portfolio .portfolio-grid { grid-template-columns: 1fr; }
   .page-portfolio .exp-container { grid-template-columns: 1fr; gap: 40px; }
 
 }
+@media (max-width: 900px) and (orientation: portrait) {
+  .page-portfolio .portfolio-hero {
+    min-height: 0;
+    align-items: flex-end;
+    padding: calc(65px + 54vw + 16px) 52px 32px 22px;
+  }
+  .page-portfolio .hero-bg-picture {
+    top: 65px;
+  }
+  .page-portfolio .hero-bg-photo {
+    left: 0;
+    right: 0;
+    width: 100%;
+    object-fit: contain;
+    object-position: center top;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .page-portfolio .hero-scrim {
+    background:
+      linear-gradient(180deg, transparent 0%, transparent 24%, rgba(26, 0, 2, 0.58) 46%, rgba(24, 0, 1, 0.94) 60%, rgba(22, 0, 1, 0.98) 100%);
+  }
+}
+@media (max-width: 576px) and (orientation: portrait) {
+  .page-portfolio .hero-bg-picture {
+    top: 59px;
+  }
+}
+@media (max-width: 509px) and (orientation: portrait) {
+  .page-portfolio .portfolio-hero {
+    min-height: clamp(660px, 100dvh, 840px);
+    align-items: flex-end;
+    padding: clamp(245px, 68vw, 315px) 48px 28px 16px;
+  }
+  .page-portfolio .hero-bg-picture {
+    top: 59px;
+  }
+  .page-portfolio .hero-bg-photo {
+    object-fit: cover;
+    object-position: center top;
+  }
+  .page-portfolio .hero-scrim {
+    background:
+      linear-gradient(180deg, transparent 0%, transparent 26%, rgba(28, 0, 2, 0.68) 44%, rgba(26, 0, 2, 0.94) 60%, rgba(22, 0, 1, 0.98) 100%);
+  }
+}
 
         @media (max-width: 768px) {
 
-            .page-portfolio,
-.page-portfolio { overflow-x: hidden !important; width: 100%; }
+            .page-portfolio { overflow-x: hidden !important; width: 100%; }
             .page-portfolio .header-contact { display: none; }
-            .page-portfolio .portfolio-hero { padding: 96px 50px 32px 16px; min-height: auto; }
-            .page-portfolio .hero-scrim {
-                background:
-                  linear-gradient(180deg, rgba(28, 0, 2, 0.88) 0%, rgba(45, 0, 3, 0.82) 60%, rgba(35, 0, 2, 0.90) 100%);
-            }
-            .page-portfolio .hero-breadcrumb { font-size: 0.68rem; letter-spacing: 1.8px; margin-bottom: 12px; }
-            .page-portfolio .hero-title { font-size: 1.55rem; letter-spacing: -0.5px; margin-bottom: 12px; }
-            .page-portfolio .hero-subtitle { font-size: 0.9rem; line-height: 1.55; margin-bottom: 20px; }
+            .page-portfolio .hero-breadcrumb { font-size: 0.68rem; letter-spacing: 1.8px; margin-bottom: 10px; }
+            .page-portfolio .hero-title { font-size: 1.55rem; letter-spacing: -0.5px; margin-bottom: 10px; }
+            .page-portfolio .hero-subtitle { font-size: 0.88rem; line-height: 1.5; margin-bottom: 18px; }
             .page-portfolio .hero-filter-row { width: 100%; max-width: 100%; gap: 12px; }
             .page-portfolio .filter-buttons { width: 100%; gap: 8px; }
             .page-portfolio .filter-btn {
@@ -812,8 +874,7 @@
 
         @media (max-width: 480px) {
 
-            .page-portfolio .portfolio-hero { padding-top: 88px; }
-            .page-portfolio .hero-title { font-size: 1.6rem; }
+            .page-portfolio .hero-title { font-size: 1.55rem; }
             .page-portfolio .hero-subtitle { font-size: 0.85rem; }
             .page-portfolio .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .page-portfolio .stat-num { font-size: 1.4rem; }
@@ -849,7 +910,7 @@
             }
             
             .page-portfolio .portfolio-hero {
-                padding: 80px 12px 24px !important;
+                padding: clamp(220px, 64vw, 260px) 44px 24px 14px !important;
             }
             .page-portfolio .hero-title {
                 font-size: 1.45rem !important;
@@ -925,9 +986,15 @@
 }
 
         /* LANDSCAPE PHONE ORIENTATION (Tilted Down) */
-        @media (max-height: 500px) and (orientation: landscape) {
+        @media (orientation: landscape) and (max-height: 550px) {
 
-            .page-portfolio .portfolio-hero { padding: 60px 16px 20px; min-height: 320px; }
+            .page-portfolio .portfolio-hero { padding: 82px 48px 22px 18px; min-height: max(100dvh, 430px); align-items: center; }
+            .page-portfolio .hero-bg-picture { top: 65px; }
+            .page-portfolio .hero-bg-photo { object-fit: contain; object-position: right center; }
+            .page-portfolio .hero-scrim {
+                background:
+                  linear-gradient(95deg, rgba(22, 0, 1, 0.94) 0%, rgba(28, 0, 2, 0.76) 44%, rgba(28, 0, 2, 0.22) 64%, transparent 80%);
+            }
             .page-portfolio .hero-title { font-size: 1.7rem; margin-bottom: 6px; }
             .page-portfolio .hero-subtitle { font-size: 0.8rem; margin-bottom: 10px; }
             .page-portfolio .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
@@ -1094,10 +1161,6 @@
   border-color: #e5c158;
 }
 @media (max-width: 768px) {
-  .page-portfolio .portfolio-hero {
-    padding: 96px 50px 32px 16px;
-    min-height: auto;
-  }
   .page-portfolio .hero-stats {
     grid-template-columns: repeat(2, 1fr) !important;
   }

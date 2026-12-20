@@ -187,14 +187,17 @@ export function PortfolioPage() {
       <FloatingSocial visible />
 
       <section className="portfolio-hero">
-        <img
-          src="/assets/images/portfolio/portfolio_hero_bg.jpg"
-          alt="Sneha Enterprises Creative Advertising and Branding Studio"
-          className="hero-bg-photo"
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-        />
+        <picture className="hero-bg-picture">
+          <source media="(max-width: 509px) and (orientation: portrait)" srcSet="/assets/images/portfolio/portfolio_hero_mobile.jpg" />
+          <img
+            src="/assets/images/portfolio/portfolio_hero_bg.jpg"
+            alt="Sneha Enterprises Creative Advertising and Branding Studio"
+            className="hero-bg-photo"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
         <div className="hero-scrim" />
 
         <div className="hero-content">
