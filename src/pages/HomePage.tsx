@@ -286,9 +286,9 @@ export function HomePage() {
 
         <div className={`home-mobile-hero-overlay${heroRevealed ? ' is-visible' : ''}`} aria-hidden="true">
           <picture className="home-hero-overlay-picture">
-            <source media="(max-width: 900px) and (orientation: portrait)" srcSet="/assets/images/home_hero_mobile.jpg" />
+            <source media="(max-width: 900px) and (orientation: portrait)" srcSet="/assets/images/home_hero_mobile.jpg?v=20261220" />
             <img
-              src="/assets/images/home_hero_tablet.jpg"
+              src="/assets/images/home_hero_tablet.jpg?v=20261220"
               alt="Sneha Enterprises 360° Creative Studio Showcase"
               className="home-hero-overlay-photo"
               loading="eager"
