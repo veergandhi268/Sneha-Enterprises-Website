@@ -284,6 +284,20 @@ export function HomePage() {
           <source src="/assets/images/Sneha enterprises home page.mp4" type="video/mp4" />
         </video>
 
+        <div className={`home-mobile-hero-overlay${heroRevealed ? ' is-visible' : ''}`} aria-hidden="true">
+          <picture className="home-hero-overlay-picture">
+            <source media="(max-width: 509px) and (orientation: portrait)" srcSet="/assets/images/home_hero_mobile.jpg" />
+            <img
+              src="/assets/images/home_hero_tablet.jpg"
+              alt="Sneha Enterprises 360° Creative Studio Showcase"
+              className="home-hero-overlay-photo"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+          <div className="home-hero-overlay-scrim" />
+        </div>
+
         <div className={`final-content${heroRevealed ? ' visible' : ''}`} id="final-content">
           <div className="hero-eyebrow-pill">
             <span className="pill-dot" />

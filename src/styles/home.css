@@ -24,6 +24,58 @@
             will-change: transform;
             background: #967342 url('/assets/images/video_first_frame.jpg') center/cover no-repeat;
         }
+        .page-home .home-mobile-hero-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            background: #1a0001;
+        }
+        .page-home .home-mobile-hero-overlay.is-visible {
+            opacity: 1;
+        }
+        .page-home .home-hero-overlay-picture {
+            position: absolute;
+            top: 69px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: block;
+            z-index: 1;
+        }
+        .page-home .home-hero-overlay-photo {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: auto;
+            width: auto;
+            max-width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: right center;
+            -webkit-mask-image:
+              linear-gradient(90deg, transparent 0%, #000 22%, #000 100%),
+              linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+              linear-gradient(90deg, transparent 0%, #000 22%, #000 100%),
+              linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            mask-composite: intersect;
+            display: block;
+        }
+        .page-home .home-hero-overlay-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+              linear-gradient(95deg, rgba(22, 0, 1, 0.92) 0%, rgba(30, 0, 2, 0.72) 40%, rgba(30, 0, 2, 0.18) 56%, transparent 72%),
+              linear-gradient(180deg, rgba(22, 0, 1, 0.12) 0%, transparent 18%, transparent 86%, rgba(22, 0, 1, 0.48) 100%);
+        }
 
         .page-home .hero-text {
             position: absolute;
@@ -2262,9 +2314,6 @@
   background: linear-gradient(90deg, transparent, #d4af37, #fff0b8, #d4af37, transparent);
 }
 @media (max-width: 768px) {
-  .page-home .final-content {
-    padding: 88px 42px 68px 20px !important;
-  }
   .page-home .floating-social {
     top: 50% !important;
     bottom: auto !important;
@@ -2274,5 +2323,145 @@
   .page-home .marquee-container {
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent) !important;
+  }
+}
+
+/* ── Bespoke Post-MP4 Showcase Photo Overlay (<1250px) Across All Aspect Ratios ── */
+@media (max-width: 1249px) {
+  .page-home .home-mobile-hero-overlay {
+    display: block;
+  }
+  .page-home .hero-eyebrow-pill {
+    width: fit-content !important;
+    align-self: flex-start !important;
+  }
+  .page-home .video-section {
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+  }
+  .page-home .final-content {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    min-height: 100dvh !important;
+    max-width: min(49%, 490px) !important;
+    width: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 96px 24px 72px clamp(28px, 4vw, 56px) !important;
+    justify-content: center !important;
+  }
+}
+@media (max-width: 992px) {
+  .page-home .home-hero-overlay-picture {
+    top: 65px;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .page-home .home-hero-overlay-photo {
+    left: 0;
+    right: 0;
+    width: 100%;
+    object-fit: contain;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    mask-composite: add;
+  }
+  .page-home .home-hero-overlay-scrim {
+    background:
+      linear-gradient(180deg, transparent 0%, transparent 22%, rgba(28, 0, 1, 0.56) 44%, rgba(26, 0, 1, 0.92) 58%, rgba(22, 0, 1, 0.98) 100%);
+  }
+  .page-home .final-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    justify-content: flex-end !important;
+    padding: calc(65px + 54vw + 14px) 52px 72px 24px !important;
+  }
+}
+@media (max-width: 576px) and (orientation: portrait) {
+  .page-home .home-hero-overlay-picture {
+    top: 59px;
+  }
+  .page-home .final-content {
+    padding: calc(59px + 54vw + 14px) 48px 66px 18px !important;
+  }
+}
+@media (max-width: 509px) and (orientation: portrait) {
+  .page-home .home-hero-overlay-photo {
+    left: 0;
+    right: 0;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .page-home .home-hero-overlay-scrim {
+    background:
+      linear-gradient(180deg, transparent 0%, transparent 24%, rgba(28, 0, 1, 0.62) 40%, rgba(24, 0, 1, 0.94) 56%, rgba(20, 0, 1, 0.98) 100%);
+  }
+  .page-home .final-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    justify-content: flex-end !important;
+    padding: clamp(295px, 78vw, 375px) 46px 66px 18px !important;
+  }
+  .page-home .hero-scroll-indicator {
+    bottom: 12px !important;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .page-home .final-content {
+    padding: clamp(245px, 74vw, 290px) 42px 62px 14px !important;
+  }
+  .page-home .hero-quick-stats {
+    gap: 4px !important;
+    padding: 10px 8px !important;
+  }
+  .page-home .hqs-label {
+    font-size: 0.56rem !important;
+    letter-spacing: 0.3px !important;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .page-home .video-section {
+    height: auto !important;
+    min-height: max(100dvh, 430px) !important;
+  }
+  .page-home .home-hero-overlay-picture {
+    top: 65px;
+  }
+  .page-home .home-hero-overlay-photo {
+    left: auto;
+    right: 0;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: right center;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+  }
+  .page-home .home-hero-overlay-scrim {
+    background:
+      linear-gradient(95deg, rgba(22, 0, 1, 0.94) 0%, rgba(28, 0, 1, 0.76) 44%, rgba(28, 0, 1, 0.22) 64%, transparent 80%);
+  }
+  .page-home .final-content {
+    max-width: min(54%, 440px) !important;
+    min-height: max(100dvh, 430px) !important;
+    justify-content: center !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 74px 20px 22px 20px !important;
   }
 }
