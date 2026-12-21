@@ -91,6 +91,14 @@ export function AboutPage() {
 
   useViewportVideo(storyVideoRef, { restartOnEnter: true, threshold: 0.25 });
 
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    const headerOffset = 82;
+    const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
   // Scroll Reveal + Stats Animated Counter
   useEffect(() => {
     const root = pageRef.current;
@@ -189,23 +197,40 @@ export function AboutPage() {
         </picture>
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="eyebrow-line" />
-            <span className="eyebrow-text">Our Story</span>
-            <span className="eyebrow-line" />
+          <div className="hero-breadcrumb">
+            <Link to="/">HOME</Link>
+            <span className="crumb-sep">/</span>
+            <span className="crumb-active">OUR STORY · SINCE 2001</span>
           </div>
           <h1 className="hero-title">
-            Crafting <span className="gold">Iconic Brands</span>
+            <span className="title-white">CRAFTING ICONIC BRANDS</span>
             <br />
-            Since 2001
+            <span className="gold">SINCE 2001.</span>
           </h1>
-          <svg className="brand-underline" viewBox="0 0 540 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 10 Q 60 4, 120 10 Q 180 16, 240 10 Q 300 4, 360 10 Q 420 16, 480 10 Q 520 7, 536 10" />
-          </svg>
+          <p className="hero-subtitle">
+            25+ years shaping Mumbai&apos;s iconic brands across mainline, digital, architecture &amp; AI.
+          </p>
+          <div className="hero-filter-row">
+            <Link to="/portfolio" className="hero-pill active">
+              EXPLORE OUR WORK →
+            </Link>
+            <button type="button" className="hero-pill" onClick={() => scrollToSection('story')}>
+              WHO WE ARE
+            </button>
+            <button type="button" className="hero-pill" onClick={() => scrollToSection('leadership')}>
+              LEADERSHIP
+            </button>
+            <button type="button" className="hero-pill" onClick={() => scrollToSection('values')}>
+              OUR COMMANDS
+            </button>
+            <button type="button" className="hero-pill" onClick={() => scrollToSection('journey')}>
+              OUR JOURNEY
+            </button>
+          </div>
         </div>
       </section>
 
-      <section className="story-section section-wrapper section-pad">
+      <section className="story-section section-wrapper section-pad" id="story">
         <div className="story-grid">
           <div className="reveal-left">
             <div className="story-video-wrap">
@@ -338,7 +363,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="values-section section-wrapper section-pad">
+      <section className="values-section section-wrapper section-pad" id="values">
         <div className="values-header">
           <div className="section-eyebrow">
             <span className="line" />
@@ -437,7 +462,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="timeline-section section-wrapper section-pad">
+      <section className="timeline-section section-wrapper section-pad" id="journey">
         <div className="timeline-header">
           <div className="section-eyebrow">
             <span className="line" />
