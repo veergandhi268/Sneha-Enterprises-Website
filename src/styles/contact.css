@@ -679,3 +679,49 @@
   .page-contact .chip-grid { grid-template-columns: 1fr; }
 }
 
+@media (min-width: 993px) and (max-height: 800px) {
+  .page-contact .hero {
+    padding: 68px clamp(20px, 3vw, 42px) 22px;
+  }
+  .page-contact .hero-video-bg {
+    top: 58px;
+  }
+  .page-contact .hero-video-bg--landscape .hero-video-poster,
+  .page-contact .hero-video-bg--landscape video {
+    transform: scale(1.02);
+    object-position: center 45%;
+  }
+  .page-contact .contact-main-band {
+    padding: 32px clamp(18px, 4vw, 48px);
+  }
+  .page-contact .contact-card {
+    padding: 20px 26px;
+  }
+  .page-contact .contact-card-heading {
+    font-size: 1.15rem;
+  }
+  .page-contact .contact-card-sub {
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+  }
+  .page-contact .office-detail-row {
+    padding: 11px 0;
+  }
+  .page-contact .clean-form-grid {
+    gap: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .page-contact .clean-field input,
+  .page-contact .clean-field textarea {
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+  .page-contact .clean-field textarea {
+    min-height: 74px;
+  }
+  .page-contact .clean-submit-btn {
+    min-height: 44px;
+    padding: 10px 20px;
+  }
+}
+

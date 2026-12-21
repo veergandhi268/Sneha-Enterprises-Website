@@ -1406,3 +1406,41 @@
   }
 }
 
+@media (min-width: 993px) and (max-height: 800px) {
+  .page-services .hero {
+    padding: 82px 20px 22px;
+  }
+  .page-services .slide-rail {
+    gap: 34px;
+  }
+  .page-services .service-slide {
+    min-height: 350px;
+  }
+  .page-services .slide-text-panel,
+  .page-services .service-slide.reverse .slide-text-panel {
+    padding: 36px 42px;
+  }
+  .page-services .slide-num,
+  .page-services .service-slide.reverse .slide-num {
+    top: 16px;
+    right: 24px;
+    font-size: 4rem;
+  }
+  .page-services .slide-category {
+    margin-bottom: 12px;
+    padding: 5px 14px;
+    font-size: 0.72rem;
+  }
+  .page-services .slide-h3 {
+    font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+    margin-bottom: 14px;
+  }
+  .page-services .slide-list {
+    margin-bottom: 20px;
+  }
+  .page-services .slide-list li {
+    padding: 8px 0;
+    font-size: 0.92rem;
+  }
+}
+
