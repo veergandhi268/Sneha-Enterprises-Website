@@ -84,135 +84,12 @@ export function AboutPage() {
   });
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const wavesCanvasRef = useRef<HTMLCanvasElement>(null);
   const storyVideoRef = useRef<HTMLVideoElement>(null);
   const statsRef = useRef<HTMLElement>(null);
 
   const [statCounts, setStatCounts] = useState<number[]>([0, 0, 0, 0]);
 
   useViewportVideo(storyVideoRef, { restartOnEnter: true, threshold: 0.25 });
-
-  // Stardust wave hero canvas (paused when hero leaves viewport)
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    const canvas = wavesCanvasRef.current;
-    if (!heroEl || !canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let W = 0;
-    let H = 0;
-    let time = 0;
-    let rafId = 0;
-    let visible = true;
-
-    interface StarParticle {
-      x: number;
-      y: number;
-      r: number;
-      vx: number;
-      vy: number;
-      baseAlpha: number;
-      phase: number;
-      popSpeed: number;
-      isFlareStar: boolean;
-      color: string;
-    }
-
-    let particles: StarParticle[] = [];
-
-    const initParticles = (count: number) => {
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 2.0 + 0.4,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        baseAlpha: Math.random() * 0.7 + 0.2,
-        phase: Math.random() * Math.PI * 2,
-        popSpeed: Math.random() * 0.035 + 0.015,
-        isFlareStar: Math.random() < 0.2,
-        color: Math.random() > 0.35 ? '#ffffff' : Math.random() > 0.5 ? '#e5c158' : '#ffd700',
-      }));
-    };
-
-    const resize = () => {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = heroEl.offsetHeight || window.innerHeight;
-      initParticles(window.innerWidth < 768 ? 220 : 480);
-    };
-    resize();
-
-    const draw4PointStar = (x: number, y: number, size: number, alpha: number, color: string) => {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.fillRect(x - 0.75, y - size, 1.5, size * 2);
-      ctx.fillRect(x - size, y - 0.75, size * 2, 1.5);
-      ctx.restore();
-    };
-
-    const draw = () => {
-      if (!visible) return;
-      ctx.clearRect(0, 0, W, H);
-      time += 0.018;
-
-      const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, Math.max(W, H) * 0.6);
-      bgGrad.addColorStop(0, 'rgba(212, 175, 55, 0.16)');
-      bgGrad.addColorStop(0.5, 'rgba(92, 0, 5, 0.45)');
-      bgGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      for (let i = 0; i < particles.length; i += 1) {
-        const p = particles[i];
-        p.phase += p.popSpeed;
-        p.x += p.vx + Math.sin(time + p.phase) * 0.25;
-        p.y += p.vy + Math.cos(time + p.phase) * 0.25;
-        if (p.x < -10) p.x = W + 10;
-        if (p.x > W + 10) p.x = -10;
-        if (p.y < -10) p.y = H + 10;
-        if (p.y > H + 10) p.y = -10;
-
-        const popFactor = 0.5 + 0.5 * Math.sin(p.phase);
-        const renderR = p.r * (0.6 + popFactor * 0.7);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, renderR, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-
-        if (p.isFlareStar && popFactor > 0.85) {
-          const flareAlpha = ((popFactor - 0.85) / 0.15) * p.baseAlpha;
-          draw4PointStar(p.x, p.y, renderR * 4, flareAlpha, p.color);
-        }
-      }
-
-      rafId = window.requestAnimationFrame(draw);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visible = entry.isIntersecting;
-          if (visible) {
-            window.cancelAnimationFrame(rafId);
-            rafId = window.requestAnimationFrame(draw);
-          }
-        }
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(heroEl);
-    window.addEventListener('resize', resize);
-
-    return () => {
-      visible = false;
-      window.cancelAnimationFrame(rafId);
-      observer.disconnect();
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
 
   // Scroll Reveal + Stats Animated Counter
   useEffect(() => {
@@ -295,9 +172,22 @@ export function AboutPage() {
       <FloatingSocial visible />
       <Navbar visible />
 
-      <section className="hero" ref={heroRef}>
-        <canvas id="about-waves-canvas" ref={wavesCanvasRef} />
-        <div className="hero-overlay" />
+      <section className="hero">
+        <picture className="hero-bg-picture" aria-hidden="true">
+          <source
+            media="(max-width: 900px) and (orientation: portrait)"
+            srcSet="/assets/images/about/about_hero_mobile.jpg?v=20261221"
+          />
+          <img
+            src="/assets/images/about/about_hero_bg.jpg?v=20261221"
+            alt="Sneha Enterprises Heritage Creative Archive Since 2001"
+            className="hero-bg-photo"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+        <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-eyebrow">
             <span className="eyebrow-line" />
@@ -309,6 +199,9 @@ export function AboutPage() {
             <br />
             Since 2001
           </h1>
+          <svg className="brand-underline" viewBox="0 0 540 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 10 Q 60 4, 120 10 Q 180 16, 240 10 Q 300 4, 360 10 Q 420 16, 480 10 Q 520 7, 536 10" />
+          </svg>
         </div>
       </section>
 
