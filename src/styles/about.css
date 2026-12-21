@@ -200,7 +200,7 @@
         }
         .page-about .story-video {
             width: 100%; display: block; border-radius: 20px;
-            aspect-ratio: 16/9; object-fit: cover; cursor: pointer;
+            aspect-ratio: 16/9; object-fit: cover; object-position: center top; cursor: pointer;
         }
         .page-about .story-play-btn {
             display: none !important;
@@ -1167,5 +1167,13 @@
   .page-about .leadership-pillars { margin: 16px 0 20px; }
   .page-about .pillar-box { padding: 12px 10px; }
   .page-about .pillar-num { font-size: 1.6rem; }
+}
+
+@media (min-width: 993px) and (max-height: 820px) {
+  .page-about .story-video {
+    max-height: calc(100vh - 96px);
+    object-fit: cover;
+    object-position: center top;
+  }
 }
 
