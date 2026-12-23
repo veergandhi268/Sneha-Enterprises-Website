@@ -60,8 +60,8 @@ export const HOME_FEATURED_CARDS: readonly FeaturedHomeCard[] = [
   {
     slug: "cox-kings",
     title: "Cox & Kings",
-    image: "/assets/images/portfolio/CoXkings_image.jpg",
-    imageAlt: "Cox & Kings Global Travel",
+    image: "/assets/images/portfolio/logos/cox_kings.png",
+    imageAlt: "Cox & Kings Official Logo",
     pills: ["Global Travel Literature", "Print Media Campaign", "Promotional Collateral"]
   }
 ];
@@ -162,7 +162,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Print Campaign",
       "Promotional Media"
     ],
-    "thumbnail": "/assets/images/portfolio/CoXkings_image.jpg",
+    "thumbnail": "/assets/images/portfolio/logos/cox_kings.png",
+    "thumbMode": "logo",
     "gallery": [
       "/assets/images/portfolio/Cox_kings_banner.jpg",
       "/assets/images/portfolio/CoX_kings.jpg",
@@ -237,7 +238,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Architectural Brochure",
       "Social Media Creatives"
     ],
-    "thumbnail": "/assets/images/portfolio/logos/alpine_primo.jpg",
+    "thumbnail": "/assets/images/portfolio/Home_1.jpg",
     "thumbMode": "photo",
     "brandLogo": "/assets/images/clients/alpine_infraheights_llp.png",
     "gallery": [
@@ -665,7 +666,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Boundary Wall Branding"
     ],
     "thumbnail": "/assets/images/portfolio/logos/jalaram_enclave.png",
-    "thumbMode": "photo",
+    "thumbMode": "logo",
     "brandLogo": "/assets/images/clients/jalaram_group.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_17.jpg"
@@ -714,7 +715,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Project Visual Boards"
     ],
     "thumbnail": "/assets/images/portfolio/logos/atul_tower.png",
-    "thumbMode": "photo",
+    "thumbMode": "logo",
     "brandLogo": "/assets/images/clients/skyline_infraa.png",
     "gallery": [
       "/assets/images/portfolio/projects/page_19.jpg"
