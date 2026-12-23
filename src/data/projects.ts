@@ -1617,7 +1617,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/bhoomi_nilkanth.png",
     "thumbMode": "logo",
-    "brandLogo": "/assets/images/clients/bhoomi_realty.png",
     "gallery": [
       "/assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view1.jpg",
       "/assets/images/portfolio/projects/stall_bhoomi-nilkanth-stall_view2.jpg"
@@ -1669,7 +1668,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     "thumbnail": "/assets/images/portfolio/logos/rna_builders_ng.png",
     "thumbMode": "logo",
-    "brandLogo": "/assets/images/RNA.png",
     "gallery": [
       "/assets/images/portfolio/projects/stall_rna-builders-stall_view1.jpg",
       "/assets/images/portfolio/projects/stall_rna-builders-stall_view2.jpg"
