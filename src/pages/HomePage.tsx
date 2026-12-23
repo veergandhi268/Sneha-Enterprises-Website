@@ -541,7 +541,7 @@ export function HomePage() {
 
         <div className="hp-cta-bar">
           <Link to="/portfolio" className="hp-cta-btn">
-            View All 67+ Portfolio Works &rarr;
+            View All {PROJECTS.length}+ Portfolio Works &rarr;
           </Link>
         </div>
       </section>

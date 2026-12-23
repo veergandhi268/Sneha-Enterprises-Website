@@ -274,14 +274,14 @@ export function PortfolioPage() {
 
       <section className="portfolio-section" ref={gridRef}>
         <div className="section-header">
-          <span className="section-tag">67 Projects &bull; Complete Agency Showcase</span>
+          <span className="section-tag">{PROJECTS.length} Projects &bull; Complete Agency Showcase</span>
           <h2 className="section-title">Accelerating Technology &amp; Creativity Together</h2>
         </div>
 
         <div className="portfolio-grid" id="portfolio-grid">
           {filteredProjects.map(({ project: p, originalIdx }) => {
             const isLogo =
-              p.thumbMode === 'logo' || (!p.thumbMode && p.thumbnail.endsWith('.png') && p.slug === 'wockhardt');
+              p.thumbMode === 'logo' || (!p.thumbMode && p.thumbnail.split('?')[0].endsWith('.png') && p.slug === 'wockhardt');
             const thumbClass = isLogo ? 'thumb-logo' : 'thumb-photo';
             const numLabel = String(originalIdx + 1).padStart(2, '0');
             const loadingMode = originalIdx < 9 ? 'eager' : 'lazy';
